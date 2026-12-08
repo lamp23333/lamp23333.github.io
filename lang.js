@@ -14,6 +14,8 @@
       pageTitle: 'LAMP白炽灯 - 个人网站',
       siteName: 'LAMP白炽灯',
       heading: '欢迎来到LAMP白炽灯的个人网站！',
+      headingtext: '这是一个普通的网站，里面有一些既有趣也无聊的东西，总之欢迎你来这里！',
+      about: '关于我',
       p1: '我一直想拥有一个个人网站，却常常因为申请正规域名和网络服务器需要长期付费而却步，直到我遇见了 GitHub Pages。',
       p2: '好吧我其实痛恨自己为什么没有早点发现 GitHub 还有这种功能。',
       p3: '我是一名来自中国的大学生，热爱科技，热爱创新，热爱游戏，热爱二次元，热爱电音，热爱生活。我向往那些年轻创作者的不凡，我想成为他们那样的人。',
@@ -33,10 +35,33 @@
       dshCta: '查看 GitHub 仓库',
      pjPageTitle: '项目展示 - LAMP白炽灯',
      pjTitle: '项目展示',
-     pj1: 'Cubeverse（3D 小游戏）',
-     pj2: 'dsh-termux-fix（Termux 一键补丁）',
-     pj3: '示例项目 A',
-     pj4: '示例项目 B'
+     pj1: 'Cubeverse',
+     pj2: 'dsh-termux-fix',
+     pj3: 'AI排行榜',
+     pj4: 'LAMP工具包',
+     pj5: '敬请期待...',
+     albPageTitle: 'AI排行榜 - LAMP白炽灯',
+     albTitle: 'AI排行榜',
+     albSourceLabel: '数据来源',
+     albBoardsLabel: '榜单',
+     albCategoryLabel: '分类',
+     albSearchPlaceholder: '搜索模型或厂商',
+     albRank: '#',
+     albModel: '模型',
+     albVendor: '厂商',
+     albScore: '分数',
+     albVotes: '票数',
+     albUnit: '个模型',
+     albBack: '返回项目展示',
+     albSnapshotLabel: '抓取日期',
+     albBoardDateLabel: '官方发布',
+     albAaIndex: '智能指数',
+     albAaPrice: '输出价 $/M',
+     albAaSpeed: '速度 tok/s',
+     albRowsAll: '全部',
+     albShown: '已显示',
+     albOf: ' /共',
+     albShowAll: '显示全部'
 
     },
 
@@ -45,6 +70,8 @@
       pageTitle: 'lamp23333 - 個人網站',
       siteName: 'lamp23333',
       heading: '歡迎來到lamp23333的個人網站！',
+      headingtext: '這是一個普通的網站，裡面有一些既有趣也無聊的東西，總之歡迎你來這裡！',
+      about: '關於我',
       p1: '我一直想擁有一個個人網站，卻常常因為申請正規域名和網絡伺服器需要長期付費而卻步，直到我遇見了 GitHub Pages。',
       p2: '好吧，我其實痛恨自己為什麼沒有早點發現 GitHub 還有這種功能。',
       p3: '我是一名來自中國的大學生，熱愛科技，熱愛創新，熱愛遊戲，熱愛二次元，熱愛電音，熱愛生活。我嚮往那些年輕創作者的不凡，我想成為他們那樣的人。',
@@ -62,12 +89,35 @@
       nfBack: '返回主頁',
       dshHeading: '一鍵補丁腳本，讓 DeepSeek Harness 在 Android Termux 環境正常運行。',
       dshCta: '查看 GitHub 倉庫',
-     pjPageTitle: '項目展示 - LAMP白炽灯',
+     pjPageTitle: '項目展示 - lamp23333',
      pjTitle: '項目展示',
-     pj1: 'Cubeverse（3D 小遊戲）',
-     pj2: 'dsh-termux-fix（Termux 一鍵補丁）',
-     pj3: '範例項目 A',
-     pj4: '範例項目 B'
+     pj1: 'Cubeverse',
+     pj2: 'dsh-termux-fix',
+     pj3: 'AI排行榜',
+     pj4: 'LAMP工具包',
+     pj5: '敬請期待...',
+     albPageTitle: 'AI排行榜 - lamp23333',
+     albTitle: 'AI排行榜',
+     albSourceLabel: '資料來源',
+     albBoardsLabel: '榜單',
+     albCategoryLabel: '分類',
+     albSearchPlaceholder: '搜尋模型或廠商',
+     albRank: '#',
+     albModel: '模型',
+     albVendor: '廠商',
+     albScore: '分數',
+     albVotes: '票數',
+     albUnit: '個模型',
+     albBack: '返回項目展示',
+     albSnapshotLabel: '擷取日期',
+     albBoardDateLabel: '官方發布',
+     albAaIndex: '智能指數',
+     albAaPrice: '輸出價 $/M',
+     albAaSpeed: '速度 tok/s',
+     albRowsAll: '全部',
+     albShown: '已顯示',
+     albOf: ' /共',
+     albShowAll: '顯示全部'
 
     },
 
@@ -76,6 +126,8 @@
       pageTitle: 'lamp23333 - Personal Website',
       siteName: 'lamp23333',
       heading: "Welcome to lamp23333's website!",
+      headingtext: "This is just an ordinary website with some stuff that's both interesting and boring. Anyway, welcome!",
+      about: 'About Me',
       p1: "I've always wanted to have a personal website, but I was often held back by the recurring costs of registering a formal domain and paying for web hosting—until I discovered GitHub Pages.",
       p2: "Honestly, I hate myself for not finding out earlier that GitHub could do something like this.",
       p3: "I'm a university student from China, passionate about technology, innovation, gaming, anime, electronic music, and my life. I admire the extraordinary young creators out there and want to become someone like them.",
@@ -93,12 +145,35 @@
       nfBack: 'Back to Home',
       dshHeading: 'A one-click patch script that gets DeepSeek Harness running properly in Termux on Android.',
       dshCta: 'View GitHub Repository',
-     pjPageTitle: 'Projects - LAMP',
+     pjPageTitle: 'Projects - lamp23333',
      pjTitle: 'Projects',
-     pj1: 'Cubeverse (3D mini-game)',
-     pj2: 'dsh-termux-fix (Termux patch script)',
-     pj3: 'Sample project A',
-     pj4: 'Sample project B'
+     pj1: 'Cubeverse',
+     pj2: 'dsh-termux-fix',
+     pj3: 'AI Leaderboard',
+     pj4: 'LAMP Tool Pack',
+     pj5: 'Coming Soon...',
+     albPageTitle: 'AI Leaderboards - lamp23333',
+     albTitle: 'AI Leaderboards',
+     albSourceLabel: 'Source',
+     albBoardsLabel: 'Boards',
+     albCategoryLabel: 'Category',
+     albSearchPlaceholder: 'Search model or vendor',
+     albRank: '#',
+     albModel: 'Model',
+     albVendor: 'Vendor',
+     albScore: 'Score',
+     albVotes: 'Votes',
+     albUnit: 'models',
+     albBack: 'Back to Projects',
+     albSnapshotLabel: 'Fetched',
+     albBoardDateLabel: 'Published',
+     albAaIndex: 'Intelligence Index',
+     albAaPrice: 'Output $/M',
+     albAaSpeed: 'Speed tok/s',
+     albRowsAll: 'All',
+     albShown: 'Showing',
+     albOf: ' of',
+     albShowAll: 'Show all'
 
     }
   };
@@ -136,6 +211,12 @@
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var key = el.getAttribute('data-i18n');
       if (t[key] !== undefined) el.textContent = t[key];
+    });
+
+    /* placeholder 无法用 textContent 写，单独处理 */
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-placeholder');
+      if (t[key] !== undefined) el.setAttribute('placeholder', t[key]);
     });
 
     document.querySelectorAll('.lang-menu button').forEach(function (b) {
