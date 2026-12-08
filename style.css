@@ -100,7 +100,39 @@ a { text-decoration: none; color: inherit; }
   z-index: 999;
 }
 
+/* 顶栏左侧：头像 + 站点名，各自是回主页的链接 */
 .nav-left { display: flex; align-items: center; gap: 12px; }
+
+/* 头像：圆形高光，比头像外扩一圈。负 margin 抵掉 padding，头像位置纹丝不动 */
+.nav-avatar {
+  display: flex;
+  border-radius: 50%;
+  padding: 4px;
+  margin: -4px;
+  transition: background 120ms ease;
+}
+
+/* 标题：贴着文字的小片圆角高光，同样用负 margin 抵消 padding */
+.nav-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 8px;
+  padding: 3px 8px;
+  margin: -3px -8px;
+  transition: background 120ms ease;
+}
+
+/* 桌面端悬停：比按下淡一档 */
+@media (hover: hover) {
+  .nav-avatar:hover,
+  .nav-name:hover { background: rgba(0, 0, 0, 0.04); }
+}
+
+/* 按下瞬间加深（与 .lang-btn:active 同色） */
+.nav-avatar:active,
+.nav-name:active { background: rgba(0, 0, 0, 0.06); }
 
 .avatar {
   width: 44px;
@@ -109,8 +141,6 @@ a { text-decoration: none; color: inherit; }
   background: #ddd;
   object-fit: cover;
 }
-
-.nav-name { font-size: 16px; font-weight: 700; }
 
 /* 语言菜单 */
 .lang-dropdown { position: relative; }
