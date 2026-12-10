@@ -728,7 +728,12 @@
   /* 图标统一放在 assets/icons/：多数是 @lobehub 图标集的本地副本，
      少数 CDN 未收录的（取自厂商官网）也在同一目录，见 LOCAL_LOGOS */
   var ICON_LOCAL = '/assets/icons/';
+  /* 图标总库：arena 仓库的 assets/icons/（我们补的 119 个都在这里），先 CDN 再 raw */
+  var ICON_ARENA = 'https://cdn.jsdelivr.net/gh/lamp23333/arena-ai-leaderboards@main/assets/icons/';
+  var ICON_ARENA_RAW = 'https://raw.githubusercontent.com/lamp23333/arena-ai-leaderboards/main/assets/icons/';
   var ICON_CDN = ICON_BASE;
+  /* 取图优先级：同源 → arena CDN → arena raw → lobehub CDN；全失败才退字母块 */
+  var ICON_SOURCES = [ICON_LOCAL, ICON_ARENA, ICON_ARENA_RAW, ICON_CDN];
 
   /* CDN 没收录、图标来自厂商官网的文件名（同样放在 assets/icons/）
      已统一处理成单色（CDN 那套是 fill="currentColor"，在 <img> 里渲染为黑） */
@@ -1014,6 +1019,20 @@
     });
   }
 
+  /* 图标多级回退：本地 → arena CDN → arena raw → lobehub CDN → 字母块 */
+  function albIconError(img, file, initial) {
+    var i = (parseInt(img.getAttribute('data-src-idx'), 10) || 0) + 1;
+    if (file && i < ICON_SOURCES.length) {
+      img.setAttribute('data-src-idx', i);
+      img.src = ICON_SOURCES[i] + file;
+      return;
+    }
+    img.replaceWith(Object.assign(document.createElement('span'), {
+      className: 'alb-logo-fallback',
+      textContent: initial
+    }));
+  }
+
   /* 图标 + 失败时退回首字母块 */
   function logoHTML(vendor, name) {
     var key = String(vendor || '').toLowerCase().trim();
@@ -1027,12 +1046,13 @@
     }
     var fallback = "this.replaceWith(Object.assign(document.createElement('span')," +
       "{className:'alb-logo-fallback',textContent:'" + initial + "'}))";
-    var src = ICON_LOCAL + (local ? local : slug + '.svg');
-    // 本地副本加载失败时退回 CDN，CDN 也不行才退字母块
-    var onError = slug
-      ? ("if(this.dataset.cdn){this.dataset.cdn='1';this.src='" + ICON_CDN + slug + ".svg'}else{" + fallback + "}")
+    var file = local ? local : (slug ? slug + '.svg' : '');
+    var src = ICON_SOURCES[0] + file;
+    // 逐级回退：本地 → arena CDN → arena raw → lobehub CDN，全失败才退字母块
+    var onError = file
+      ? ("albIconError(this,'" + file + "','" + initial + "')")
       : fallback;
-    return '<img class="alb-logo" src="' + src + '" alt="" loading="lazy"' +
+    return '<img class="alb-logo" src="' + src + '" alt="" data-src-idx="0" loading="lazy"' +
       ' onerror="' + onError + '">';
   }
 
