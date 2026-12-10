@@ -728,13 +728,46 @@
   /* 图标统一放在 assets/icons/：多数是 @lobehub 图标集的本地副本，
      少数 CDN 未收录的（取自厂商官网）也在同一目录，见 LOCAL_LOGOS */
   var ICON_LOCAL = '/assets/icons/';
-  /* 图标总库：arena 仓库的 assets/icons/（我们补的 119 个都在这里），先 CDN 再 raw */
+  /* 我们补的图标总库（arena 仓库），jsDelivr 边缘缓存、通常 0.4~1.5s */
   var ICON_ARENA = 'https://cdn.jsdelivr.net/gh/lamp23333/arena-ai-leaderboards@main/assets/icons/';
-  var ICON_ARENA_RAW = 'https://raw.githubusercontent.com/lamp23333/arena-ai-leaderboards/main/assets/icons/';
   var ICON_CDN = ICON_BASE;
-  /* 取图优先级：同源 → arena CDN → arena raw → lobehub CDN；全失败才退字母块 */
-  var ICON_SOURCES = [ICON_LOCAL, ICON_ARENA, ICON_ARENA_RAW, ICON_CDN];
-
+  /* 我们自己补的图标：先 arena CDN（快），失败退同源（稳），最后 lobehub */
+  var CHAIN_LOCAL = [ICON_ARENA, ICON_LOCAL, ICON_CDN];
+  /* @lobehub 收录的图标：先 lobehub CDN（快），失败退同源 */
+  var CHAIN_CDN = [ICON_CDN, ICON_LOCAL];
+  /* 本地资产清单：命中就走 CHAIN_LOCAL，避免先打一次必然 404 的 lobehub */
+  var LOCAL_FILES = {
+    'ace-studio.svg':1, 'agnesai.svg':1, 'ai2.svg':1, 'ai21.svg':1,
+    'alibaba.svg':1, 'antgroup.svg':1, 'anthropic.svg':1, 'apodex.svg':1,
+    'apple.svg':1, 'arcee.svg':1, 'assemblyai.svg':1, 'aws.svg':1,
+    'baichuan.svg':1, 'baidu.svg':1, 'bfl.svg':1, 'bland-ai.svg':1,
+    'boson-ai.svg':1, 'bria.svg':1, 'bytedance.svg':1, 'cartesia.svg':1,
+    'cohere.svg':1, 'coqui.svg':1, 'creatify.svg':1, 'deepgram.svg':1,
+    'deepseek.svg':1, 'diffbot.svg':1, 'elevenlabs.svg':1, 'fal.svg':1,
+    'fish-audio.svg':1, 'genmo.png':1, 'gladia.svg':1, 'google.svg':1,
+    'gradium.svg':1, 'happyhorse.svg':1, 'heygen.svg':1, 'huggingface.svg':1,
+    'hume-ai.svg':1, 'ibm.svg':1, 'ideogram.svg':1, 'iflytekcloud.svg':1,
+    'inception.svg':1, 'internlm.svg':1, 'inworld.svg':1, 'kandinsky.svg':1,
+    'kling.svg':1, 'korea-telecom.svg':1, 'krafton.svg':1, 'krea.svg':1,
+    'kuaishou.svg':1, 'kugelaudio.svg':1, 'kyutai.svg':1, 'leonardo.svg':1,
+    'lg.svg':1, 'lightricks.svg':1, 'liquid.svg':1, 'llava.svg':1,
+    'lokutor.svg':1, 'luma.svg':1, 'maya-research.svg':1, 'meituan.svg':1,
+    'meta.svg':1, 'metavoice.svg':1, 'microsoft.svg':1, 'minimax.svg':1,
+    'mistral.svg':1, 'modulate.svg':1, 'moonshot.svg':1, 'mureka.svg':1,
+    'nanbeige.svg':1, 'neuphonic.svg':1, 'noiz.svg':1, 'nousresearch.svg':1,
+    'nvidia.svg':1, 'openai.svg':1, 'openbmb.svg':1, 'opengvlab.svg':1,
+    'openvoice.svg':1, 'perplexity.svg':1, 'phonic.svg':1, 'pika.svg':1,
+    'pixverse.svg':1, 'poolside.svg':1, 'prunaai.svg':1, 'recraft.svg':1,
+    'reflection.svg':1, 'reka.svg':1, 'resemble-ai.svg':1, 'rev-ai.svg':1,
+    'reve.svg':1, 'rime.svg':1, 'runway.svg':1, 'salesforce.svg':1,
+    'sand-ai.svg':1, 'silma-ai.svg':1, 'sk-telecom.svg':1, 'skywork.svg':1,
+    'smallest-ai.svg':1, 'snowflake.svg':1, 'speechify.svg':1, 'speechmatics.svg':1,
+    'stability.svg':1, 'stepfun.svg':1, 'suno.svg':1, 'tencent.svg':1,
+    'thinking-machines.svg':1, 'tii.svg':1, 'together.svg':1, 'unisound.svg':1,
+    'upstage.svg':1, 'utopai-studios.svg':1, 'vidu.svg':1, 'vui-labs.svg':1,
+    'xai.svg':1, 'xiaomi.svg':1, 'xiaomimimo.svg':1, 'zai.svg':1,
+    'zeroone.svg':1, 'zoom.svg':1, 'zyphra.svg':1
+  };
   /* CDN 没收录、图标来自厂商官网的文件名（同样放在 assets/icons/）
      已统一处理成单色（CDN 那套是 fill="currentColor"，在 <img> 里渲染为黑） */
   var LOCAL_LOGOS = {
@@ -1021,10 +1054,11 @@
 
   /* 图标多级回退：本地 → arena CDN → arena raw → lobehub CDN → 字母块 */
   function albIconError(img, file, initial) {
+    var list = img.getAttribute('data-kind') === 'l' ? CHAIN_LOCAL : CHAIN_CDN;
     var i = (parseInt(img.getAttribute('data-src-idx'), 10) || 0) + 1;
-    if (file && i < ICON_SOURCES.length) {
+    if (file && i < list.length) {
       img.setAttribute('data-src-idx', i);
-      img.src = ICON_SOURCES[i] + file;
+      img.src = list[i] + file;
       return;
     }
     img.replaceWith(Object.assign(document.createElement('span'), {
@@ -1047,12 +1081,14 @@
     var fallback = "this.replaceWith(Object.assign(document.createElement('span')," +
       "{className:'alb-logo-fallback',textContent:'" + initial + "'}))";
     var file = local ? local : (slug ? slug + '.svg' : '');
-    var src = ICON_SOURCES[0] + file;
+    var kind = (local || LOCAL_FILES[file]) ? 'l' : 'c';
+    var src = (kind === 'l' ? CHAIN_LOCAL : CHAIN_CDN)[0] + file;
     // 逐级回退：本地 → arena CDN → arena raw → lobehub CDN，全失败才退字母块
     var onError = file
       ? ("albIconError(this,'" + file + "','" + initial + "')")
       : fallback;
-    return '<img class="alb-logo" src="' + src + '" alt="" data-src-idx="0" loading="lazy"' +
+    return '<img class="alb-logo" src="' + src + '" alt="" data-kind="' + kind + '"' +
+      ' data-src-idx="0" loading="lazy" decoding="async"' +
       ' onerror="' + onError + '">';
   }
 
