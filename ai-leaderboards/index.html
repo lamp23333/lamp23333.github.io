@@ -502,7 +502,10 @@
   'use strict';
 
   /* 数据源：第一个失败自动退到下一个（GitHub 直连在国内偶尔不稳） */
+  /* 数据同源优先：站点仓库里镜像了 data/，valency.cn 会 301，故直连 www */
+  var DATA_HOST = (location.hostname === 'valency.cn') ? 'https://www.valency.cn' : '';
   var DATA_SOURCES = [
+    DATA_HOST + '/data',
     'https://raw.githubusercontent.com/lamp23333/arena-ai-leaderboards/main/data',
     'https://cdn.jsdelivr.net/gh/lamp23333/arena-ai-leaderboards@main/data'
   ];
@@ -1825,7 +1828,7 @@
   /* AA 数据与 Arena 完全分开：另一套文件、另一套状态 */
   /* 优先用同目录 data-aa（本地预览 / 同仓部署），再退到远端 */
   var AA_SOURCES = [
-    '/data-aa',
+    ((typeof DATA_HOST === 'string' ? DATA_HOST : '') + '/data-aa'),
     'https://raw.githubusercontent.com/lamp23333/arena-ai-leaderboards/main/data-aa',
     'https://cdn.jsdelivr.net/gh/lamp23333/arena-ai-leaderboards@main/data-aa'
   ];
