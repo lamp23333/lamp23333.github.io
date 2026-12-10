@@ -1722,20 +1722,60 @@
     return url;
   }
 
-  function fetchJSON(path, fromIndex) {
-    var idx = typeof fromIndex === 'number' ? fromIndex : state.sourceIndex;
-    if (idx >= DATA_SOURCES.length) {
-      return Promise.reject(new Error('all data sources failed'));
+  /* ---------- 数据取源：并行竞速 ---------- */
+  /* 旧实现是串行 withTimeout(3000)×N：镜像全挂时要白等 9s 才轮到同源。
+     现在同时打所有源，谁先回 JSON 用谁；单源靠 AbortController 硬切断。 */
+  var DATA_DEAD = {};   /* 会话内失败的源（刷新即重置） */
+  var AA_DEAD = {};
+
+  function fetchJsonOne(url, ms) {
+    var ctl = (typeof AbortController === 'function') ? new AbortController() : null;
+    var opts = { cache: 'default' };
+    if (ctl) opts.signal = ctl.signal;
+    var timer = null;
+    var body = fetch(url, opts).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    });
+    var guard = new Promise(function (_, reject) {
+      timer = setTimeout(function () {
+        if (ctl) { try { ctl.abort(); } catch (e) {} }
+        reject(new Error('timeout'));
+      }, ms);
+    });
+    return Promise.race([body, guard]).then(function (v) { clearTimeout(timer); return v; },
+      function (e) { clearTimeout(timer); throw e; });
+  }
+
+  function raceFetch(path, sources, dead, tMirror, tLocal) {
+    var cands = [], i;
+    for (i = 0; i < sources.length; i++) {
+      if (!dead[sources[i]]) cands.push(sources[i]);
     }
-    return withTimeout(fetch(dataUrl(DATA_SOURCES[idx], path), { cache: 'default' }), 3000)
-      .then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        state.sourceIndex = idx;
-        return res.json();
-      })
-      .catch(function () {
-        return fetchJSON(path, idx + 1);
-      });
+    if (!cands.length) cands = sources.slice();      /* 全被拉黑时兜底全试 */
+    var localBase = sources[sources.length - 1];     /* 最后一项永远是同源 */
+    return new Promise(function (resolve, reject) {
+      var done = false, miss = 0, n = cands.length;
+      if (!n) { reject(new Error('no data source')); return; }
+      for (i = 0; i < n; i++) {
+        (function (base) {
+          var ms = (base === localBase) ? tLocal : tMirror;
+          fetchJsonOne(dataUrl(base, path), ms).then(function (obj) {
+            if (done) return;
+            done = true;
+            resolve(obj);
+          }, function () {
+            dead[base] = true;
+            miss++;
+            if (miss >= n && !done) { done = true; reject(new Error('all data sources failed')); }
+          });
+        })(cands[i]);
+      }
+    });
+  }
+
+  function fetchJSON(path) {
+    return raceFetch(path, DATA_SOURCES, DATA_DEAD, 4000, 9000);
   }
 
   /* ---------- 渲染：榜单 / 分类胶囊 ---------- */
@@ -2053,25 +2093,8 @@
   }
 
   /* 每个源重试一次：国内直连 raw 偶尔被重置，立刻换源反而更容易失败 */
-  function fetchAA(path, fromIndex, attempt) {
-    var idx = typeof fromIndex === 'number' ? fromIndex : aaState.sourceIndex;
-    var tries = typeof attempt === 'number' ? attempt : 0;
-    if (idx >= AA_SOURCES.length) {
-      return Promise.reject(new Error('aa sources failed'));
-    }
-    return withTimeout(fetch(dataUrl(AA_SOURCES[idx], path), { cache: 'default' }), 3000)
-      .then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        aaState.sourceIndex = idx;
-        return res.json();
-      })
-      .catch(function () {
-        if (tries < 1) {
-          return new Promise(function (resolve) { setTimeout(resolve, 350); })
-            .then(function () { return fetchAA(path, idx, tries + 1); });
-        }
-        return fetchAA(path, idx + 1, 0);
-      });
+  function fetchAA(path) {
+    return raceFetch(path, AA_SOURCES, AA_DEAD, 4000, 9000);
   }
 
   function fmtPrice(value) {
