@@ -727,13 +727,15 @@
 
   /* 图标统一放在 assets/icons/：多数是 @lobehub 图标集的本地副本，
      少数 CDN 未收录的（取自厂商官网）也在同一目录，见 LOCAL_LOGOS */
-  var ICON_LOCAL = '/assets/icons/';
-  /* 我们补的图标总库（arena 仓库），jsDelivr 边缘缓存、通常 0.4~1.5s */
+  /* valency.cn 会 301 到 www.valency.cn：跨域直连 www，省掉每个图标一次 301 往返 */
+  var ICON_HOST = (location.hostname === 'valency.cn') ? 'https://www.valency.cn' : '';
+  var ICON_LOCAL = ICON_HOST + '/assets/icons/';
+  /* 图标总库（arena 仓库）：同源缺文件时的第二跳，不依赖它就能跑 */
   var ICON_ARENA = 'https://cdn.jsdelivr.net/gh/lamp23333/arena-ai-leaderboards@main/assets/icons/';
   var ICON_CDN = ICON_BASE;
-  /* 我们自己补的图标：先 arena CDN（快），失败退同源（稳），最后 lobehub */
-  var CHAIN_LOCAL = [ICON_ARENA, ICON_LOCAL, ICON_CDN];
-  /* @lobehub 收录的图标：先 lobehub CDN（快），失败退同源 */
+  /* 本地有文件的（页面用到的厂商 100% 在此）：同源优先，缺了才退 CDN */
+  var CHAIN_LOCAL = [ICON_LOCAL, ICON_ARENA, ICON_CDN];
+  /* 本地没有的：直接走 @lobehub CDN，失败退同源 */
   var CHAIN_CDN = [ICON_CDN, ICON_LOCAL];
   /* 本地资产清单：命中就走 CHAIN_LOCAL，避免先打一次必然 404 的 lobehub */
   var LOCAL_FILES = {
