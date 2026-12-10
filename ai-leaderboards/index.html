@@ -504,11 +504,17 @@
   /* 数据源：第一个失败自动退到下一个（GitHub 直连在国内偶尔不稳） */
   /* 数据同源优先：站点仓库里镜像了 data/，valency.cn 会 301，故直连 www */
   var DATA_HOST = (location.hostname === 'valency.cn') ? 'https://www.valency.cn' : '';
+  /* 数据主源：jsDelivr（手机实测 0.32s）；raw.githubusercontent 实测 8s 超时，已彻底移除 */
   var DATA_SOURCES = [
-    DATA_HOST + '/data',
-    'https://raw.githubusercontent.com/lamp23333/arena-ai-leaderboards/main/data',
-    'https://cdn.jsdelivr.net/gh/lamp23333/arena-ai-leaderboards@main/data'
+    'https://cdn.jsdelivr.net/gh/lamp23333/lamp23333.github.io@main/data',
+    'https://fastly.jsdelivr.net/gh/lamp23333/lamp23333.github.io@main/data',
+    DATA_HOST + '/data'
   ];
+  /* jsDelivr 对 @main 有 12 小时边缘缓存：URL 带当天日期做 cache-buster，保证当天数据是新的 */
+  function dataDay() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
 
   /* 榜单显示顺序：常看的排前面，其余按字母 */
   var PRIORITY = [
@@ -733,14 +739,15 @@
   /* valency.cn 会 301 到 www.valency.cn：跨域直连 www，省掉每个图标一次 301 往返 */
   var ICON_HOST = (location.hostname === 'valency.cn') ? 'https://www.valency.cn' : '';
   var ICON_LOCAL = ICON_HOST + '/assets/icons/';
-  /* 图标总库（arena 仓库）：同源缺文件时的第二跳，不依赖它就能跑 */
-  var ICON_ARENA = 'https://cdn.jsdelivr.net/gh/lamp23333/arena-ai-leaderboards@main/assets/icons/';
+  /* 图标主源：jsDelivr（手机实测 0.3-0.6s）；cdn 域名不通时退 fastly 变体，最后落同源 */
+  var ICON_JS_C = 'https://cdn.jsdelivr.net/gh/lamp23333/lamp23333.github.io@main/assets/icons/';
+  var ICON_JS_F = 'https://fastly.jsdelivr.net/gh/lamp23333/lamp23333.github.io@main/assets/icons/';
   var ICON_CDN = ICON_BASE;
-  /* 本地有文件的（页面用到的厂商 100% 在此）：同源优先，缺了才退 CDN */
-  var CHAIN_LOCAL = [ICON_LOCAL, ICON_ARENA, ICON_CDN];
-  /* 本地没有的：直接走 @lobehub CDN，失败退同源 */
-  var CHAIN_CDN = [ICON_CDN, ICON_LOCAL];
-  /* 本地资产清单：命中就走 CHAIN_LOCAL，避免先打一次必然 404 的 lobehub */
+  var ICON_VER = '?v=20261210';   /* 换图标时改这个数字即可破 jsDelivr 缓存 */
+  /* 本地有文件的：jsDelivr -> fastly -> 同源 -> lobehub */
+  var CHAIN_LOCAL = [ICON_JS_C, ICON_JS_F, ICON_LOCAL, ICON_CDN];
+  /* 本地没有的（@lobehub 收录）：lobehub -> jsDelivr -> 同源 */
+  var CHAIN_CDN = [ICON_CDN, ICON_JS_C, ICON_LOCAL];
   var LOCAL_FILES = {
     'ace-studio.svg':1, 'agnesai.svg':1, 'ai2.svg':1, 'ai21.svg':1,
     'alibaba.svg':1, 'antgroup.svg':1, 'anthropic.svg':1, 'apodex.svg':1,
@@ -1063,7 +1070,7 @@
     var i = (parseInt(img.getAttribute('data-src-idx'), 10) || 0) + 1;
     if (file && i < list.length) {
       img.setAttribute('data-src-idx', i);
-      img.src = list[i] + file;
+      img.src = list[i] + file + ICON_VER;
       return;
     }
     img.replaceWith(Object.assign(document.createElement('span'), {
@@ -1087,7 +1094,7 @@
       "{className:'alb-logo-fallback',textContent:'" + initial + "'}))";
     var file = local ? local : (slug ? slug + '.svg' : '');
     var kind = (local || LOCAL_FILES[file]) ? 'l' : 'c';
-    var src = (kind === 'l' ? CHAIN_LOCAL : CHAIN_CDN)[0] + file;
+    var src = (kind === 'l' ? CHAIN_LOCAL : CHAIN_CDN)[0] + file + ICON_VER;
     // 逐级回退：本地 → arena CDN → arena raw → lobehub CDN，全失败才退字母块
     var onError = file
       ? ("albIconError(this,'" + file + "','" + initial + "')")
@@ -1566,12 +1573,29 @@
   }
 
   /* 依次尝试数据源，成功后记住可用的那个 */
+  /* 单源超时：避免某个源挂起时页面干等（raw 那种 8s 超时就是这么来的） */
+  function withTimeout(p, ms) {
+    return new Promise(function (resolve, reject) {
+      var t = setTimeout(function () { reject(new Error('timeout')); }, ms);
+      p.then(function (v) { clearTimeout(t); resolve(v); },
+             function (e) { clearTimeout(t); reject(e); });
+    });
+  }
+  /* jsDelivr 的 URL 追加当天日期，避免 12h 边缘缓存拿到昨天的数据 */
+  function dataUrl(base, path) {
+    var url = base + '/' + path;
+    if (url.indexOf('jsdelivr') >= 0) {
+      url += (url.indexOf('?') >= 0 ? '&' : '?') + 'd=' + dataDay();
+    }
+    return url;
+  }
+
   function fetchJSON(path, fromIndex) {
     var idx = typeof fromIndex === 'number' ? fromIndex : state.sourceIndex;
     if (idx >= DATA_SOURCES.length) {
       return Promise.reject(new Error('all data sources failed'));
     }
-    return fetch(DATA_SOURCES[idx] + '/' + path, { cache: 'default' })
+    return withTimeout(fetch(dataUrl(DATA_SOURCES[idx], path), { cache: 'default' }), 3000)
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         state.sourceIndex = idx;
@@ -1828,9 +1852,9 @@
   /* AA 数据与 Arena 完全分开：另一套文件、另一套状态 */
   /* 优先用同目录 data-aa（本地预览 / 同仓部署），再退到远端 */
   var AA_SOURCES = [
-    ((typeof DATA_HOST === 'string' ? DATA_HOST : '') + '/data-aa'),
-    'https://raw.githubusercontent.com/lamp23333/arena-ai-leaderboards/main/data-aa',
-    'https://cdn.jsdelivr.net/gh/lamp23333/arena-ai-leaderboards@main/data-aa'
+    'https://cdn.jsdelivr.net/gh/lamp23333/lamp23333.github.io@main/data-aa',
+    'https://fastly.jsdelivr.net/gh/lamp23333/lamp23333.github.io@main/data-aa',
+    ((typeof DATA_HOST === 'string' ? DATA_HOST : '') + '/data-aa')
   ];
 
   /* AA 榜单名称（三语） */
@@ -1901,7 +1925,7 @@
     if (idx >= AA_SOURCES.length) {
       return Promise.reject(new Error('aa sources failed'));
     }
-    return fetch(AA_SOURCES[idx] + '/' + path, { cache: 'default' })
+    return withTimeout(fetch(dataUrl(AA_SOURCES[idx], path), { cache: 'default' }), 3000)
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         aaState.sourceIndex = idx;
