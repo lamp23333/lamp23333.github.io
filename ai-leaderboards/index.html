@@ -1571,7 +1571,7 @@
     if (idx >= DATA_SOURCES.length) {
       return Promise.reject(new Error('all data sources failed'));
     }
-    return fetch(DATA_SOURCES[idx] + '/' + path, { cache: 'no-cache' })
+    return fetch(DATA_SOURCES[idx] + '/' + path, { cache: 'default' })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         state.sourceIndex = idx;
@@ -1901,7 +1901,7 @@
     if (idx >= AA_SOURCES.length) {
       return Promise.reject(new Error('aa sources failed'));
     }
-    return fetch(AA_SOURCES[idx] + '/' + path, { cache: 'no-cache' })
+    return fetch(AA_SOURCES[idx] + '/' + path, { cache: 'default' })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         aaState.sourceIndex = idx;
@@ -2253,14 +2253,20 @@
       return;
     }
     setStatus(t('loading'), false);
-
-    fetchJSON('latest.json')
-      .then(function (latest) {
-        state.date = latest.date || latest.path;
-        if (!state.date) throw new Error('latest.json has no date');
-        return fetchJSON(state.date + '/_index.json');
+    /* 首屏只花一次往返：boot.json 已把 date 与榜索引合并；取不到才退回旧的两步 */
+    fetchJSON('boot.json')
+      .catch(function () {
+        return fetchJSON('latest.json').then(function (latest) {
+          var d = latest.date || latest.path;
+          if (!d) throw new Error('latest.json has no date');
+          return fetchJSON(d + '/_index.json').then(function (index) {
+            index.date = index.date || d;
+            return index;
+          });
+        });
       })
       .then(function (index) {
+        state.date = index.date || state.date;
         state.boards = index.leaderboards || {};
         var slugs = orderSlugs(Object.keys(state.boards));
         if (!slugs.length) throw new Error('empty index');
