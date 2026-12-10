@@ -1070,65 +1070,110 @@
     });
   }
 
-  /* ---------- 图标加载：硬超时 + 失败源全局拉黑 ---------- */
-  /* img 的 TCP/TLS 卡死不会触发 onerror（实测能挂 30s），必须自己计时换源 */
-  var ICON_TIMEOUT = 3000;
-  var ICON_DEAD = {};          /* 判定失效的源：后续图标直接跳过 */
+  /* ---------- 图标加载：fetch + blob 并行竞速 ---------- */
+  /* 为什么不再用 <img> 逐级 onerror：
+     网络卡在 TLS 握手时 <img> 不会触发 onerror，会一直挂到浏览器自己的超时（实测 30s）；
+     fetch 能用 AbortController 硬切断，还能同时打多个源、谁先回用谁 */
+  var ICON_T_MIRROR = 3000;   /* 镜像（jsDelivr 系）单源硬超时 */
+  var ICON_T_LOCAL = 9000;    /* 同源：实测 2.5s/个，并发更慢，给足余量 */
+  var ICON_DEAD = {};         /* 已判定不可用的镜像，后续图标直接跳过 */
+  var ICON_CACHE = {};        /* file -> blob URL，同页复用 */
+  var ICON_PH = 'data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1 1%22%3E%3C/svg%3E';
 
-  function iconFirst(kind) {
-    var chain = (kind === 'l' ? CHAIN_LOCAL : CHAIN_CDN);
-    for (var i = 0; i < chain.length; i++) {
-      if (!ICON_DEAD[chain[i]]) return chain[i];
-    }
-    return chain[0] || ICON_BASE;
+  function iconT(base) { return base === ICON_LOCAL ? ICON_T_LOCAL : ICON_T_MIRROR; }
+
+  function fetchIcon(url, ms) {
+    var ctl = (typeof AbortController === 'function') ? new AbortController() : null;
+    var opts = { cache: 'force-cache' };
+    if (ctl) opts.signal = ctl.signal;
+    var timer = null;
+    var body = fetch(url, opts).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.blob();
+    });
+    var guard = new Promise(function (_, reject) {
+      timer = setTimeout(function () {
+        if (ctl) { try { ctl.abort(); } catch (e) {} }
+        reject(new Error('timeout'));
+      }, ms);
+    });
+    return Promise.race([body, guard]).then(function (b) { clearTimeout(timer); return b; },
+      function (e) { clearTimeout(timer); throw e; });
   }
 
-  /* 换到下一级可用源；没有下一级就退成首字母块 */
-  function albIconStep(img, file, initial) {
-    var kind = img.getAttribute('data-kind') === 'l' ? 'l' : 'c';
-    var chain = (kind === 'l' ? CHAIN_LOCAL : CHAIN_CDN);
-    var cur = img.getAttribute('data-src-base') || '';
-    var from = 0;
-    for (var i = 0; i < chain.length; i++) {
-      if (chain[i] === cur) { from = i + 1; break; }
+  /* 候选源：本地有文件的先同源；lobehub 收录的先 npmmirror（国内节点，实测 0.5s） */
+  function iconCandidates(file, kind) {
+    var list = [], i;
+    if (kind === 'l') {
+      list.push(ICON_LOCAL);
+      for (i = 0; i < ICON_MIRRORS.length; i++) {
+        if (!ICON_DEAD[ICON_MIRRORS[i]]) list.push(ICON_MIRRORS[i]);
+      }
+      if (!ICON_DEAD[ICON_CDN]) list.push(ICON_CDN);
+    } else {
+      if (!ICON_DEAD[ICON_CDN]) list.push(ICON_CDN);
+      for (i = 0; i < ICON_MIRRORS.length; i++) {
+        if (!ICON_DEAD[ICON_MIRRORS[i]]) list.push(ICON_MIRRORS[i]);
+      }
+      list.push(ICON_LOCAL);
     }
-    var next = '';
-    for (var j = from; j < chain.length; j++) {
-      if (!ICON_DEAD[chain[j]]) { next = chain[j]; break; }
-    }
-    if (file && next) {
-      img.setAttribute('data-src-base', next);
-      img.src = next + file + ICON_VER;
-      armIconTimer(img, file, initial);
-      return;
-    }
+    return list;
+  }
+
+  function iconNotes(base, good) {
+    /* 同源永不拉黑：它是唯一可靠源，慢也比没有强 */
+    if (base === ICON_LOCAL) return;
+    if (!good) ICON_DEAD[base] = true;   /* 镜像失败一次就拉黑，别让每个图标都白等 3s */
+  }
+
+  function iconFallback(img, initial) {
     var span = document.createElement('span');
     span.className = 'alb-logo-fallback';
     span.textContent = initial;
     if (img.parentNode) img.parentNode.replaceChild(span, img);
   }
 
-  function albIconFail(img, file, initial) {
-    var cur = img.getAttribute('data-src-base') || '';
-    if (cur) ICON_DEAD[cur] = true;
-    albIconStep(img, file, initial);
-  }
+  function loadIconFor(img, file, kind, initial) {
+    if (img.__albDone || !img.parentNode) return;
+    if (ICON_CACHE[file]) { img.src = ICON_CACHE[file]; img.__albDone = true; return; }
+    var cand = iconCandidates(file, kind);
+    if (!cand.length) { iconFallback(img, initial); return; }
+    var solved = false;
 
-  /* 保留旧名字，兼容可能存在的内联 onerror */
-  function albIconError(img, file, initial) { albIconFail(img, file, initial); }
+    function ok(blob, base) {
+      if (solved) return;
+      solved = true;
+      iconNotes(base, true);
+      var u = '';
+      try { u = URL.createObjectURL(blob); } catch (e) {}
+      if (!u) { iconFallback(img, initial); return; }
+      ICON_CACHE[file] = u;
+      img.src = u;
+      img.__albDone = true;
+    }
 
-  /* 3s 还没 onload 就判这个源卡死，立刻换源（这是「转半分钟」的根治） */
-  function armIconTimer(img, file, initial) {
-    if (img.__albT) { clearTimeout(img.__albT); img.__albT = null; }
-    img.__albDone = false;
-    img.__albT = setTimeout(function () {
-      if (img.__albDone || !img.parentNode) return;
-      var cur = img.getAttribute('data-src-base') || '';
-      if (cur) ICON_DEAD[cur] = true;
-      img.onerror = null;
-      try { img.src = ''; } catch (e) {}
-      albIconStep(img, file, initial);
-    }, ICON_TIMEOUT);
+    function next(i) {
+      if (solved || !img.parentNode) return;
+      if (i >= cand.length) { iconFallback(img, initial); return; }
+      var base = cand[i];
+      fetchIcon(base + file + ICON_VER, iconT(base))
+        .then(function (b) { ok(b, base); })
+        .catch(function () { iconNotes(base, false); next(i + 1); });
+    }
+
+    if (cand.length >= 2) {
+      /* 前两个候选并行：一个快一个死时，只花"快的那个"的时间 */
+      var pending = 2;
+      var miss = function () { pending--; if (pending === 0 && !solved) next(2); };
+      fetchIcon(cand[0] + file + ICON_VER, iconT(cand[0]))
+        .then(function (b) { ok(b, cand[0]); })
+        .catch(function () { iconNotes(cand[0], false); miss(); });
+      fetchIcon(cand[1] + file + ICON_VER, iconT(cand[1]))
+        .then(function (b) { ok(b, cand[1]); })
+        .catch(function () { iconNotes(cand[1], false); miss(); });
+    } else {
+      next(0);
+    }
   }
 
   var albIO = null;
@@ -1139,9 +1184,9 @@
         if (!e.isIntersecting) continue;
         var img = e.target;
         albIO.unobserve(img);
-        var f = img.getAttribute('data-file') || '';
-        var ini = img.getAttribute('data-initial') || '?';
-        if (f && !img.__albDone) armIconTimer(img, f, ini);
+        loadIconFor(img, img.getAttribute('data-file') || '',
+          img.getAttribute('data-kind') === 'l' ? 'l' : 'c',
+          img.getAttribute('data-initial') || '?');
       }
     }, { rootMargin: '300px' });
   }
@@ -1150,24 +1195,25 @@
     if (img.__alb) return;
     img.__alb = 1;
     var file = img.getAttribute('data-file') || '';
-    var initial = img.getAttribute('data-initial') || '?';
     if (!file) return;
-    img.onload = function () {
-      img.__albDone = true;
-      if (img.__albT) { clearTimeout(img.__albT); img.__albT = null; }
-    };
-    img.onerror = function () { albIconFail(img, file, initial); };
-    /* 缓存命中时 onload 可能已经错过 */
-    if (img.complete && img.naturalWidth > 0) { img.__albDone = true; return; }
-    /* 懒加载的图进视口前不发请求，别提前计时把它判死 */
+    var kind = img.getAttribute('data-kind') === 'l' ? 'l' : 'c';
+    if (ICON_CACHE[file]) { img.src = ICON_CACHE[file]; img.__albDone = true; return; }
     if (albIO) { albIO.observe(img); return; }
-    armIconTimer(img, file, initial);
+    loadIconFor(img, file, kind, img.getAttribute('data-initial') || '?');
   }
 
   function albWatchIcons(root) {
     if (!root || !root.querySelectorAll) return;
-    var list = root.querySelectorAll('img.alb-logo[data-file]');
-    for (var i = 0; i < list.length; i++) albAttach(list[i]);
+    var go = function () {
+      var list = root.querySelectorAll('img.alb-logo[data-file]');
+      for (var i = 0; i < list.length; i++) albAttach(list[i]);
+    };
+    /* 等两帧：占位图是 1x1，布局稳定前所有 img 都会落在视口内，懒加载就失效了 */
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(function () { requestAnimationFrame(go); });
+    } else {
+      setTimeout(go, 32);
+    }
   }
 
   /* 图标 + 失败时退回首字母块 */
@@ -1183,10 +1229,10 @@
     }
     var file = local ? local : (slug + '.svg');
     var kind = (local || LOCAL_FILES[file]) ? 'l' : 'c';
-    var first = iconFirst(kind);
-    // 换源/超时由 albAttach + armIconTimer 统一处理，不再写内联 onerror
-    return '<img class="alb-logo" src="' + first + file + ICON_VER + '" alt="" data-kind="' + kind + '"' +
-      ' data-src-base="' + esc(first) + '" data-file="' + esc(file) + '" data-initial="' + esc(initial) + '"' +
+    /* 先用透明占位：真正取图由 albAttach 用 fetch 竞速完成。
+       <img> 的 onerror 在网络卡死时不可靠，会挂到浏览器自己的超时（实测 30s） */
+    return '<img class="alb-logo" src="' + ICON_PH + '" alt="" data-kind="' + kind + '"' +
+      ' data-file="' + esc(file) + '" data-initial="' + esc(initial) + '"' +
       ' loading="lazy" decoding="async">';
   }
 
@@ -2359,64 +2405,6 @@
 
   /* ---------- 启动 ---------- */
 
-  /* ---------- 图标源探测：一次并行测速，记住最快的镜像 ---------- */
-  var ICON_SRC_KEY = 'alb_iconsrc_v3';
-  var ICON_SRC_TTL = 6 * 3600 * 1000;
-
-  function reorderIconChain(mirrors) {
-    if (!mirrors || !mirrors.length) return;
-    var rest = [];
-    for (var i = 0; i < ICON_MIRRORS.length; i++) {
-      if (mirrors.indexOf(ICON_MIRRORS[i]) < 0) rest.push(ICON_MIRRORS[i]);
-    }
-    ICON_MIRRORS = mirrors.concat(rest);
-    CHAIN_LOCAL = ICON_MIRRORS.concat([ICON_LOCAL, ICON_CDN]);
-    CHAIN_CDN = [ICON_CDN].concat(ICON_MIRRORS, [ICON_LOCAL]);
-  }
-
-  function loadIconOrder() {
-    try {
-      var o = JSON.parse(localStorage.getItem(ICON_SRC_KEY) || 'null');
-      if (!o || !o.t || !o.order || !o.order.length) return false;
-      if (Date.now() - o.t > ICON_SRC_TTL) return false;
-      for (var i = 0; i < (o.dead || []).length; i++) ICON_DEAD[o.dead[i]] = true;
-      reorderIconChain(o.order);
-      return true;
-    } catch (e) { return false; }
-  }
-
-  function probeIconSources() {
-    var probe = 'openai.svg';
-    var hosts = [ICON_TC, ICON_JS_F, ICON_GC];
-    var jobs = [];
-    for (var i = 0; i < hosts.length; i++) {
-      (function (h) {
-        var t0 = Date.now();
-        var url = h + probe + '?p=' + t0;
-        jobs.push(
-          withTimeout(fetch(url, { cache: 'no-store' }), 2500)
-            .then(function (r) {
-              return (r && r.ok) ? { h: h, ms: Date.now() - t0 } : { h: h, ms: 1e9 };
-            })
-            .catch(function () { return { h: h, ms: 1e9 }; })
-        );
-      })(hosts[i]);
-    }
-    Promise.all(jobs).then(function (res) {
-      res.sort(function (a, b) { return a.ms - b.ms; });
-      var order = [], dead = [];
-      for (var i = 0; i < res.length; i++) {
-        if (res[i].ms < 1e9) order.push(res[i].h); else dead.push(res[i].h);
-      }
-      for (var j = 0; j < dead.length; j++) ICON_DEAD[dead[j]] = true;
-      if (!order.length) return;
-      reorderIconChain(order);
-      try {
-        localStorage.setItem(ICON_SRC_KEY, JSON.stringify({ t: Date.now(), order: order, dead: dead }));
-      } catch (e) {}
-    }).catch(function () {});
-  }
-
   function boot() {
     if (!window.fetch) {
       setStatus('当前浏览器不支持 fetch，请更换浏览器', true);
@@ -2536,7 +2524,6 @@
   }
 
   initRowLimit();
-  if (!loadIconOrder()) probeIconSources();
   boot();
 })();
 </script>
