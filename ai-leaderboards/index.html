@@ -1,0 +1,2307 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title data-i18n="albPageTitle">AI 排行榜 - LAMP白炽灯</title>
+<meta name="description" content="Arena AI / LMArena 全部排行榜的每日快照，数据来自 HuggingFace 官方数据集。">
+
+<link rel="stylesheet" href="/style.css">
+
+<link rel="icon" type="image/x-icon" href="/favicon/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon/android-chrome-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon/android-chrome-512x512.png">
+<link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/favicon/site.webmanifest">
+
+<style>
+/* =========================================================
+   AI 排行榜页面专属样式
+   - 通用部分全部复用 style.css（字体 / 顶栏 / 容器 / 按钮）
+   - 这里只补表格、胶囊按钮、搜索框这些本页独有的东西
+   - 圆角、阴影、动效时长与 style.css 保持一致
+   ========================================================= */
+
+/* 内容比默认 760px 宽一点，表格才放得下 */
+.alb-container { max-width: 980px; }
+
+/* 分段小标题 */
+.alb-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9aa0a6;
+  margin: 0 0 10px 2px;
+}
+
+/* 页脚说明：左对齐，一项一行，label 与值之间只用空格 */
+.alb-footnote {
+  margin-top: 16px;
+  font-size: 12px;
+  color: #9aa0a6;
+  line-height: 1.9;
+  text-align: left;
+}
+.alb-footnote a { color: #06c; }
+.alb-footnote a:active { opacity: 0.6; }
+.alb-footnote .alb-note {
+  color: #b6bcc3;
+  font-size: 11px;
+  margin-left: 6px;
+}
+
+/* 横向滚动的胶囊列表（榜单 / 分类） */
+.alb-chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+  scrollbar-width: none;
+}
+.alb-chips::-webkit-scrollbar { display: none; }
+
+.alb-chip {
+  flex: 0 0 auto;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 999px;
+  padding: 7px 15px;
+  font: inherit;
+  font-size: 13px;
+  color: #444;
+  cursor: pointer;
+  transition: border-color 120ms ease, background 120ms ease, color 120ms ease,
+              transform 120ms ease;
+}
+@media (hover: hover) {
+  .alb-chip:hover { border-color: #ccc; }
+}
+.alb-chip:active { transform: scale(0.97); }
+.alb-chip[aria-pressed="true"] {
+  background: #eef4ff;
+  border-color: #cfe0ff;
+  color: #06c;
+  font-weight: 500;
+}
+
+/* 表格显示条数下拉 */
+.alb-limit {
+  flex: 0 0 auto;
+  font: inherit;
+  font-size: 13px;
+  color: #666;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 10px 10px;
+}
+.alb-limit:focus { outline: none; border-color: #cfe0ff; }
+
+/* 搜索框 + 计数 */
+.alb-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.alb-search {
+  flex: 1 1 220px;
+  min-width: 0;
+  font: inherit;
+  font-size: 14px;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 10px 14px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+  transition: border-color 120ms ease;
+}
+.alb-search:focus { outline: none; border-color: #cfe0ff; }
+
+.alb-count {
+  font-size: 12px;
+  color: #9aa0a6;
+  white-space: nowrap;
+}
+
+/* 表格外框 */
+.alb-table-wrap {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+  overflow: hidden;
+}
+
+/* 手机上横向滚动，不挤压列 */
+/* 表格滚动区：横向可滚，高度由「显示条数」限定，超出在容器内竖向滚动 */
+.alb-scroll {
+  overflow-x: auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  max-height: var(--alb-scroll-max, none);
+}
+
+.alb-table {
+  width: 100%;
+  min-width: 580px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.alb-table th,
+.alb-table td {
+  padding: 10px 12px;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid #f2f3f5;
+}
+
+.alb-table thead th {
+  background: #fafbfc;
+  font-size: 12px;
+  font-weight: 500;
+  color: #6b7280;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.alb-table tbody tr:last-child td { border-bottom: none; }
+.alb-table tbody tr { transition: background 120ms ease; }
+@media (hover: hover) {
+  .alb-table tbody tr:hover { background: #fafbfc; }
+}
+
+/* 表头排序按钮 */
+.alb-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: inherit;
+  cursor: pointer;
+}
+.alb-sort:active { opacity: 0.6; }
+
+.alb-arrow {
+  font-size: 9px;
+  line-height: 1;
+  opacity: 0.45;
+}
+.alb-sort[data-active="true"] .alb-arrow { opacity: 1; color: #06c; }
+
+/* 单元格 */
+.alb-rank { width: 52px; color: #9aa0a6; font-size: 13px; }
+.alb-model { font-weight: 500; color: #222; }
+.alb-vendor { color: #8a9099; font-size: 13px; }
+.alb-ci { color: #b0b6bd; font-size: 12px; }
+
+/* 数字列字宽一致（不是等宽字体，只是数字等宽） */
+.alb-num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* 加载 / 空 / 错误状态 */
+.alb-status {
+  padding: 20px 4px;
+  text-align: center;
+  font-size: 13px;
+  color: #9aa0a6;
+}
+.alb-status.is-error { color: #c0392b; }
+
+/* ---------- 顶部滑块：切换数据源 ---------- */
+
+.alb-switch {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto 22px;
+  padding: 3px;
+  background: #f4f5f7;
+  border: 1px solid #eee;
+  border-radius: 999px;
+}
+
+/* 白色滑块本体：宽度和位置都由 JS 量当前按钮决定 */
+.alb-switch-thumb {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  height: calc(100% - 6px);
+  background: #fff;
+  border-radius: 999px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+  transition: transform 120ms ease, width 120ms ease;
+}
+
+.alb-switch-btn {
+  position: relative;
+  z-index: 1;
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  color: #6b7280;
+  padding: 8px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 120ms ease;
+  white-space: nowrap;
+}
+.alb-switch-btn[aria-selected="true"] { color: #06c; font-weight: 500; }
+.alb-switch-btn:active { opacity: 0.7; }
+
+/* 两个数据源各自一块，切换时只显示其中一个 */
+.alb-view[hidden] { display: none; }
+
+/* ---------- 模型图标 ---------- */
+
+.alb-model-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.alb-logo {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  object-fit: contain;
+  opacity: 0.92;
+}
+
+/* 没有对应图标时用首字母占位 */
+.alb-logo-fallback {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  border-radius: 5px;
+  background: #f0f1f3;
+  color: #9aa0a6;
+  font-size: 10px;
+  line-height: 18px;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* 思考强度小胶囊（跟在模型名后面） */
+.alb-effort {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #eef4ff;
+  border: 1px solid #dfe9ff;
+  color: #3b82f6;
+  font-size: 11px;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+/* 「思考关闭」用灰色，跟档位（蓝）区分开 */
+.alb-effort.is-off {
+  background: #f3f4f6;
+  border-color: #e5e7eb;
+  color: #6b7280;
+}
+
+/* 底部返回按钮的样式已移除 */
+/* 手机上更紧凑 */
+@media (max-width: 500px) {
+  .alb-container { padding: 16px 14px; }
+  .alb-table { font-size: 13px; }
+  .alb-table th,
+  .alb-table td { padding: 9px 10px; }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- 顶栏 -->
+<div class="nav">
+  <div class="nav-left">
+    <a class="nav-avatar" href="/" aria-label="返回主页"><img class="avatar" src="/avatar.png" alt="头像"></a>
+    <a class="nav-name" href="/" data-i18n="siteName">LAMP白炽灯</a>
+  </div>
+
+  <div class="lang-dropdown">
+    <button class="lang-btn" type="button" aria-label="切换语言" aria-haspopup="true" aria-expanded="false">
+      <img src="/icons/globe.svg" alt="">
+    </button>
+    <div class="lang-menu" role="menu">
+      <button type="button" data-lang="zh" role="menuitem">中文（简体）</button>
+      <button type="button" data-lang="zh-tw" role="menuitem">中文（繁體）</button>
+      <button type="button" data-lang="en" role="menuitem">English</button>
+    </div>
+  </div>
+</div>
+
+<!-- 主体 -->
+<div class="container alb-container">
+
+  <h1 data-i18n="albTitle">AI 排行榜</h1>
+
+  <!-- 顶部滑块：切换两个数据源 -->
+  <div class="alb-switch" id="alb-switch" role="tablist">
+    <span class="alb-switch-thumb" id="alb-switch-thumb"></span>
+    <button class="alb-switch-btn" type="button" role="tab" data-view="arena" aria-selected="true">Arena</button>
+    <button class="alb-switch-btn" type="button" role="tab" data-view="aa" aria-selected="false">Artificial Analysis</button>
+  </div>
+
+  <!-- ================= 视图一：LMArena ================= -->
+  <div class="alb-view" id="alb-view-arena">
+
+    <div class="alb-label" data-i18n="albBoardsLabel">榜单</div>
+    <div class="alb-chips" id="alb-boards"></div>
+
+    <div class="alb-label" id="alb-category-label" data-i18n="albCategoryLabel">分类</div>
+    <div class="alb-chips" id="alb-categories"></div>
+
+    <div class="alb-tools">
+      <input class="alb-search" id="alb-search" type="search" autocomplete="off"
+             data-i18n-placeholder="albSearchPlaceholder" placeholder="搜索模型或厂商">
+      <div class="alb-count">
+        <span id="alb-count">0</span> <span data-i18n="albUnit">个模型</span>
+      </div>
+      <select class="alb-limit" id="alb-limit">
+        <option value="25">25</option>
+        <option value="50" selected>50</option>
+        <option value="100">100</option>
+        <option value="200">200</option>
+        <option value="0" data-i18n="albRowsAll">全部</option>
+      </select>
+    </div>
+
+    <div class="alb-table-wrap">
+      <div class="alb-scroll">
+        <table class="alb-table">
+          <thead>
+            <tr>
+              <th class="alb-rank">
+                <button class="alb-sort" type="button" data-sort-key="rank" data-active="true">
+                  <span data-i18n="albRank">#</span><span class="alb-arrow" aria-hidden="true">▲</span>
+                </button>
+              </th>
+              <th>
+                <button class="alb-sort" type="button" data-sort-key="model">
+                  <span data-i18n="albModel">模型</span><span class="alb-arrow" aria-hidden="true">▲</span>
+                </button>
+              </th>
+              <th><span data-i18n="albVendor">厂商</span></th>
+              <th>
+                <button class="alb-sort" type="button" data-sort-key="score">
+                  <span data-i18n="albScore">分数</span><span class="alb-arrow" aria-hidden="true">▲</span>
+                </button>
+              </th>
+              <th>
+                <button class="alb-sort" type="button" data-sort-key="votes">
+                  <span data-i18n="albVotes">票数</span><span class="alb-arrow" aria-hidden="true">▲</span>
+                </button>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="alb-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="alb-status" id="alb-status">—</div>
+
+    <div class="alb-footnote">
+      <div><span data-i18n="albSourceLabel">数据来源</span>
+        <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena Leaderboard Dataset</a>
+      </div>
+      <div><span data-i18n="albSnapshotLabel">快照日期</span> <span id="alb-snapshot">—</span></div>
+      <div><span data-i18n="albBoardDateLabel">本榜数据</span> <span id="alb-board-date">—</span><span class="alb-note" data-i18n="albDateNote">各榜更新节奏不同，并非每日更新</span></div>
+    </div>
+
+  </div>
+
+  <!-- ================= 视图二：Artificial Analysis ================= -->
+  <div class="alb-view" id="alb-view-aa" hidden>
+
+    <div class="alb-chips" id="alb-aa-boards" role="group"></div>
+
+    <div class="alb-tools">
+      <input class="alb-search" id="alb-aa-search" type="search" autocomplete="off"
+             data-i18n-placeholder="albSearchPlaceholder" placeholder="搜索模型或厂商">
+      <div class="alb-count">
+        <span id="alb-aa-count">0</span> <span data-i18n="albUnit">个模型</span>
+      </div>
+      <select class="alb-limit" id="alb-aa-limit">
+        <option value="25">25</option>
+        <option value="50" selected>50</option>
+        <option value="100">100</option>
+        <option value="200">200</option>
+        <option value="0" data-i18n="albRowsAll">全部</option>
+      </select>
+    </div>
+
+    <div class="alb-table-wrap">
+      <div class="alb-scroll">
+        <table class="alb-table" id="alb-aa-table">
+          <thead>
+            <tr id="alb-aa-head"></tr>
+          </thead>
+          <tbody id="alb-aa-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="alb-status" id="alb-aa-status">—</div>
+
+    <div class="alb-footnote">
+      <div><span data-i18n="albSourceLabel">数据来源</span>
+        <a href="https://artificialanalysis.ai/data-api" target="_blank" rel="noopener noreferrer">Artificial Analysis Intelligence Index</a>
+      </div>
+      <div><span data-i18n="albSnapshotLabel">快照日期</span> <span id="alb-aa-date">—</span></div>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="/lang.js"></script>
+
+<script>
+/* =========================================================
+   AI 排行榜
+   ------------------------------------------------------------------
+   数据仓库：https://github.com/lamp23333/arena-ai-leaderboards
+     data/latest.json              → { date }
+     data/<date>/_index.json       → 26 个榜单的汇总（含分类清单）
+     data/<date>/<slug>.json       → 单榜的「综合」榜
+     data/<date>/all/<slug>.json   → 单榜的全部分类
+
+   为什么分两步取：综合榜文件很小（几十 KB），全分类文件可能上 MB，
+   所以首屏只取综合榜，用户切到别的分类时才去取全分类。
+   ========================================================= */
+(function () {
+  'use strict';
+
+  /* 数据源：第一个失败自动退到下一个（GitHub 直连在国内偶尔不稳） */
+  var DATA_SOURCES = [
+    'https://raw.githubusercontent.com/lamp23333/arena-ai-leaderboards/main/data',
+    'https://cdn.jsdelivr.net/gh/lamp23333/arena-ai-leaderboards@main/data'
+  ];
+
+  /* 榜单显示顺序：常看的排前面，其余按字母 */
+  var PRIORITY = [
+    'text', 'webdev', 'vision', 'text-to-image', 'text-to-video',
+    'image-to-video', 'image-edit', 'agent', 'document', 'search', 'video-edit'
+  ];
+
+  /* 小词不大写：text-to-image → Text to Image */
+  var LOWERCASE_WORDS = ['to', 'and', 'of', 'the', 'for'];
+
+  /* 榜单按钮名：直接用 arena.ai 官方的板块命名
+     （取自 arena.ai/sitemap.xml 的 /leaderboard/... 路径）
+     没有列出的 slug 会回落到 pretty() */
+  var BOARD_LABELS = {
+    'text': 'Text',
+    'text-factuality': 'Text Factuality',
+    'text-style-control': 'Text Style Control',
+    'vision': 'Vision',
+    'vision-style-control': 'Vision Style Control',
+    'search': 'Search',
+    'search-factuality': 'Search Factuality',
+    'search-style-control': 'Search Style Control',
+    'document': 'Document',
+    'document-style-control': 'Document Style Control',
+    'webdev': 'WebDev',
+    'text-to-image': 'Text to Image',
+    'image-edit': 'Image Edit',
+    'text-to-video': 'Text to Video',
+    'image-to-video': 'Image to Video',
+    'video-edit': 'Video Edit',
+    'agent': 'Agent',
+    'agent-capability': 'Agent · Capability',
+    'agent-task-outcome': 'Agent · Task Outcome',
+    'agent-task-outcome-explicit': 'Agent · Task Outcome Explicit',
+    'agent-tool-efficiency': 'Agent · Tool Efficiency',
+    'agent-tool-hallucination': 'Agent · Tool Hallucination',
+    'agent-steerability': 'Agent · Steerability',
+    'agent-praise-complaint': 'Agent · Praise & Complaint',
+    'agent-bash-reliability': 'Agent · Bash Reliability',
+    'agent-bash-recovery-steps': 'Agent · Bash Recovery'
+  };
+
+  /* 榜单中文名（对应 arena.ai 官方板块，非直译） */
+  var BOARD_LABELS_CN = {
+    'text': '文本',
+    'text-factuality': '文本 · 事实性',
+    'text-style-control': '文本 · 风格控制',
+    'vision': '视觉',
+    'vision-style-control': '视觉 · 风格控制',
+    'search': '搜索',
+    'search-factuality': '搜索 · 事实性',
+    'search-style-control': '搜索 · 风格控制',
+    'document': '文档',
+    'document-style-control': '文档 · 风格控制',
+    'webdev': '网页开发',
+    'text-to-image': '文生图',
+    'image-edit': '图像编辑',
+    'text-to-video': '文生视频',
+    'image-to-video': '图生视频',
+    'video-edit': '视频编辑',
+    'agent': '智能体',
+    'agent-capability': '智能体 · 能力',
+    'agent-task-outcome': '智能体 · 任务完成',
+    'agent-task-outcome-explicit': '智能体 · 任务完成（显式）',
+    'agent-tool-efficiency': '智能体 · 工具效率',
+    'agent-tool-hallucination': '智能体 · 工具幻觉',
+    'agent-steerability': '智能体 · 可控性',
+    'agent-praise-complaint': '智能体 · 好评与差评',
+    'agent-bash-reliability': '智能体 · Bash 可靠性',
+    'agent-bash-recovery-steps': '智能体 · Bash 恢复'
+  };
+
+  var BOARD_LABELS_TW = {
+    'text': '文字',
+    'text-factuality': '文字 · 事實性',
+    'text-style-control': '文字 · 風格控制',
+    'vision': '視覺',
+    'vision-style-control': '視覺 · 風格控制',
+    'search': '搜尋',
+    'search-factuality': '搜尋 · 事實性',
+    'search-style-control': '搜尋 · 風格控制',
+    'document': '文件',
+    'document-style-control': '文件 · 風格控制',
+    'webdev': '網頁開發',
+    'text-to-image': '文生圖',
+    'image-edit': '圖像編輯',
+    'text-to-video': '文生影片',
+    'image-to-video': '圖生影片',
+    'video-edit': '影片編輯',
+    'agent': '智慧代理',
+    'agent-capability': '智慧代理 · 能力',
+    'agent-task-outcome': '智慧代理 · 任務完成',
+    'agent-task-outcome-explicit': '智慧代理 · 任務完成（顯式）',
+    'agent-tool-efficiency': '智慧代理 · 工具效率',
+    'agent-tool-hallucination': '智慧代理 · 工具幻覺',
+    'agent-steerability': '智慧代理 · 可控性',
+    'agent-praise-complaint': '智慧代理 · 好評與負評',
+    'agent-bash-reliability': '智慧代理 · Bash 可靠性',
+    'agent-bash-recovery-steps': '智慧代理 · Bash 復原'
+  };
+
+  /* 分类按钮名：同样按官方 URL 里的 slug 命名 */
+  var CATEGORY_LABELS = {
+    'chinese': 'Chinese',
+    'coding': 'Coding',
+    'creative_writing': 'Creative Writing',
+    'creative_writing_vision': 'Creative Writing',
+    'english': 'English',
+    'exclude_ties': 'Exclude Ties',
+    'expert': 'Expert',
+    'french': 'French',
+    'german': 'German',
+    'hard_prompts': 'Hard Prompts',
+    'hard_prompts_english': 'Hard Prompts (English)',
+    'industry_business_and_management_and_financial_operations': 'Industry · Business & Finance',
+    'industry_entertainment_and_sports_and_media': 'Industry · Media & Sports',
+    'industry_legal_and_government': 'Industry · Legal & Government',
+    'industry_life_and_physical_and_social_science': 'Industry · Science',
+    'industry_mathematical': 'Industry · Mathematical',
+    'industry_medicine_and_healthcare': 'Industry · Healthcare',
+    'industry_software_and_it_services': 'Industry · Software & IT',
+    'industry_writing_and_literature_and_language': 'Industry · Writing & Language',
+    'instruction_following': 'Instruction Following',
+    'japanese': 'Japanese',
+    'korean': 'Korean',
+    'longer_query': 'Longer Query',
+    'math': 'Math',
+    'multi_turn': 'Multi-Turn',
+    'non_english': 'Non-English',
+    'polish': 'Polish',
+    'russian': 'Russian',
+    'spanish': 'Spanish',
+    'captioning': 'Captioning',
+    'diagram': 'Diagram',
+    'entity_recognition': 'Entity Recognition',
+    'homework': 'Homework',
+    'humor': 'Humor',
+    'ocr': 'OCR',
+    'webdev-html': 'HTML',
+    'webdev-react': 'React',
+    'image_to_webdev': 'Image to WebDev',
+    'agentic': 'Agentic',
+    'multi_image_edit': 'Multi Image Edit',
+    'multi_image_edit_agentic': 'Multi Image Edit (Agentic)',
+    '3d_modeling': '3D Modeling',
+    'art': 'Art',
+    'cartoon': 'Cartoon',
+    'commercial_design': 'Commercial Design',
+    'photorealistic': 'Photorealistic',
+    'portraits': 'Portraits',
+    'text_rendering': 'Text Rendering',
+    'chat': 'Chat',
+    'code': 'Code',
+    'work': 'Work',
+    'single_image': 'Single Image',
+    'single_image_agentic': 'Single Image (Agentic)'
+  };
+
+  /* 分类中文名 */
+  var CATEGORY_LABELS_CN = {
+    'chinese': '中文', 'coding': '编程', 'creative_writing': '创意写作',
+    'creative_writing_vision': '创意写作', 'english': '英语', 'exclude_ties': '去除平局',
+    'expert': '专家', 'french': '法语', 'german': '德语',
+    'hard_prompts': '高难题', 'hard_prompts_english': '高难题（英语）',
+    'industry_business_and_management_and_financial_operations': '行业 · 商业与金融',
+    'industry_entertainment_and_sports_and_media': '行业 · 娱乐与体育',
+    'industry_legal_and_government': '行业 · 法律与政务',
+    'industry_life_and_physical_and_social_science': '行业 · 自然科学',
+    'industry_mathematical': '行业 · 数学',
+    'industry_medicine_and_healthcare': '行业 · 医疗健康',
+    'industry_software_and_it_services': '行业 · 软件与 IT',
+    'industry_writing_and_literature_and_language': '行业 · 写作与语言',
+    'instruction_following': '指令遵循', 'japanese': '日语', 'korean': '韩语',
+    'longer_query': '长提问', 'math': '数学', 'multi_turn': '多轮',
+    'non_english': '非英语', 'polish': '波兰语', 'russian': '俄语', 'spanish': '西班牙语',
+    'captioning': '图像描述', 'diagram': '图表理解', 'entity_recognition': '实体识别',
+    'homework': '作业题', 'humor': '幽默', 'ocr': 'OCR',
+    'webdev': '网页开发', 'webdev-html': 'HTML', 'webdev-react': 'React',
+    'image_to_webdev': '图生网页', 'agentic': '智能体',
+    'multi_image_edit': '多图编辑', 'multi_image_edit_agentic': '多图编辑（智能体）',
+    '3d_modeling': '3D 建模', 'art': '艺术', 'cartoon': '卡通',
+    'commercial_design': '商业设计', 'photorealistic': '写实', 'portraits': '人像',
+    'text_rendering': '文字渲染',
+    'chat': '对话', 'code': '代码', 'work': '办公',
+    'single_image': '单图', 'single_image_agentic': '单图（智能体）'
+  };
+
+  var CATEGORY_LABELS_TW = {
+    'chinese': '中文', 'coding': '程式設計', 'creative_writing': '創意寫作',
+    'creative_writing_vision': '創意寫作', 'english': '英文', 'exclude_ties': '去除平局',
+    'expert': '專家', 'french': '法文', 'german': '德文',
+    'hard_prompts': '高難題', 'hard_prompts_english': '高難題（英文）',
+    'industry_business_and_management_and_financial_operations': '行業 · 商業與金融',
+    'industry_entertainment_and_sports_and_media': '行業 · 娛樂與體育',
+    'industry_legal_and_government': '行業 · 法律與政務',
+    'industry_life_and_physical_and_social_science': '行業 · 自然科學',
+    'industry_mathematical': '行業 · 數學',
+    'industry_medicine_and_healthcare': '行業 · 醫療健康',
+    'industry_software_and_it_services': '行業 · 軟體與 IT',
+    'industry_writing_and_literature_and_language': '行業 · 寫作與語言',
+    'instruction_following': '指令遵循', 'japanese': '日文', 'korean': '韓文',
+    'longer_query': '長提問', 'math': '數學', 'multi_turn': '多輪',
+    'non_english': '非英文', 'polish': '波蘭文', 'russian': '俄文', 'spanish': '西班牙文',
+    'captioning': '圖像描述', 'diagram': '圖表理解', 'entity_recognition': '實體辨識',
+    'homework': '作業題', 'humor': '幽默', 'ocr': 'OCR',
+    'webdev': '網頁開發', 'webdev-html': 'HTML', 'webdev-react': 'React',
+    'image_to_webdev': '圖生網頁', 'agentic': '智慧代理',
+    'multi_image_edit': '多圖編輯', 'multi_image_edit_agentic': '多圖編輯（智慧代理）',
+    '3d_modeling': '3D 建模', 'art': '藝術', 'cartoon': '卡通',
+    'commercial_design': '商業設計', 'photorealistic': '寫實', 'portraits': '人像',
+    'text_rendering': '文字渲染',
+    'chat': '對話', 'code': '程式碼', 'work': '辦公',
+    'single_image': '單圖', 'single_image_agentic': '單圖（智慧代理）'
+  };
+
+  /* ---------- 厂商图标 ---------- */
+  /* 统一从一个 CDN 取 SVG，slug 来自 @lobehub/icons-static-svg（AI 品牌图标集） */
+  var ICON_BASE = 'https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/';
+
+  /* 图标统一放在 assets/icons/：多数是 @lobehub 图标集的本地副本，
+     少数 CDN 未收录的（取自厂商官网）也在同一目录，见 LOCAL_LOGOS */
+  var ICON_LOCAL = '/assets/icons/';
+  var ICON_CDN = ICON_BASE;
+
+  /* CDN 没收录、图标来自厂商官网的文件名（同样放在 assets/icons/）
+     已统一处理成单色（CDN 那套是 fill="currentColor"，在 <img> 里渲染为黑） */
+  var LOCAL_LOGOS = {
+    'thinky': 'thinking-machines.svg',
+    'opengvlab': 'opengvlab.svg',
+    'diffbot': 'diffbot.svg',
+    'unisound': 'unisound.svg',
+    'openbmb': 'openbmb.svg',
+    'genmo': 'genmo.png'
+  };
+
+  /* 数据里的 vendor → 图标 slug；没列到的 vendor 用首字母占位 */
+  var VENDOR_ICONS = {
+    'openai': 'openai',
+    'google': 'google',
+    'anthropic': 'anthropic',
+    'alibaba': 'alibaba',
+    'meta': 'meta',
+    'xai': 'xai',
+    'zai': 'zai',
+    'mistral': 'mistral',
+    'deepseek': 'deepseek',
+    'tencent': 'tencent',
+    'xiaomi': 'xiaomi',
+    'minimax': 'minimax',
+    'moonshot': 'moonshot',
+    'nvidia': 'nvidia',
+    'bytedance': 'bytedance',
+    'stepfun': 'stepfun',
+    'amazon': 'aws',
+    'allenai': 'ai2',
+    'ibm': 'ibm',
+    'bfl': 'bfl',
+    'microsoft': 'microsoft',
+    'microsoft-ai': 'microsoft',
+    'cohere': 'cohere',
+    'baidu': 'baidu',
+    'upstage': 'upstage',
+    'kling': 'kling',
+    'reflection': 'reflection',
+    'reve': 'reve',
+    'luma-ai': 'luma',
+    'recraft': 'recraft',
+    'krea': 'krea',
+    'ideogram': 'ideogram',
+    'runway': 'runway',
+    'ant-group': 'antgroup',
+    'shengshu': 'vidu',
+    'pika': 'pika',
+    'perplexity': 'perplexity',
+    'poolside': 'poolside',
+    'kwaikat': 'kuaishou',
+    'arcee-ai': 'arcee',
+    'stability': 'stability',
+    'meituan': 'meituan',
+    'aorizon': 'happyhorse',
+    'liquid': 'liquid',
+    'agnesai': 'agnesai',
+    'lightricks': 'lightricks',
+    'pixverse': 'pixverse',
+    'internlm': 'internlm',
+    'baichuan': 'baichuan',
+    'reka': 'reka',
+    'pruna': 'prunaai',
+    'llava': 'llava',
+    'skyreel': 'skywork',
+    'tii': 'tii',
+    'nousresearch': 'nousresearch',
+    'snowflake': 'snowflake',
+    'huggingface': 'huggingface',
+    'together': 'together',
+    'synlan': 'iflytekcloud',
+    'kandinsky': 'kandinsky',
+    'leonardo-ai': 'leonardo',
+
+    /* 2026-12 批量补齐：全部取官网/官方库的原始矢量，统一成单色
+       ai21 = 官网横向字标；speechmatics = 官网 logo 删掉文字只留圆环；
+       rime = 首页 inline SVG；inception = HTML 内 data:image/svg+xml。
+       genmo / zeroone 官网只提供位图，走 LOCAL_LOGOS（单色 PNG） */
+    'elevenlabs': 'elevenlabs',
+    'pruna-ai': 'prunaai',
+    'luma-labs': 'luma',
+    'fish-audio': 'fish-audio',
+    'bria': 'bria',
+    'assemblyai': 'assemblyai',
+    'skywork-ai': 'skywork',
+    'suno': 'suno',
+    'fal': 'fal',
+    'apple': 'apple',
+    'ace-studio': 'ace-studio',
+    'coqui': 'coqui',
+    'zoom': 'zoom',
+    'deepgram': 'deepgram',
+    'inclusionai': 'antgroup',
+    'alibaba-ath': 'alibaba',
+    'bytedance-seed': 'bytedance',
+    'lg-ai-research': 'lg',
+    'deepslate': 'deepseek',
+    'spacexai': 'xai',
+    'stability-ai': 'stability',
+    'gladia': 'gladia',
+    'gradium': 'gradium',
+    'noiz': 'noiz',
+    'phonic': 'phonic',
+    'kugelaudio': 'kugelaudio',
+    'inworld': 'inworld',
+    'rime': 'rime',
+    'inception-ai': 'inception',
+    'ai21': 'ai21',
+    'speechmatics': 'speechmatics',
+    'genmo': 'genmo',
+    'zeroone-ai': 'zeroone',
+    'sand-ai': 'sand-ai',
+    'smallest-ai': 'smallest-ai',
+    'maya-research': 'maya-research',
+    'cartesia': 'cartesia',
+    'zyphra': 'zyphra',
+    'boson-ai': 'boson-ai',
+    'silma-ai': 'silma-ai',
+    'bland-ai': 'bland-ai',
+    'rev-ai': 'rev-ai',
+    'modulate': 'modulate',
+    'openvoice': 'openvoice',
+    'lokutor': 'lokutor',
+    'vui-labs': 'vui-labs',
+    'utopai-studios': 'utopai-studios',
+    'metavoice': 'metavoice',
+    'nanbeige': 'nanbeige',
+    'kyutai': 'kyutai',
+    'neuphonic': 'neuphonic',
+    'creatify': 'creatify',
+    'hume-ai': 'hume-ai',
+    'apodex': 'apodex',
+    'black-forest-labs': 'bfl',
+    'mureka': 'mureka',
+    'resemble-ai': 'resemble-ai',
+    'salesforce': 'salesforce',
+    'speechifyai': 'speechify',
+    'korea-telecom': 'korea-telecom',
+    'sk-telecom': 'sk-telecom',
+    'heygen': 'heygen',
+    'krafton': 'krafton'
+  };
+
+  /* 厂商的正式写法（显示用；图标仍走 VENDOR_ICONS） */
+  var VENDOR_LABELS = {
+    'openai': 'OpenAI',
+    'anthropic': 'Anthropic',
+    'google': 'Google',
+    'meta': 'Meta',
+    'xai': 'xAI',
+    'microsoft': 'Microsoft',
+    'microsoft-ai': 'Microsoft',
+    'amazon': 'Amazon',
+    'nvidia': 'NVIDIA',
+    'ibm': 'IBM',
+    'cohere': 'Cohere',
+    'perplexity': 'Perplexity',
+    'deepseek': 'DeepSeek',
+    'alibaba': 'Alibaba',
+    'zai': 'Z.ai',
+    'moonshot': 'Moonshot AI',
+    'minimax': 'MiniMax',
+    'xiaomi': 'Xiaomi',
+    'bytedance': 'ByteDance',
+    'tencent': 'Tencent',
+    'baidu': 'Baidu',
+    'stepfun': 'StepFun',
+    'mistral': 'Mistral AI',
+    'allenai': 'Ai2',
+    'arcee-ai': 'Arcee AI',
+    'inception-ai': 'Inception Labs',
+    'reflection': 'Reflection AI',
+    'luma-ai': 'Luma AI',
+    'bfl': 'Black Forest Labs',
+    'stability': 'Stability AI',
+    'liquid': 'Liquid AI',
+    'agnesai': 'Agnes AI',
+    'inclusionai': 'InclusionAI',
+    'ant-group': 'Ant Group',
+    'jd': 'JD.com',
+    'kwaikat': 'Kuaishou',
+    'kling': 'Kling AI',
+    'shengshu': 'Shengshu',
+    'meituan': 'Meituan',
+    'upstage': 'Upstage',
+    'reka': 'Reka AI',
+    'baichuan': 'Baichuan',
+    'internlm': 'InternLM',
+    'openbmb': 'OpenBMB',
+    'opengvlab': 'OpenGVLab',
+    'zeroone-ai': '01.AI',
+    'llava': 'LLaVA',
+    'ideogram': 'Ideogram',
+    'recraft': 'Recraft',
+    'krea': 'Krea',
+    'runway': 'Runway',
+    'pika': 'Pika',
+    'poolside': 'Poolside',
+    'reve': 'Reve',
+    'thinky': 'Thinking Machines',
+    'synlan': 'Synlan',
+    'aorizon': 'Aorizon',
+    'skyreel': 'SkyReels',
+    'hidream': 'HiDream',
+    'diffbot': 'Diffbot',
+    'genmo': 'Genmo',
+    'kandinsky': 'Kandinsky',
+    'leonardo-ai': 'Leonardo.AI',
+    'unisound': 'Unisound'
+  };
+
+  /* 有官方中文名的厂商（简体） */
+  var VENDOR_LABELS_CN = {
+    'nanbeige': 'BOSS直聘',
+    'google': '谷歌',
+    'microsoft': '微软',
+    'microsoft-ai': '微软',
+    'amazon': '亚马逊',
+    'nvidia': '英伟达',
+    'alibaba': '阿里巴巴',
+    'deepseek': '深度求索',
+    'zai': '智谱',
+    'moonshot': '月之暗面',
+    'xiaomi': '小米',
+    'bytedance': '字节跳动',
+    'tencent': '腾讯',
+    'baidu': '百度',
+    'stepfun': '阶跃星辰',
+    'meituan': '美团',
+    'kwaikat': '快手',
+    'kling': '可灵',
+    'shengshu': '生数科技',
+    'unisound': '云知声',
+    'zeroone-ai': '零一万物',
+    'ant-group': '蚂蚁集团',
+    'jd': '京东',
+    'baichuan': '百川智能',
+    'internlm': '书生'
+  };
+
+  /* 有官方中文名的厂商（繁體，台湾用语） */
+  var VENDOR_LABELS_TW = {
+    'nanbeige': 'BOSS直聘',
+    'microsoft': '微軟',
+    'microsoft-ai': '微軟',
+    'amazon': '亞馬遜',
+    'nvidia': '輝達',
+    'alibaba': '阿里巴巴',
+    'deepseek': '深度求索',
+    'zai': '智譜',
+    'moonshot': '月之暗面',
+    'xiaomi': '小米',
+    'bytedance': '字節跳動',
+    'tencent': '騰訊',
+    'baidu': '百度',
+    'stepfun': '階躍星辰',
+    'meituan': '美團',
+    'kwaikat': '快手',
+    'kling': '可靈',
+    'shengshu': '生數科技',
+    'unisound': '雲知聲',
+    'zeroone-ai': '零一萬物',
+    'ant-group': '螞蟻集團',
+    'jd': '京東',
+    'baichuan': '百川智能',
+    'internlm': '書生'
+  };
+
+  /* 厂商名显示：查表；查不到就把 slug 变成首字母大写 */
+  function vendorLabel(value) {
+    var key = String(value || '').trim().toLowerCase();
+    if (!key) return '—';
+
+    var lang = langKey();
+    var local = lang === 'cn' ? VENDOR_LABELS_CN : (lang === 'tw' ? VENDOR_LABELS_TW : null);
+    if (local && local[key]) return local[key];
+
+    if (VENDOR_LABELS[key]) return VENDOR_LABELS[key];
+    return key.replace(/[-_]+/g, ' ').replace(/\b[a-z]/g, function (c) {
+      return c.toUpperCase();
+    });
+  }
+
+  /* 图标 + 失败时退回首字母块 */
+  function logoHTML(vendor, name) {
+    var key = String(vendor || '').toLowerCase().trim();
+    var local = LOCAL_LOGOS[key];
+    var slug = iconSlugFor(vendor, name);
+    var initial = String(name || vendor || '?').replace(/[^0-9A-Za-z]/g, '').charAt(0).toUpperCase() || '?';
+    if (!local && !slug) {
+      var hue = hueOf(String(vendor || name || '?').toLowerCase());
+      var style = 'background:hsl(' + hue + ',62%,95%);color:hsl(' + hue + ',42%,40%)';
+      return '<span class="alb-logo-fallback" style="' + style + '">' + esc(initial) + '</span>';
+    }
+    var fallback = "this.replaceWith(Object.assign(document.createElement('span')," +
+      "{className:'alb-logo-fallback',textContent:'" + initial + "'}))";
+    var src = ICON_LOCAL + (local ? local : slug + '.svg');
+    // 本地副本加载失败时退回 CDN，CDN 也不行才退字母块
+    var onError = slug
+      ? ("if(this.dataset.cdn){this.dataset.cdn='1';this.src='" + ICON_CDN + slug + ".svg'}else{" + fallback + "}")
+      : fallback;
+    return '<img class="alb-logo" src="' + src + '" alt="" loading="lazy"' +
+      ' onerror="' + onError + '">';
+  }
+
+  /* ---------- 名称美化 + 思考强度标签 ---------- */
+
+  /* 显示名缺失或本身就是 slug 时，把 slug 还原成可读写法
+     claude-fable-5-2-max → Claude Fable 5.2（强度词单独成胶囊） */
+  var ABBREV = {
+    gpt: 'GPT', oss: 'OSS', ai: 'AI', vl: 'VL', llm: 'LLM',
+    mt: 'MT', ocr: 'OCR', api: 'API', moe: 'MoE', it: 'IT', rl: 'RL',
+    nex: 'NEx', xl: 'XL', hq: 'HQ', mai: 'MAI', sdxl: 'SDXL', ltx: 'LTX',
+    bfl: 'BFL', tts: 'TTS', asr: 'ASR', omni: 'Omni',
+    /* 品牌固有大小写，别让通用规则改成 Deepseek 这种 */
+    deepseek: 'DeepSeek', chatgpt: 'ChatGPT', glm: 'GLM', nvila: 'NVILA',
+    minimax: 'MiniMax', hunyuan: 'HunYuan', vidu: 'Vidu', stability: 'Stability',
+    qwen: 'Qwen', kimi: 'Kimi', mistral: 'Mistral', llama: 'Llama',
+    grok: 'Grok', claude: 'Claude', gemini: 'Gemini', gemma: 'Gemma'
+  };
+
+  /* 厂商缺字段时，按模型名反查厂商（只用于选图标 / 显示厂商） */
+  var NAME_HINTS = [
+    [/gpt|chatgpt|^o[1-9]|\bsora\b|dall/, 'openai'],
+    [/claude/, 'anthropic'],
+    [/gemini|gemma|\bveo\b|imagen|nano.?banana/, 'google'],
+    [/grok/, 'xai'],
+    [/deepseek/, 'deepseek'],
+    [/qwen|qwq|\bwan[- ]/, 'alibaba'],
+    [/chatglm|^glm/, 'zai'],
+    [/kimi/, 'moonshot'],
+    [/^mimo|\bmimo\b/, 'xiaomi'],
+    [/minimax|hailuo/, 'minimax'],
+    [/nous|hermes/, 'nousresearch'],
+    [/mistral|magistral|devstral|pixtral|voxtral/, 'mistral'],
+    [/llama|^muse\b/, 'meta'],
+    [/nemotron/, 'nvidia'],
+    [/\bcommand\b/, 'cohere'],
+    [/ernie/, 'baidu'],
+    [/hunyuan|tencent/, 'tencent'],
+    [/^step[- ].*[0-9]/, 'stepfun'],
+    [/seedream|seedance|doubao/, 'bytedance'],
+    [/^mai[- ]/, 'microsoft-ai'],
+    [/^phi[- ]?[0-9]/, 'microsoft'],
+    [/stable.?diffusion|sdxl/, 'stability'],
+    [/^flux/, 'bfl'],
+    [/^ltx/, 'lightricks'],
+    [/^pixverse/, 'pixverse'],
+    [/^reve/, 'reve'],
+    [/^pika/, 'pika'],
+    [/^kling/, 'kling'],
+    [/^vidu/, 'shengshu'],
+    [/^ling[- ]/, 'inclusionai'],
+    [/^trinity/, 'arcee-ai'],
+    [/^internlm/, 'internlm'],
+    [/^baichuan/, 'baichuan'],
+    [/^reka/, 'reka'],
+    [/^liquid|\blfm/, 'liquid'],
+    [/^agnes/, 'agnesai'],
+    [/^yi[- ]|^yi$/, 'zeroone-ai'],
+    [/^falcon/, 'tii'],
+    [/^jamba/, 'ai21'],
+    [/^snowflake/, 'snowflake'],
+    [/^zephyr|^smollm/, 'huggingface'],
+    [/^stripedhyena|^tulu/, 'together']
+  ];
+
+  /* 没有 logo 时，用厂商名的稳定色做字母徽标（比一片灰色更像"图标"） */
+  function hueOf(text) {
+    var h = 0;
+    var s = String(text || '?');
+    for (var i = 0; i < s.length; i++) {
+      h = (h * 31 + s.charCodeAt(i)) % 360;
+    }
+    return h;
+  }
+
+  /* vendor → 图标 slug；vendor 缺失或没映射时按模型名再猜一次 */
+  function iconSlugFor(vendor, name) {
+    var key = String(vendor || '').toLowerCase().trim();
+    if (VENDOR_ICONS[key]) return VENDOR_ICONS[key];
+
+    var text = (String(name || '') + ' ' + String(vendor || '')).toLowerCase();
+    for (var i = 0; i < NAME_HINTS.length; i++) {
+      if (NAME_HINTS[i][0].test(text)) {
+        var guess = NAME_HINTS[i][1];
+        if (VENDOR_ICONS[guess]) return VENDOR_ICONS[guess];
+      }
+    }
+    return '';
+  }
+
+  /* 强度词（英文 / 中文），命中就抽成胶囊 */
+  var EFFORT_EN = {
+    'max': 1, 'xhigh': 1, 'high': 1, 'medium': 1, 'low': 1, 'minimal': 1,
+    'thinking': 1, 'reasoning': 1, 'non-thinking': 1, 'no-thinking': 1,
+    'nonthinking': 1, 'nothinking': 1, 'think-off': 1, 'no-think': 1,
+    'high-thinking': 1, 'low-thinking': 1, 'medium-thinking': 1,
+    'think': 1, 'nothink': 1,
+    'non-reasoning': 1, 'no-reasoning': 1, 'nonreasoning': 1, 'noreasoning': 1,
+    'instant': 1, 'no-reason': 1, 'non-reason': 1
+  };
+
+  /* 归一化：原词 → 胶囊里显示的短标签
+     （原始写法保留在 title 里，悬停可见，避免 pill 太长） */
+  var EFFORT_LABEL = {
+    'max': 'max',
+    'xhigh': 'xhigh',
+    'high': 'high',
+    'medium': 'medium',
+    'low': 'low',
+    'minimal': 'min',
+    'minimum': 'min',
+    'thinking': 'think',
+    'reasoning': 'think',
+    'think': 'think',
+    'high-thinking': 'high',
+    'low-thinking': 'low',
+    'medium-thinking': 'medium',
+    'non-thinking': 'off',
+    'no-thinking': 'off',
+    'nonthinking': 'off',
+    'nothinking': 'off',
+    'think-off': 'off',
+    'no-think': 'off',
+    'thinkoff': 'off',
+    'nothink': 'off',
+    'non-reasoning': 'off',
+    'no-reasoning': 'off',
+    'nonreasoning': 'off',
+    'noreasoning': 'off',
+    'no-reason': 'off',
+    'non-reason': 'off',
+    'instant': 'off',
+    'none': 'off'
+  };
+
+  /* 这些归一化后是「关闭」，用灰色胶囊区分 */
+  var EFFORT_OFF = { 'off': 1 };
+
+  var EFFORT_ZH = ['无思考', '不思考', '非思考', '无推理', '不推理', '非推理', '关闭思考', '深度思考', '轻思考', '中等思考', '长思考', '思考', '推理'];
+
+  /* 名字里出现这些词不当强度看 */
+  var NOISE_EN = /^(default|fallback|preview|lite|flash|pro|plus|turbo)$/i;
+
+  function isEffortWord(token) {
+    var raw = String(token || '').trim();
+    if (!raw) return false;
+    if (EFFORT_EN[raw.toLowerCase()]) return true;
+    /* thinking 32k / reasoning 16k / thinking32k：思考 + 预算 */
+    if (/^(?:non-?|no-?)?(?:thinking|reasoning)\s*\d+\s*k$/i.test(raw)) return true;
+    for (var i = 0; i < EFFORT_ZH.length; i++) {
+      if (raw === EFFORT_ZH[i]) return true;
+    }
+    return false;
+  }
+
+  /* 一个标签 → 一个胶囊（长词归一化成短标签，原文放 title） */
+  function effortPillHTML(tag) {
+    var raw = String(tag || '').trim();
+    if (!raw || !isEffortWord(raw)) return '';
+    var low = raw.toLowerCase().replace(/\s+/g, ' ');
+    var label = EFFORT_LABEL[low] || '';
+    var budget = '';
+
+    var m = /^(?:non-?|no-?)?(?:thinking|reasoning)\s*(\d+)\s*k$/i.exec(raw);
+    if (m) {
+      label = /^(?:non|no)/i.test(raw) ? 'off' : 'think';
+      budget = m[1] + 'K';
+    }
+
+    if (!label) label = raw;
+
+    var text = label + budget;
+    var isOff = !!EFFORT_OFF[label.toLowerCase()];
+    var cls = 'alb-effort' + (isOff ? ' is-off' : '');
+    var title = text.toLowerCase() === low ? '' : ' title="' + esc(raw) + '"';
+    return '<span class="' + cls + '"' + title + '>' + esc(text) + '</span>';
+  }
+
+  function looksLikeSlug(text) {
+    return /^[a-z0-9][a-z0-9\-\.]*$/.test(String(text || '').trim()) && /-/.test(String(text || ''));
+  }
+
+  function abbrevWord(word) {
+    var low = word.toLowerCase();
+    if (ABBREV[low]) return ABBREV[low];
+    return word.charAt(0).toUpperCase() + word.slice(1);
+  }
+
+  /* 逐词规范化：相邻数字合成版本号、120b→120B、o1 保持官方小写、品牌表 */
+  function formatWords(parts) {
+    var out = [];
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      if (!p) continue;
+
+      /* v4 + 1 → V4.1 */
+      if (/^v\d+$/i.test(p) && /^\d+$/.test(parts[i + 1] || '')) {
+        out.push('V' + p.slice(1) + '.' + parts[i + 1]);
+        i++;
+        continue;
+      }
+
+      /* 5 + 2 → 5.2（连续数字段合并成版本号） */
+      if (/^\d+$/.test(p) && /^\d+$/.test(parts[i + 1] || '')) {
+        var nums = [p];
+        while (/^\d+$/.test(parts[i + 1] || '')) {
+          i++;
+          nums.push(parts[i]);
+        }
+        out.push(nums.join('.'));
+        continue;
+      }
+
+      /* 120b → 120B，15b → 15B */
+      if (/^\d+[a-z]+$/i.test(p)) {
+        var m1 = /^(\d+)([a-z]+)$/i.exec(p);
+        out.push(m1[1] + m1[2].toUpperCase());
+        continue;
+      }
+
+      /* gpt4 / k2 / mai2 这类字母+数字；o1 保持官方小写 */
+      if (/^[a-z]+\d+$/i.test(p)) {
+        if (/^o\d+$/i.test(p)) {
+          out.push(p.toLowerCase());
+          continue;
+        }
+        var m2 = /^([a-z]+)(\d+)$/i.exec(p);
+        out.push(abbrevWord(m2[1]) + m2[2]);
+        continue;
+      }
+
+      out.push(abbrevWord(p));
+    }
+    return out.join(' ');
+  }
+
+  /* slug → 可读名 */
+  function prettifySlug(slug) {
+    return formatWords(String(slug || '').toLowerCase().split('-'));
+  }
+
+  /* 官方显示名也走同一套规范：连字符/下划线一律当词分隔
+     括号内容原样保留（里面是配置说明或日期），8 位数字日期转成 YYYY-MM-DD */
+  function normalizeDisplayName(text) {
+    var s = String(text || '').trim();
+    if (!s) return '';
+
+    var holes = [];
+    s = s.replace(/[\(\[]([^\)\]]*)[\)\]]/g, function (whole, inner) {
+      var t = String(inner).trim();
+      /* 8 位数字日期：格式化成 YYYY-MM-DD 后也要保护起来，别被空格化吃掉 */
+      if (/^\d{8}$/.test(t)) {
+        holes.push('(' + t.slice(0, 4) + '-' + t.slice(4, 6) + '-' + t.slice(6, 8) + ')');
+        return '\u0001' + (holes.length - 1) + '\u0001';
+      }
+      holes.push(whole);
+      return '\u0001' + (holes.length - 1) + '\u0001';
+    });
+
+    s = s.replace(/[-_·]+/g, ' ').replace(/\s+/g, ' ').trim();
+    s = formatWords(s.split(' '));
+    s = s.replace(/\u0001(\d+)\u0001/g, function (w, i) { return holes[+i]; });
+    return s.replace(/\s+/g, ' ').trim();
+  }
+
+  /* 把强度词从名字里抽出来，剩下的名字 + 标签数组 */
+  function splitEffort(text) {
+    var tags = [];
+    var name = String(text || '').trim();
+
+    /* 1) 括号里的：Claude Fable 5.2 (max, Default Fallback) */
+    name = name.replace(/[\(\[（]([^\)\]）]*)[\)\]）]/g, function (whole, inner) {
+      var kept = [];
+      var taken = 0;
+      String(inner).split(/[,，\/;；]/).forEach(function (piece) {
+        var token = piece.trim();
+        if (!token) return;
+        if (isEffortWord(token)) {
+          tags.push(token);
+          taken += 1;
+          return;
+        }
+        /* Default Fallback / fallback 这类纯噪声直接丢掉 */
+        var words = token.split(/\s+/).filter(function (w) { return w; });
+        var noiseOnly = words.length > 0 && words.every(function (w) {
+          return /^(default|fallback)$/i.test(w);
+        });
+        if (noiseOnly || NOISE_EN.test(token)) {
+          taken += 1;
+          return;
+        }
+        kept.push(token);
+      });
+      /* 括号里没有强度词也没有噪声（比如「nano-banana-2, Web Search」）：整段原样保留 */
+      if (!taken) return whole;
+      return kept.length ? ' (' + kept.join(' ') + ')' : '';
+    });
+
+    /* 2) 结尾的中文强度词（长词优先） */
+    var zhSorted = EFFORT_ZH.slice().sort(function (a, b) { return b.length - a.length; });
+    var changed = true;
+    while (changed) {
+      changed = false;
+      var trimmed = name.replace(/[\s·\-]+$/, '');
+      for (var i = 0; i < zhSorted.length; i++) {
+        var w = zhSorted[i];
+        if (trimmed.length > w.length && trimmed.slice(-w.length) === w) {
+          tags.push(w);
+          name = trimmed.slice(0, -w.length).replace(/[\s·\-]+$/, '');
+          changed = true;
+          break;
+        }
+      }
+    }
+
+    /* 3) 结尾的英文强度词：... -max / ... Max / ... xhigh */
+    changed = true;
+    while (changed) {
+      changed = false;
+      var m = /(?:^|[\s\-])([A-Za-z][A-Za-z\-]*)$/.exec(name);
+      if (m && isEffortWord(m[1])) {
+        tags.push(m[1]);
+        name = name.slice(0, m.index).replace(/[\s\-]+$/, '');
+        changed = true;
+      }
+    }
+
+    return { name: name.trim(), tags: tags };
+  }
+
+  /* 一行的最终显示：名字 + 强度胶囊 */
+  function resolveRow(row) {
+    var display = String(row.model_display || '').trim();
+    if (!display || looksLikeSlug(display)) {
+      display = String(row.model || display);
+    }
+    /* 官方 display 与 slug 走同一套规范，避免「有的带横线、有的没有」 */
+    return splitEffort(normalizeDisplayName(display));
+  }
+
+  function modelCellHTML(row) {
+    var resolved = resolveRow(row);
+    var tags = resolved.tags.map(function (tag) {
+      return effortPillHTML(tag);
+    }).join('');
+    return '<div class="alb-model-cell">' +
+      logoHTML(row.vendor, resolved.name) +
+      '<span>' + esc(resolved.name) + '</span>' +
+      tags +
+      '</div>';
+  }
+
+  /* 当前语言对应的标签表：中文用本地化名，英文用官方名 */
+  function langKey() {
+    var l = currentLang();
+    if (l === 'zh-tw') return 'tw';
+    if (l === 'zh') return 'cn';
+    return 'en';
+  }
+
+  function boardLabel(slug) {
+    var lang = langKey();
+    var table = lang === 'cn' ? BOARD_LABELS_CN : (lang === 'tw' ? BOARD_LABELS_TW : null);
+    if (table && table[slug]) return table[slug];
+    return BOARD_LABELS[slug] || pretty(slug);
+  }
+
+  function categoryLabel(cat) {
+    if (cat === 'overall') return t('overall');
+    var lang = langKey();
+    var table = lang === 'cn' ? CATEGORY_LABELS_CN : (lang === 'tw' ? CATEGORY_LABELS_TW : null);
+    if (table && table[cat]) return table[cat];
+    return CATEGORY_LABELS[cat] || pretty(cat.replace(/_/g, '-'));
+  }
+
+  /* 页面内的提示文案（跟随当前语言）
+     注意：这里的键由页面自己的 t() 读取，不经过 lang.js */
+  var TEXT = {
+    zh: {
+      loading: '加载中…', empty: '没有匹配的模型', error: '数据加载失败，请稍后重试',
+      overall: '综合', albShown: '已显示', albOf: ' /共', albDaysAgo: '天前'
+    },
+    'zh-tw': {
+      loading: '載入中…', empty: '沒有符合的模型', error: '資料載入失敗，請稍後重試',
+      overall: '綜合', albShown: '已顯示', albOf: ' /共', albDaysAgo: '天前'
+    },
+    en: {
+      loading: 'Loading…', empty: 'No matching models', error: 'Failed to load data, please retry later',
+      overall: 'Overall', albShown: 'Showing', albOf: ' of', albDaysAgo: 'days ago'
+    }
+  };
+
+  var state = {
+    sourceIndex: 0,   /* 当前可用的数据源下标 */
+    date: '',
+    boards: {},       /* slug → _index.json 里的那条汇总 */
+    slug: '',
+    category: 'overall',
+    overall: {},      /* slug → 综合榜文件内容 */
+    all: {},          /* slug → 全分类文件内容（按需加载） */
+    sortKey: 'rank',
+    sortDir: 1,
+    query: ''
+  };
+
+  var el = {
+    boards: document.getElementById('alb-boards'),
+    categories: document.getElementById('alb-categories'),
+    categoryLabel: document.getElementById('alb-category-label'),
+    search: document.getElementById('alb-search'),
+    count: document.getElementById('alb-count'),
+    body: document.getElementById('alb-body'),
+    status: document.getElementById('alb-status'),
+    snapshot: document.getElementById('alb-snapshot'),
+    boardDate: document.getElementById('alb-board-date')
+  };
+
+  /* ---------- 小工具 ---------- */
+
+  /* 当前语言：优先读 lang.js 存的那个 key，其次看 <html lang> */
+  function currentLang() {
+    var saved = null;
+    try {
+      saved = localStorage.getItem('lamp-site-lang');
+    } catch (e) {}
+    if (saved && TEXT[saved]) return saved;
+    var tag = document.documentElement.lang;
+    if (tag === 'zh-Hant') return 'zh-tw';
+    if (tag === 'en-US') return 'en';
+    return 'zh';
+  }
+
+  function t(key) {
+    var pack = TEXT[currentLang()] || TEXT.zh;
+    return pack[key];
+  }
+
+  /* 文本转义：只处理 & < >，表格里不用引号属性，够用 */
+  function esc(value) {
+    return String(value === null || value === undefined ? '' : value)
+      .replace(/&/g, '&' + 'amp;')
+      .replace(/</g, '&' + 'lt;')
+      .replace(/>/g, '&' + 'gt;');
+  }
+
+  /* 'agent-bash-recovery-steps' → 'Agent Bash Recovery Steps' */
+  function pretty(slug) {
+    return String(slug).split('-').map(function (part) {
+      if (!part) return part;
+      if (LOWERCASE_WORDS.indexOf(part) >= 0) return part;
+      if (part.length <= 3 && /^[a-z]+$/.test(part)) return part.toUpperCase();
+      return part.charAt(0).toUpperCase() + part.slice(1);
+    }).join(' ');
+  }
+
+  function fmtScore(value) {
+    if (value === null || value === undefined) return '—';
+    return (Math.round(value * 100) / 100).toFixed(2);
+  }
+
+  function fmtInt(value) {
+    if (value === null || value === undefined) return '—';
+    return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  function setStatus(text, isError) {
+    el.status.textContent = text;
+    el.status.className = 'alb-status' + (isError ? ' is-error' : '');
+    el.status.style.display = text ? '' : 'none';
+  }
+
+  /* 依次尝试数据源，成功后记住可用的那个 */
+  function fetchJSON(path, fromIndex) {
+    var idx = typeof fromIndex === 'number' ? fromIndex : state.sourceIndex;
+    if (idx >= DATA_SOURCES.length) {
+      return Promise.reject(new Error('all data sources failed'));
+    }
+    return fetch(DATA_SOURCES[idx] + '/' + path, { cache: 'no-cache' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        state.sourceIndex = idx;
+        return res.json();
+      })
+      .catch(function () {
+        return fetchJSON(path, idx + 1);
+      });
+  }
+
+  /* ---------- 渲染：榜单 / 分类胶囊 ---------- */
+
+  function orderSlugs(keys) {
+    return keys.sort(function (a, b) {
+      var ia = PRIORITY.indexOf(a);
+      var ib = PRIORITY.indexOf(b);
+      if (ia < 0) ia = 99;
+      if (ib < 0) ib = 99;
+      if (ia !== ib) return ia - ib;
+      return a < b ? -1 : (a > b ? 1 : 0);
+    });
+  }
+
+  /* 用 DOM 拼按钮，避免把 slug 拼进属性时的转义问题 */
+  function makeChip(label, dataKey, dataValue) {
+    var chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'alb-chip';
+    chip.textContent = label;
+    chip.setAttribute('data-' + dataKey, dataValue);
+    chip.setAttribute('aria-pressed', 'false');
+    return chip;
+  }
+
+  function renderBoards() {
+    var slugs = orderSlugs(Object.keys(state.boards));
+    el.boards.innerHTML = '';
+    slugs.forEach(function (slug) {
+      var chip = makeChip(boardLabel(slug), 'slug', slug);
+      chip.setAttribute('aria-pressed', slug === state.slug ? 'true' : 'false');
+      el.boards.appendChild(chip);
+    });
+  }
+
+  /* 分类清单：优先用 _index.json 里的 category_list；
+     旧快照没有这个字段时，就只显示「综合」 */
+  function renderCategories(list) {
+    var cats = list && list.length ? list.slice() : ['overall'];
+    cats.sort(function (a, b) {
+      if (a === 'overall') return -1;
+      if (b === 'overall') return 1;
+      return a < b ? -1 : (a > b ? 1 : 0);
+    });
+
+    /* 只有一个分类时不占地方 */
+    if (cats.length <= 1) {
+      el.categories.innerHTML = '';
+      el.categories.style.display = 'none';
+      el.categoryLabel.style.display = 'none';
+      return;
+    }
+    el.categories.style.display = '';
+    el.categoryLabel.style.display = '';
+
+    el.categories.innerHTML = '';
+    cats.forEach(function (cat) {
+      var chip = makeChip(categoryLabel(cat), 'category', cat);
+      chip.setAttribute('aria-pressed', cat === state.category ? 'true' : 'false');
+      el.categories.appendChild(chip);
+    });
+  }
+
+  /* ---------- 渲染：表格 ---------- */
+
+  function currentRows() {
+    var rows = [];
+
+    if (state.category === 'overall' && state.overall[state.slug]) {
+      rows = state.overall[state.slug].models || [];
+    } else if (state.all[state.slug]) {
+      rows = (state.all[state.slug].models || []).filter(function (row) {
+        return row.category === state.category;
+      });
+    } else {
+      return [];
+    }
+
+    var query = state.query.trim().toLowerCase();
+    if (query) {
+      rows = rows.filter(function (row) {
+        var haystack = [row.model, row.model_display, row.vendor, vendorLabel(row.vendor)].join(' ').toLowerCase();
+        return haystack.indexOf(query) >= 0;
+      });
+    }
+
+    var key = state.sortKey;
+    var dir = state.sortDir;
+    var sorted = rows.slice();
+    sorted.sort(function (a, b) {
+      if (key === 'model') {
+        var ma = String(a.model_display || a.model || '').toLowerCase();
+        var mb = String(b.model_display || b.model || '').toLowerCase();
+        return ma < mb ? -dir : (ma > mb ? dir : 0);
+      }
+      var va = a[key];
+      var vb = b[key];
+      if (va === null || va === undefined) va = -Infinity;
+      if (vb === null || vb === undefined) vb = -Infinity;
+      if (va === vb) return (a.rank || 0) - (b.rank || 0);
+      return (va - vb) * dir;
+    });
+    return sorted;
+  }
+
+  function renderTable() {
+    var rows = currentRows();
+
+    el.count.textContent = rows.length;
+
+    if (!rows.length) {
+      el.body.innerHTML = '';
+      setStatus(t('empty'), false);
+      return;
+    }
+
+    var html = rows.map(function (row) {
+      var ci = (row.ci === null || row.ci === undefined)
+        ? ''
+        : '<span class="alb-num alb-ci"> ±' + fmtScore(row.ci) + '</span>';
+      return '<tr>' +
+        '<td class="alb-rank alb-num">' + (row.rank === null || row.rank === undefined ? '—' : row.rank) + '</td>' +
+        '<td class="alb-model">' + modelCellHTML(row) + '</td>' +
+        '<td class="alb-vendor">' + esc(vendorLabel(row.vendor)) + '</td>' +
+        '<td class="alb-num">' + fmtScore(row.score) + ci + '</td>' +
+        '<td class="alb-num">' + fmtInt(row.votes) + '</td>' +
+        '</tr>';
+    }).join('');
+
+    el.body.innerHTML = html;
+    setStatus('', false);
+  }
+
+  function syncSortButtons() {
+    var buttons = document.querySelectorAll('#alb-view-arena .alb-sort');
+    Array.prototype.forEach.call(buttons, function (btn) {
+      var key = btn.getAttribute('data-sort-key');
+      var active = key === state.sortKey;
+      btn.setAttribute('data-active', active ? 'true' : 'false');
+      var arrow = btn.querySelector('.alb-arrow');
+      if (!arrow) return;
+      if (!active) {
+        arrow.textContent = '▲';
+        return;
+      }
+      arrow.textContent = state.sortDir === 1 ? '▲' : '▼';
+    });
+  }
+
+  /* ---------- 数据加载 ---------- */
+
+  function categoryListOf(slug) {
+    var summary = state.boards[slug];
+    if (summary && summary.category_list && summary.category_list.length) {
+      return summary.category_list.slice();
+    }
+    if (state.all[slug] && state.all[slug].meta && state.all[slug].meta.categories) {
+      return state.all[slug].meta.categories.slice();
+    }
+    return ['overall'];
+  }
+
+  function ensureOverall(slug) {
+    if (state.overall[slug]) return Promise.resolve(state.overall[slug]);
+    return fetchJSON(state.date + '/' + slug + '.json').then(function (payload) {
+      state.overall[slug] = payload;
+      return payload;
+    });
+  }
+
+  function ensureAll(slug) {
+    if (state.all[slug]) return Promise.resolve(state.all[slug]);
+    return fetchJSON(state.date + '/all/' + slug + '.json').then(function (payload) {
+      state.all[slug] = payload;
+      return payload;
+    });
+  }
+
+  /* 官方发布日 +「N 天前」，让数据新旧一眼可见 */
+  function daysBetween(dateStr) {
+    if (!dateStr) return null;
+    var d = new Date(dateStr + 'T00:00:00Z');
+    if (isNaN(d.getTime())) return null;
+    var diff = Math.floor((Date.now() - d.getTime()) / 86400000);
+    return diff >= 0 ? diff : null;
+  }
+
+  function publishLabel(dateStr) {
+    if (!dateStr) return '—';
+    var ago = daysBetween(dateStr);
+    if (ago === null || ago < 1) return dateStr;
+    return dateStr + '（' + ago + ' ' + t('albDaysAgo') + '）';
+  }
+
+  function selectBoard(slug) {
+    state.slug = slug;
+    state.category = 'overall';
+    renderBoards();
+    renderCategories(categoryListOf(slug));
+
+    var summary = state.boards[slug] || {};
+    el.boardDate.textContent = publishLabel(summary.publish_date);
+
+    el.body.innerHTML = '';
+    setStatus(t('loading'), false);
+
+    ensureOverall(slug)
+      .then(function () {
+        renderTable();
+      })
+      .catch(function () {
+        setStatus(t('error'), true);
+      });
+  }
+
+  function selectCategory(cat) {
+    state.category = cat;
+    renderCategories(categoryListOf(state.slug));
+
+    if (cat === 'overall') {
+      setStatus(t('loading'), false);
+      ensureOverall(state.slug)
+        .then(function () {
+          renderTable();
+        })
+        .catch(function () {
+          setStatus(t('error'), true);
+        });
+      return;
+    }
+
+    setStatus(t('loading'), false);
+    ensureAll(state.slug)
+      .then(function () {
+        renderCategories(categoryListOf(state.slug));
+        renderTable();
+      })
+      .catch(function () {
+        setStatus(t('error'), true);
+      });
+  }
+
+  /* ---------- Artificial Analysis 视图 ---------- */
+
+  /* AA 数据与 Arena 完全分开：另一套文件、另一套状态 */
+  /* 优先用同目录 data-aa（本地预览 / 同仓部署），再退到远端 */
+  var AA_SOURCES = [
+    '/data-aa',
+    'https://raw.githubusercontent.com/lamp23333/arena-ai-leaderboards/main/data-aa',
+    'https://cdn.jsdelivr.net/gh/lamp23333/arena-ai-leaderboards@main/data-aa'
+  ];
+
+  /* AA 榜单名称（三语） */
+  var AA_BOARD_LABELS = {
+    'language': { cn: '语言模型', tw: '語言模型', en: 'Language' },
+    'text-to-image': { cn: '文生图', tw: '文生圖', en: 'Text to Image' },
+    'image-editing': { cn: '图像编辑', tw: '圖像編輯', en: 'Image Editing' },
+    'text-to-video': { cn: '文生视频', tw: '文生影片', en: 'Text to Video' },
+    'text-to-video-audio': { cn: '文生视频 · 含音频', tw: '文生影片 · 含音訊', en: 'Text to Video · Audio' },
+    'image-to-video': { cn: '图生视频', tw: '圖生影片', en: 'Image to Video' },
+    'image-to-video-audio': { cn: '图生视频 · 含音频', tw: '圖生影片 · 含音訊', en: 'Image to Video · Audio' },
+    'text-to-speech': { cn: '语音合成', tw: '語音合成', en: 'Text to Speech' },
+    'speech-to-speech': { cn: '语音对话', tw: '語音對話', en: 'Speech to Speech' },
+    'speech-to-text': { cn: '语音识别', tw: '語音辨識', en: 'Speech to Text' },
+    'music-instrumental': { cn: '音乐 · 纯音乐', tw: '音樂 · 純音樂', en: 'Music · Instrumental' },
+    'music-with-vocals': { cn: '音乐 · 含人声', tw: '音樂 · 含人聲', en: 'Music · Vocals' }
+  };
+
+  /* AA 列名（三语） */
+  var AA_COL_LABELS = {
+    'rank': { cn: '#', tw: '#', en: '#' },
+    'model': { cn: '模型', tw: '模型', en: 'Model' },
+    'vendor': { cn: '厂商', tw: '廠商', en: 'Vendor' },
+    'ci': { cn: '±95%', tw: '±95%', en: '±95%' },
+    'price_in': { cn: '输入价 $/M', tw: '輸入價 $/M', en: 'Input $/M' },
+    'price_out': { cn: '输出价 $/M', tw: '輸出價 $/M', en: 'Output $/M' },
+    'speed': { cn: '速度 tok/s', tw: '速度 tok/s', en: 'Speed tok/s' },
+    'fdb': { cn: 'FDB', tw: 'FDB', en: 'FDB' },
+    'tau': { cn: 'TauVoice', tw: 'TauVoice', en: 'TauVoice' },
+    'wer': { cn: '词错率', tw: '詞錯率', en: 'WER' }
+  };
+
+  var aaState = {
+    sourceIndex: 0,
+    date: '',
+    boards: [],
+    board: 'language',
+    meta: null,
+    models: [],
+    sortKey: 'rank',
+    sortDir: 1,
+    query: '',
+    loaded: false
+  };
+
+  var aaEl = {
+    view: document.getElementById('alb-view-aa'),
+    date: document.getElementById('alb-aa-date'),
+    search: document.getElementById('alb-aa-search'),
+    count: document.getElementById('alb-aa-count'),
+    body: document.getElementById('alb-aa-body'),
+    status: document.getElementById('alb-aa-status'),
+    table: document.getElementById('alb-aa-table'),
+    chips: document.getElementById('alb-aa-boards'),
+    head: document.getElementById('alb-aa-head')
+  };
+
+  function setAAStatus(text, isError) {
+    aaEl.status.textContent = text;
+    aaEl.status.className = 'alb-status' + (isError ? ' is-error' : '');
+    aaEl.status.style.display = text ? '' : 'none';
+  }
+
+  /* 每个源重试一次：国内直连 raw 偶尔被重置，立刻换源反而更容易失败 */
+  function fetchAA(path, fromIndex, attempt) {
+    var idx = typeof fromIndex === 'number' ? fromIndex : aaState.sourceIndex;
+    var tries = typeof attempt === 'number' ? attempt : 0;
+    if (idx >= AA_SOURCES.length) {
+      return Promise.reject(new Error('aa sources failed'));
+    }
+    return fetch(AA_SOURCES[idx] + '/' + path, { cache: 'no-cache' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        aaState.sourceIndex = idx;
+        return res.json();
+      })
+      .catch(function () {
+        if (tries < 1) {
+          return new Promise(function (resolve) { setTimeout(resolve, 350); })
+            .then(function () { return fetchAA(path, idx, tries + 1); });
+        }
+        return fetchAA(path, idx + 1, 0);
+      });
+  }
+
+  function fmtPrice(value) {
+    if (value === null || value === undefined) return '—';
+    return '$' + (Math.round(value * 100) / 100);
+  }
+
+  function aaColLabel(key) {
+    var table = AA_COL_LABELS[key];
+    if (!table) return key;
+    var code = langKey();
+    return table[code] || table.cn;
+  }
+
+  function aaBoardLabel(slug, fallback) {
+    var table = AA_BOARD_LABELS[slug];
+    if (table) {
+      var code = langKey();
+      return table[code] || table.cn;
+    }
+    return fallback || slug;
+  }
+
+  function aaScoreLabel() {
+    var meta = aaState.meta;
+    if (!meta) return 'Score';
+    if (meta.score_label === 'WER') return aaColLabel('wer');
+    return meta.score_label || 'Score';
+  }
+
+  function renderAABoardChips() {
+    if (!aaEl.chips) return;
+    aaEl.chips.innerHTML = '';
+    aaState.boards.forEach(function (board) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'alb-chip';
+      btn.textContent = aaBoardLabel(board.slug, board.label);
+      btn.setAttribute('aria-pressed', board.slug === aaState.board ? 'true' : 'false');
+      btn.addEventListener('click', function () {
+        selectAABoard(board.slug);
+      });
+      aaEl.chips.appendChild(btn);
+    });
+  }
+
+  function renderAAHead() {
+    if (!aaEl.head) return;
+    var meta = aaState.meta || { columns: ['rank', 'model', 'vendor', 'score'] };
+    var cols = meta.columns || [];
+    aaEl.head.innerHTML = cols.map(function (key) {
+      if (key === 'model') {
+        return '<th><span>' + esc(aaColLabel('model')) + '</span></th>';
+      }
+      if (key === 'vendor') {
+        return '<th><span>' + esc(aaColLabel('vendor')) + '</span></th>';
+      }
+      if (key === 'rank') {
+        return '<th class="alb-rank"><span>' + esc(aaColLabel('rank')) + '</span></th>';
+      }
+      var label = key === 'score' ? aaScoreLabel() : aaColLabel(key);
+      return '<th><button class="alb-sort" type="button" data-sort-key="' + esc(key) +
+        '"><span>' + esc(label) + '</span><span class="alb-arrow" aria-hidden="true">▲</span></button></th>';
+    }).join('');
+  }
+
+  function aaRows() {
+    var rows = aaState.models.slice();
+    var query = aaState.query.trim().toLowerCase();
+    if (query) {
+      rows = rows.filter(function (row) {
+        var hay = [row.model, row.model_display, row.vendor, vendorLabel(row.vendor)].join(' ').toLowerCase();
+        return hay.indexOf(query) >= 0;
+      });
+    }
+
+    var key = aaState.sortKey;
+    var dir = aaState.sortDir;
+    rows.sort(function (a, b) {
+      if (key === 'model') {
+        var ma = String(a.model_display || a.model || '').toLowerCase();
+        var mb = String(b.model_display || b.model || '').toLowerCase();
+        return ma < mb ? -dir : (ma > mb ? dir : 0);
+      }
+      var va = a[key];
+      var vb = b[key];
+      var na = (va === null || va === undefined);
+      var nb = (vb === null || vb === undefined);
+      if (na && nb) return (a.rank || 0) - (b.rank || 0);
+      if (na) return 1;
+      if (nb) return -1;
+      if (va === vb) return (a.rank || 0) - (b.rank || 0);
+      return (va - vb) * dir;
+    });
+    return rows;
+  }
+
+  function aaCell(key, row) {
+    var num = 'alb-num';
+    if (key === 'rank') return '<td class="alb-rank alb-num">' + (row.rank === null || row.rank === undefined ? '—' : row.rank) + '</td>';
+    if (key === 'model') return '<td class="alb-model">' + modelCellHTML(row) + '</td>';
+    if (key === 'vendor') return '<td class="alb-vendor">' + esc(vendorLabel(row.vendor)) + '</td>';
+    if (key === 'score') return '<td class="' + num + '">' + fmtScore(row.score) + '</td>';
+    if (key === 'ci') return '<td class="' + num + '">' + (row.ci === null || row.ci === undefined ? '—' : '±' + fmtInt(row.ci)) + '</td>';
+    if (key === 'price_in') return '<td class="' + num + '">' + fmtPrice(row.price_in) + '</td>';
+    if (key === 'price_out') return '<td class="' + num + '">' + fmtPrice(row.price_out) + '</td>';
+    if (key === 'speed') return '<td class="' + num + '">' + fmtInt(row.speed) + '</td>';
+    if (key === 'fdb') {
+      return '<td class="' + num + '">' + (row.fdb === null || row.fdb === undefined ? '—' : String(Math.round(row.fdb * 1000) / 1000)) + '</td>';
+    }
+    if (key === 'tau') {
+      return '<td class="' + num + '">' + (row.tau === null || row.tau === undefined ? '—' : String(Math.round(row.tau * 1000) / 1000)) + '</td>';
+    }
+    if (key === 'wer') {
+      return '<td class="' + num + '">' + (row.wer === null || row.wer === undefined ? '—' : (Math.round(row.wer * 10000) / 100) + '%') + '</td>';
+    }
+    return '<td class="' + num + '">—</td>';
+  }
+
+  function renderAA() {
+    var rows = aaRows();
+    aaEl.count.textContent = rows.length;
+
+    if (!rows.length) {
+      aaEl.body.innerHTML = '';
+      setAAStatus(t('empty'), false);
+      return;
+    }
+
+    var cols = (aaState.meta && aaState.meta.columns) || ['rank', 'model', 'vendor', 'score'];
+    aaEl.body.innerHTML = rows.map(function (row) {
+      return '<tr>' + cols.map(function (key) {
+        return aaCell(key, row);
+      }).join('') + '</tr>';
+    }).join('');
+    setAAStatus('', false);
+  }
+
+  function syncAASort() {
+    var buttons = aaEl.table.querySelectorAll('.alb-sort');
+    Array.prototype.forEach.call(buttons, function (btn) {
+      var active = btn.getAttribute('data-sort-key') === aaState.sortKey;
+      btn.setAttribute('data-active', active ? 'true' : 'false');
+      var arrow = btn.querySelector('.alb-arrow');
+      if (!arrow) return;
+      arrow.textContent = active ? (aaState.sortDir === 1 ? '▲' : '▼') : '▲';
+    });
+  }
+
+  function selectAABoard(slug) {
+    if (!slug || !aaState.date) return;
+    aaState.board = slug;
+    renderAABoardChips();
+    setAAStatus(t('loading'), false);
+
+    fetchAA(aaState.date + '/' + slug + '.json')
+      .then(function (payload) {
+        aaState.meta = payload;
+        aaState.models = payload.models || [];
+        aaState.sortKey = 'rank';
+        aaState.sortDir = 1;
+        renderAAHead();
+        renderAA();
+        syncAASort();
+      })
+      .catch(function (err) {
+        setAAStatus(t('error') + ' ' + ((err && err.message) || err), true);
+      });
+  }
+
+  function loadAA() {
+    if (aaState.loaded) return;
+    aaState.loaded = true;
+    setAAStatus(t('loading'), false);
+
+    fetchAA('latest.json')
+      .then(function (payload) {
+        aaState.date = payload.date || '';
+        aaEl.date.textContent = payload.date || '—';
+        aaState.boards = payload.boards || [];
+
+        if (aaState.boards.length) {
+          var wanted = null;
+          var match = /[?&]aa=([a-z0-9-]+)/i.exec(window.location.search || '');
+          if (match) wanted = match[1];
+          if (wanted && aaState.boards.some(function (b) { return b.slug === wanted; })) {
+            aaState.board = wanted;
+          } else {
+            aaState.board = aaState.boards[0].slug;
+          }
+          renderAABoardChips();
+          applyUrlQuery();
+          selectAABoard(aaState.board);
+          return;
+        }
+
+        /* 向后兼容：旧版单文件结构 */
+        aaState.meta = {
+          columns: ['rank', 'model', 'vendor', 'score', 'price_out', 'speed'],
+          score_label: 'Index',
+          lower_is_better: false
+        };
+        aaState.models = (payload.models || []).map(function (row) {
+          row.score = row.index;
+          return row;
+        });
+        renderAAHead();
+        applyUrlQuery();
+        renderAA();
+      })
+      .catch(function (err) {
+        setAAStatus(t('error') + ' ' + ((err && err.message) || err), true);
+      });
+  }
+
+  /* ---------- 顶部滑块 ---------- */
+
+  var switchEl = document.getElementById('alb-switch');
+  var thumbEl = document.getElementById('alb-switch-thumb');
+  var arenaView = document.getElementById('alb-view-arena');
+  var currentView = 'arena';
+
+  /* 白色滑块量当前按钮的位置，靠 transform 移过去 */
+  function moveThumb() {
+    var active = switchEl.querySelector('.alb-switch-btn[aria-selected="true"]');
+    if (!active || !thumbEl) return;
+    thumbEl.style.width = active.offsetWidth + 'px';
+    thumbEl.style.transform = 'translateX(' + active.offsetLeft + 'px)';
+  }
+
+  function setView(view) {
+    if (view === currentView) {
+      moveThumb();
+      return;
+    }
+    currentView = view;
+    Array.prototype.forEach.call(switchEl.querySelectorAll('.alb-switch-btn'), function (btn) {
+      btn.setAttribute('aria-selected', btn.getAttribute('data-view') === view ? 'true' : 'false');
+    });
+
+    var showArena = view === 'arena';
+    arenaView.hidden = !showArena;
+    aaEl.view.hidden = showArena;
+
+    moveThumb();
+
+    if (!showArena) loadAA();
+  }
+
+  switchEl.addEventListener('click', function (event) {
+    var btn = event.target.closest('.alb-switch-btn');
+    if (!btn) return;
+    setView(btn.getAttribute('data-view'));
+  });
+
+  window.addEventListener('resize', moveThumb);
+
+  /* ---------- 交互绑定 ---------- */
+
+  el.boards.addEventListener('click', function (event) {
+    var chip = event.target.closest('.alb-chip');
+    if (!chip) return;
+    var slug = chip.getAttribute('data-slug');
+    if (!slug || slug === state.slug) return;
+    selectBoard(slug);
+  });
+
+  el.categories.addEventListener('click', function (event) {
+    var chip = event.target.closest('.alb-chip');
+    if (!chip) return;
+    var cat = chip.getAttribute('data-category');
+    if (!cat || cat === state.category) return;
+    selectCategory(cat);
+  });
+
+  el.search.addEventListener('input', function () {
+    state.query = el.search.value || '';
+    renderTable();
+  });
+
+  var sortButtons = document.querySelectorAll('#alb-view-arena .alb-sort');
+  Array.prototype.forEach.call(sortButtons, function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.getAttribute('data-sort-key');
+      if (state.sortKey === key) {
+        state.sortDir = -state.sortDir;
+      } else {
+        state.sortKey = key;
+        /* 排名、模型名默认升序；分数、票数默认降序（大的在前） */
+        state.sortDir = (key === 'score' || key === 'votes') ? -1 : 1;
+      }
+      syncSortButtons();
+      renderTable();
+    });
+  });
+
+  /* AA 表排序：表头是动态生成的，用事件委托 */
+  aaEl.table.addEventListener('click', function (event) {
+    var btn = event.target.closest ? event.target.closest('.alb-sort') : null;
+    if (!btn || !aaEl.table.contains(btn)) return;
+    var key = btn.getAttribute('data-sort-key');
+    if (!key) return;
+    if (aaState.sortKey === key) {
+      aaState.sortDir = -aaState.sortDir;
+    } else {
+      aaState.sortKey = key;
+      var lower = !!(aaState.meta && aaState.meta.lower_is_better);
+      aaState.sortDir = (key === 'rank' || key === 'model') ? 1 : (lower ? 1 : -1);
+    }
+    syncAASort();
+    renderAA();
+  });
+
+  aaEl.search.addEventListener('input', function () {
+    aaState.query = aaEl.search.value || '';
+    renderAA();
+  });
+
+  /* 切换语言后，动态生成的胶囊要跟着换文字 */
+  var langButtons = document.querySelectorAll('.lang-menu button');
+  Array.prototype.forEach.call(langButtons, function (item) {
+    item.addEventListener('click', function () {
+      setTimeout(function () {
+        renderBoards();
+        renderCategories(categoryListOf(state.slug));
+        renderTable();
+        if (aaState.loaded) { renderAABoardChips(); renderAAHead(); renderAA(); }
+      }, 0);
+    });
+  });
+
+  /* ---------- 启动 ---------- */
+
+  function boot() {
+    if (!window.fetch) {
+      setStatus('当前浏览器不支持 fetch，请更换浏览器', true);
+      return;
+    }
+    setStatus(t('loading'), false);
+
+    fetchJSON('latest.json')
+      .then(function (latest) {
+        state.date = latest.date || latest.path;
+        if (!state.date) throw new Error('latest.json has no date');
+        return fetchJSON(state.date + '/_index.json');
+      })
+      .then(function (index) {
+        state.boards = index.leaderboards || {};
+        var slugs = orderSlugs(Object.keys(state.boards));
+        if (!slugs.length) throw new Error('empty index');
+
+        el.snapshot.textContent = index.date || state.date;
+
+        state.slug = slugs[0];
+        renderBoards();
+        selectBoard(slugs[0]);
+        applyUrlTargets();
+      })
+      .catch(function () {
+        setStatus(t('error'), true);
+      });
+  }
+
+  /* URL 参数：?view=aa 切到 Artificial Analysis；?board=<slug> 直达某个榜；?q= 预填搜索
+     必须在榜单索引加载完之后调用 */
+  function applyUrlTargets() {
+    var wanted = (/[?&]view=(aa|arena)/.exec(window.location.search) || [])[1];
+    var wantedBoard = (/[?&]board=([a-z0-9\-]+)/.exec(window.location.search) || [])[1];
+    if (wantedBoard && state.boards[wantedBoard] && wantedBoard !== state.slug) {
+      selectBoard(wantedBoard);
+    }
+    if (wanted === 'aa') setView('aa');
+    applyUrlQuery();
+
+    /* ?limit=25 临时指定表格显示条数 */
+    var lim = (/[?&]limit=(\d+)/.exec(window.location.search) || [])[1];
+    if (lim !== undefined) setRowLimit(Number(lim));
+
+    setTimeout(moveThumb, 0);
+  }
+
+  /* 把 ?q=xxx 填进当前视图的搜索框 */
+  function applyUrlQuery() {
+    var raw = (/[?&]q=([^&#]+)/.exec(window.location.search) || [])[1];
+    if (!raw) return;
+    var text = raw.replace(/\+/g, ' ');
+    try {
+      text = decodeURIComponent(text);
+    } catch (e) {}
+    if (currentView === 'aa') {
+      aaEl.search.value = text;
+      aaState.query = text;
+      renderAA();
+    } else {
+      el.search.value = text;
+      state.query = text;
+      renderTable();
+    }
+  }
+
+  /* ---------- 表格容器高度（按显示条数） ---------- */
+
+  var LIMIT_KEY = 'alb-row-limit';
+
+  /* 每个档位对应「大约多少行」的高度；0 = 不限高 */
+  var rowLimit = 25;
+  var ROW_PX = 40;
+
+  function syncLimitSelects() {
+    Array.prototype.forEach.call(document.querySelectorAll('.alb-limit'), function (sel) {
+      sel.value = String(rowLimit);
+    });
+  }
+
+  /* 只改容器最大高度，表格内容仍然全部渲染 → 内部可滚动 */
+  function applyRowHeight(limit) {
+    var value = limit > 0 ? 'calc(' + limit + ' * ' + ROW_PX + 'px)' : 'none';
+    document.documentElement.style.setProperty('--alb-scroll-max', value);
+  }
+
+  function setRowLimit(limit) {
+    rowLimit = limit;
+    syncLimitSelects();
+    applyRowHeight(limit);
+    try { localStorage.setItem(LIMIT_KEY, String(limit)); } catch (e) {}
+  }
+
+  function initRowLimit() {
+    var saved = 25;
+    try {
+      var raw = localStorage.getItem(LIMIT_KEY);
+      if (raw !== null && raw !== '' && !isNaN(Number(raw))) saved = Number(raw);
+    } catch (e) {}
+    rowLimit = saved;
+
+    syncLimitSelects();
+    applyRowHeight(saved);
+
+    Array.prototype.forEach.call(document.querySelectorAll('.alb-limit'), function (sel) {
+      sel.addEventListener('change', function () {
+        setRowLimit(Number(sel.value) || 0);
+      });
+    });
+  }
+
+  initRowLimit();
+  boot();
+})();
+</script>
+
+</body>
+</html>
