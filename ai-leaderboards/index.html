@@ -1216,6 +1216,22 @@
     }
   }
 
+  /* 兜底：任何渲染路径插入的图标都自动接管（albAttach 有 __alb 去重）。
+     曾经 AA 表格因为没手动调用 albWatchIcons，图标一直停在透明占位上。 */
+  if (typeof MutationObserver === 'function' && document.body) {
+    var albMoQueued = false;
+    new MutationObserver(function () {
+      if (albMoQueued) return;
+      albMoQueued = true;
+      var flush = function () {
+        albMoQueued = false;
+        albWatchIcons(document);
+      };
+      if (typeof requestAnimationFrame === 'function') requestAnimationFrame(flush);
+      else setTimeout(flush, 32);
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
   /* 图标 + 失败时退回首字母块 */
   function logoHTML(vendor, name) {
     var key = String(vendor || '').toLowerCase().trim();
@@ -2230,6 +2246,7 @@
         return aaCell(key, row);
       }).join('') + '</tr>';
     }).join('');
+    albWatchIcons(aaEl.body);   /* AA 表格也走 logoHTML，必须接管，否则只有透明占位 */
     setAAStatus('', false);
   }
 
