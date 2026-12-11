@@ -741,12 +741,12 @@
      少数 CDN 未收录的（取自厂商官网）也在同一目录，见 LOCAL_LOGOS */
   /* valency.cn 会 301 到 www.valency.cn：跨域直连 www，省掉每个图标一次 301 往返 */
   var ICON_HOST = (location.hostname === 'valency.cn') ? 'https://www.valency.cn' : '';
-  var ICON_LOCAL = ICON_HOST + '/assets/icons/';
+  var ICON_LOCAL = ICON_HOST + '/ai-leaderboards/assets/icons/';
   /* GitHub 仓库的镜像：三个 jsDelivr 后端分属不同 CDN 厂商（IP 段不同），
      按启动探测结果排序；cdn.jsdelivr 已剔除（该域名在部分网络会 TLS 卡死） */
-  var ICON_TC = 'https://testingcf.jsdelivr.net/gh/lamp23333/lamp23333.github.io@main/assets/icons/';
-  var ICON_JS_F = 'https://fastly.jsdelivr.net/gh/lamp23333/lamp23333.github.io@main/assets/icons/';
-  var ICON_GC = 'https://gcore.jsdelivr.net/gh/lamp23333/lamp23333.github.io@main/assets/icons/';
+  var ICON_TC = 'https://testingcf.jsdelivr.net/gh/lamp23333/lamp23333.github.io@main/ai-leaderboards/assets/icons/';
+  var ICON_JS_F = 'https://fastly.jsdelivr.net/gh/lamp23333/lamp23333.github.io@main/ai-leaderboards/assets/icons/';
+  var ICON_GC = 'https://gcore.jsdelivr.net/gh/lamp23333/lamp23333.github.io@main/ai-leaderboards/assets/icons/';
   var ICON_CDN = ICON_BASE;
   var ICON_VER = '?v=20261210';   /* 换图标时改这个数字即可破 CDN 缓存 */
   var ICON_MIRRORS = [ICON_TC, ICON_JS_F, ICON_GC];
@@ -2025,10 +2025,10 @@
   /* AA 数据与 Arena 完全分开：另一套文件、另一套状态 */
   /* 优先用同目录 data-aa（本地预览 / 同仓部署），再退到远端 */
   var AA_SOURCES = [
-    'https://fastly.jsdelivr.net/gh/lamp23333/lamp23333.github.io@main/data-aa',
-    'https://testingcf.jsdelivr.net/gh/lamp23333/lamp23333.github.io@main/data-aa',
-    'https://gcore.jsdelivr.net/gh/lamp23333/lamp23333.github.io@main/data-aa',
-    ((typeof DATA_HOST === 'string' ? DATA_HOST : '') + '/data-aa')
+    'https://fastly.jsdelivr.net/gh/lamp23333/lamp23333.github.io@main/ai-leaderboards/assets/data-aa',
+    'https://testingcf.jsdelivr.net/gh/lamp23333/lamp23333.github.io@main/ai-leaderboards/assets/data-aa',
+    'https://gcore.jsdelivr.net/gh/lamp23333/lamp23333.github.io@main/ai-leaderboards/assets/data-aa',
+    ((typeof DATA_HOST === 'string' ? DATA_HOST : '') + '/ai-leaderboards/assets/data-aa')
   ];
 
   /* AA 榜单名称（三语） */

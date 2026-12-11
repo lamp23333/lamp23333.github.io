@@ -1,0 +1,44 @@
+name: Sync leaderboard data
+
+# 页面读的是本站仓库里的数据镜像（arena 仓库超过 jsDelivr 50 MB 上限，无法直接服务），
+# 而 arena 的 Actions 只提交它自己 —— 由这个 workflow 负责把最新一天的数据搬过来。
+# 数据更新节奏：Arena 每天 1 次、Artificial Analysis 每天 1 次，所以每 4 小时检查一次足够。
+
+on:
+  schedule:
+    - cron: '23 */4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-data
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Sync latest data from arena repo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/sync_data.py
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data ai-leaderboards/assets/data-aa
+          if git diff --cached --quiet; then
+            echo "数据无变化，不提交"
+            exit 0
+          fi
+          git commit -m "data: sync from arena-ai-leaderboards"
+          git push
