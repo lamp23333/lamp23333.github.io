@@ -3,6 +3,11 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # sync-data.yml 用 GITHUB_TOKEN 提交，而 GitHub 规定 GITHUB_TOKEN 触发的 push
+  # 不会启动新的 workflow —— 所以那条链路必须靠 workflow_run 接力，否则线上永远不更新。
+  workflow_run:
+    workflows: ["Sync leaderboard data"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
