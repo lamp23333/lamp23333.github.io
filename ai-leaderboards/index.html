@@ -52,7 +52,6 @@
 .alb-footnote .alb-note {
   color: #b6bcc3;
   font-size: 11px;
-  margin-left: 6px;
 }
 
 /* 横向滚动的胶囊列表（榜单 / 分类） */
@@ -434,7 +433,8 @@
         <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">LMArena Leaderboard Dataset</a>
       </div>
       <div><span data-i18n="albSnapshotLabel">快照日期</span> <span id="alb-snapshot">—</span></div>
-      <div><span data-i18n="albBoardDateLabel">本榜数据</span> <span id="alb-board-date">—</span><span class="alb-note" data-i18n="albDateNote">各榜更新节奏不同，并非每日更新</span></div>
+      <div><span data-i18n="albBoardDateLabel">本榜数据</span> <span id="alb-board-date">—</span></div>
+      <div class="alb-note" data-i18n="albDateNote">各榜更新节奏不同，并非每日更新</div>
     </div>
 
   </div>
@@ -1975,9 +1975,15 @@
   /* 官方发布日 +「N 天前」，让数据新旧一眼可见 */
   function daysBetween(dateStr) {
     if (!dateStr) return null;
-    var d = new Date(dateStr + 'T00:00:00Z');
-    if (isNaN(d.getTime())) return null;
-    var diff = Math.floor((Date.now() - d.getTime()) / 86400000);
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(String(dateStr).trim());
+    if (!m) return null;
+    /* 用设备本地时区的零点来比，而不是把日期当 UTC 零点——
+       否则 UTC+8 的上午会把「今天发布」算成「1 天前」 */
+    var target = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    if (isNaN(target.getTime())) return null;
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var diff = Math.round((today.getTime() - target.getTime()) / 86400000);
     return diff >= 0 ? diff : null;
   }
 
