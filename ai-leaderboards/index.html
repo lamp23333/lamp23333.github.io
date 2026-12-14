@@ -748,7 +748,7 @@
   var ICON_JS_F = 'https://fastly.jsdelivr.net/gh/lamp23333/lamp23333.github.io@main/ai-leaderboards/assets/icons/';
   var ICON_GC = 'https://gcore.jsdelivr.net/gh/lamp23333/lamp23333.github.io@main/ai-leaderboards/assets/icons/';
   var ICON_CDN = ICON_BASE;
-  var ICON_VER = '?v=20261221';   /* 换图标时改这个数字即可破 CDN 缓存 */
+  var ICON_VER = '?v=20261222';   /* 换图标时改这个数字即可破 CDN 缓存 */
   var ICON_MIRRORS = [ICON_TC, ICON_JS_F, ICON_GC];
   /* 本地有文件的：镜像 -> 同源 -> lobehub */
   var CHAIN_LOCAL = ICON_MIRRORS.concat([ICON_LOCAL, ICON_CDN]);
@@ -1098,25 +1098,43 @@
       ICON_MINS = 1.0;   /* 缩放下限：1 = 只放大不缩小（实心方块缩了会显得小一圈） */
 
   var _inkCv = null;
-  function albInkCover(img) {
+  /* 直接看真实像素：把 SVG 画进 128x128 canvas（SVG 会按 viewBox 保持比例、
+     多出来的地方留白），再求墨迹的包围盒。
+     这样即使文件里 width/height 和 viewBox 比例不一致（旧版 sk-telecom
+     声明的 467x184 对 viewBox 226x178），或者从镜像拿到没裁剪的旧文件，
+     量到的仍是笔画本身的宽高比与密度。 */
+  function albInkStats(img) {
     try {
-      if (!_inkCv) { _inkCv = document.createElement('canvas'); _inkCv.width = _inkCv.height = 64; }
+      if (!_inkCv) _inkCv = document.createElement('canvas');
+      var S = 128;
+      _inkCv.width = _inkCv.height = S;
       var g = _inkCv.getContext('2d');
-      g.clearRect(0, 0, 64, 64);
-      g.drawImage(img, 0, 0, 64, 64);
-      var d = g.getImageData(0, 0, 64, 64).data, n = 0, i;
-      for (i = 3; i < d.length; i += 4) if (d[i] > 32) n++;
-      return n / 4096;
-    } catch (e) { return 0; }
+      g.clearRect(0, 0, S, S);
+      g.drawImage(img, 0, 0, S, S);
+      var d = g.getImageData(0, 0, S, S).data;
+      var n = 0, x, y, x0 = S, y0 = S, x1 = -1, y1 = -1, A;
+      for (y = 0; y < S; y++) {
+        var row = y * S * 4;
+        for (x = 0; x < S; x++) {
+          A = d[row + x * 4 + 3];
+          if (A > 32) {
+            n++;
+            if (x < x0) x0 = x; if (x > x1) x1 = x;
+            if (y < y0) y0 = y; if (y > y1) y1 = y;
+          }
+        }
+      }
+      if (n < 8 || x1 < x0) return null;
+      var bw = x1 - x0 + 1, bh = y1 - y0 + 1;
+      return { a: bw / bh, cov: n / (bw * bh) };
+    } catch (e) { return null; }
   }
   function albFitIcon(img) {
-    var nw = img.naturalWidth, nh = img.naturalHeight;
-    if (!nw || !nh) return;
-    var a = nw / nh, bw, bh;
+    var st = albInkStats(img);
+    if (!st) return;
+    var a = st.a, cov = st.cov, bw, bh;
     if (a >= 1) { bw = ICON_BOX; bh = ICON_BOX / a; }
     else { bw = ICON_BOX * a; bh = ICON_BOX; }
-    var cov = albInkCover(img);
-    if (!cov || cov <= 0.002) return;
     var s = Math.pow(ICON_MASS / (cov * bw * bh), ICON_K);
     if (s < ICON_MINS) s = ICON_MINS;
     var w = bw * s, h = bh * s, i;
