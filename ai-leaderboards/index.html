@@ -748,7 +748,7 @@
   var ICON_JS_F = 'https://fastly.jsdelivr.net/gh/lamp23333/lamp23333.github.io@main/ai-leaderboards/assets/icons/';
   var ICON_GC = 'https://gcore.jsdelivr.net/gh/lamp23333/lamp23333.github.io@main/ai-leaderboards/assets/icons/';
   var ICON_CDN = ICON_BASE;
-  var ICON_VER = '?v=20261220';   /* 换图标时改这个数字即可破 CDN 缓存 */
+  var ICON_VER = '?v=20261221';   /* 换图标时改这个数字即可破 CDN 缓存 */
   var ICON_MIRRORS = [ICON_TC, ICON_JS_F, ICON_GC];
   /* 本地有文件的：镜像 -> 同源 -> lobehub */
   var CHAIN_LOCAL = ICON_MIRRORS.concat([ICON_LOCAL, ICON_CDN]);
@@ -1091,8 +1091,11 @@
            等比缩放 s = (ICON_MASS / 墨量)^ICON_K；再夹紧到 高<=18、宽<=20。
      前置条件：图标 viewBox 必须已裁到墨迹边界（否则内边距会被计入分母，
      视重被低估、图标反而被放大）。
-     ICON_MASS 是 118 个图标在 18px 框内墨量的中位数。 */
-  var ICON_BOX = 18, ICON_MAXW = 20, ICON_MAXH = 18, ICON_MASS = 124, ICON_K = 0.5;
+     ICON_MASS 是 118 个图标在 18px 框内墨量的中位数。
+     ICON_MINS 是缩放下限：实心方块（小米、thinking-machines 等墨量是目标 2 倍）
+     若按墨量缩小会显得比同尺寸线条字形小一圈，故只放大、不缩小。 */
+  var ICON_BOX = 18, ICON_MAXW = 20, ICON_MAXH = 18, ICON_MASS = 124, ICON_K = 0.5,
+      ICON_MINS = 1.0;   /* 缩放下限：1 = 只放大不缩小（实心方块缩了会显得小一圈） */
 
   var _inkCv = null;
   function albInkCover(img) {
@@ -1115,6 +1118,7 @@
     var cov = albInkCover(img);
     if (!cov || cov <= 0.002) return;
     var s = Math.pow(ICON_MASS / (cov * bw * bh), ICON_K);
+    if (s < ICON_MINS) s = ICON_MINS;
     var w = bw * s, h = bh * s, i;
     for (i = 0; i < 3; i++) {
       if (h > ICON_MAXH) { w *= ICON_MAXH / h; h = ICON_MAXH; }
