@@ -748,7 +748,7 @@
   var ICON_JS_F = 'https://fastly.jsdelivr.net/gh/lamp23333/lamp23333.github.io@main/ai-leaderboards/assets/icons/';
   var ICON_GC = 'https://gcore.jsdelivr.net/gh/lamp23333/lamp23333.github.io@main/ai-leaderboards/assets/icons/';
   var ICON_CDN = ICON_BASE;
-  var ICON_VER = '?v=20261223';   /* 换图标时改这个数字即可破 CDN 缓存 */
+  var ICON_VER = '?v=20261224';   /* 换图标时改这个数字即可破 CDN 缓存 */
   var ICON_MIRRORS = [ICON_TC, ICON_JS_F, ICON_GC];
   /* 本地有文件的：镜像 -> 同源 -> lobehub */
   var CHAIN_LOCAL = ICON_MIRRORS.concat([ICON_LOCAL, ICON_CDN]);
@@ -1151,6 +1151,25 @@
     img.style.flex = '0 0 ' + w.toFixed(1) + 'px';
     img.style.marginRight = (ICON_BOX - w).toFixed(1) + 'px';
   }
+/* 把 SVG 根标签上的 width/height 去掉再给 <img>。
+     有些导出文件声明尺寸和 viewBox 比例不一致（如旧版 sk-telecom 写 467x184，
+     实际 viewBox 226x178），树里看到的比例就是错的，图标会被压成一条。
+     顺手处理还有个好处：镜像缓存了旧文件也不影响显示。 */
+  function albSanitizeSvg(blob) {
+    if (blob.type && blob.type.indexOf('svg') < 0) return Promise.resolve(blob);
+    if (typeof blob.text !== 'function') return Promise.resolve(blob);
+    return blob.text().then(function (t) {
+      var i = t.indexOf('<svg');
+      if (i < 0) return blob;
+      var j = t.indexOf('>', i);
+      if (j < 0) return blob;
+      var head = t.slice(i, j + 1);
+      var clean = head.replace(/\s+width\s*=\s*"[^"]*"/g, '')
+                      .replace(/\s+height\s*=\s*"[^"]*"/g, '');
+      if (clean === head) return blob;
+      return new Blob([t.slice(0, i) + clean + t.slice(j + 1)], { type: 'image/svg+xml' });
+    }, function () { return blob; });
+  }
   function albSetSrc(img, url) {
     img.onload = function () { albFitIcon(img); };
     img.src = url;
@@ -1220,12 +1239,14 @@
       if (solved) return;
       solved = true;
       iconNotes(base, true);
-      var u = '';
-      try { u = URL.createObjectURL(blob); } catch (e) {}
-      if (!u) { iconFallback(img, initial); return; }
-      ICON_CACHE[file] = u;
-      albSetSrc(img, u);
-      img.__albDone = true;
+      albSanitizeSvg(blob).then(function (b) {
+        var u = '';
+        try { u = URL.createObjectURL(b); } catch (e) {}
+        if (!u) { iconFallback(img, initial); return; }
+        ICON_CACHE[file] = u;
+        albSetSrc(img, u);
+        img.__albDone = true;
+      });
     }
 
     function next(i) {
