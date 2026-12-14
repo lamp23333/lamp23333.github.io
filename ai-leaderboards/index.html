@@ -748,7 +748,7 @@
   var ICON_JS_F = 'https://fastly.jsdelivr.net/gh/lamp23333/lamp23333.github.io@main/ai-leaderboards/assets/icons/';
   var ICON_GC = 'https://gcore.jsdelivr.net/gh/lamp23333/lamp23333.github.io@main/ai-leaderboards/assets/icons/';
   var ICON_CDN = ICON_BASE;
-  var ICON_VER = '?v=20261222';   /* 换图标时改这个数字即可破 CDN 缓存 */
+  var ICON_VER = '?v=20261223';   /* 换图标时改这个数字即可破 CDN 缓存 */
   var ICON_MIRRORS = [ICON_TC, ICON_JS_F, ICON_GC];
   /* 本地有文件的：镜像 -> 同源 -> lobehub */
   var CHAIN_LOCAL = ICON_MIRRORS.concat([ICON_LOCAL, ICON_CDN]);
@@ -1106,14 +1106,18 @@
   function albInkStats(img) {
     try {
       if (!_inkCv) _inkCv = document.createElement('canvas');
-      var S = 128;
-      _inkCv.width = _inkCv.height = S;
+      /* 必须按“内在比例”画：直接画进正方形画布会把 SVG 拉伸，
+         宽高比信息当场丢失（曾经所有图标都量成 1:1）。 */
+      var nw = img.naturalWidth || 1, nh = img.naturalHeight || 2;
+      var k = 128 / Math.max(nw, nh);
+      var S = Math.max(8, Math.round(nw * k)), T = Math.max(8, Math.round(nh * k));
+      _inkCv.width = S; _inkCv.height = T;
       var g = _inkCv.getContext('2d');
-      g.clearRect(0, 0, S, S);
-      g.drawImage(img, 0, 0, S, S);
-      var d = g.getImageData(0, 0, S, S).data;
-      var n = 0, x, y, x0 = S, y0 = S, x1 = -1, y1 = -1, A;
-      for (y = 0; y < S; y++) {
+      g.clearRect(0, 0, S, T);
+      g.drawImage(img, 0, 0, S, T);
+      var d = g.getImageData(0, 0, S, T).data;
+      var n = 0, x, y, x0 = S, y0 = T, x1 = -1, y1 = -1, A;
+      for (y = 0; y < T; y++) {
         var row = y * S * 4;
         for (x = 0; x < S; x++) {
           A = d[row + x * 4 + 3];
