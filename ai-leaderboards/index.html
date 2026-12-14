@@ -748,7 +748,7 @@
   var ICON_JS_F = 'https://fastly.jsdelivr.net/gh/lamp23333/lamp23333.github.io@main/ai-leaderboards/assets/icons/';
   var ICON_GC = 'https://gcore.jsdelivr.net/gh/lamp23333/lamp23333.github.io@main/ai-leaderboards/assets/icons/';
   var ICON_CDN = ICON_BASE;
-  var ICON_VER = '?v=20261219';   /* 换图标时改这个数字即可破 CDN 缓存 */
+  var ICON_VER = '?v=20261220';   /* 换图标时改这个数字即可破 CDN 缓存 */
   var ICON_MIRRORS = [ICON_TC, ICON_JS_F, ICON_GC];
   /* 本地有文件的：镜像 -> 同源 -> lobehub */
   var CHAIN_LOCAL = ICON_MIRRORS.concat([ICON_LOCAL, ICON_CDN]);
@@ -1084,6 +1084,52 @@
   var ICON_CACHE = {};        /* file -> blob URL，同页复用 */
   var ICON_PH = 'data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1 1%22%3E%3C/svg%3E';
 
+  /* ---------- 图标尺寸：按「视重」归一 ----------
+     Apple HIG「图标」：根据图标的视重（visual weight）调整其尺寸，
+     使所有图标在视觉上显示一致。
+     实现：把 SVG 画进 64x64 canvas 数不透明像素，得到墨迹密度；
+           等比缩放 s = (ICON_MASS / 墨量)^ICON_K；再夹紧到 高<=18、宽<=20。
+     前置条件：图标 viewBox 必须已裁到墨迹边界（否则内边距会被计入分母，
+     视重被低估、图标反而被放大）。
+     ICON_MASS 是 118 个图标在 18px 框内墨量的中位数。 */
+  var ICON_BOX = 18, ICON_MAXW = 20, ICON_MAXH = 18, ICON_MASS = 124, ICON_K = 0.5;
+
+  var _inkCv = null;
+  function albInkCover(img) {
+    try {
+      if (!_inkCv) { _inkCv = document.createElement('canvas'); _inkCv.width = _inkCv.height = 64; }
+      var g = _inkCv.getContext('2d');
+      g.clearRect(0, 0, 64, 64);
+      g.drawImage(img, 0, 0, 64, 64);
+      var d = g.getImageData(0, 0, 64, 64).data, n = 0, i;
+      for (i = 3; i < d.length; i += 4) if (d[i] > 32) n++;
+      return n / 4096;
+    } catch (e) { return 0; }
+  }
+  function albFitIcon(img) {
+    var nw = img.naturalWidth, nh = img.naturalHeight;
+    if (!nw || !nh) return;
+    var a = nw / nh, bw, bh;
+    if (a >= 1) { bw = ICON_BOX; bh = ICON_BOX / a; }
+    else { bw = ICON_BOX * a; bh = ICON_BOX; }
+    var cov = albInkCover(img);
+    if (!cov || cov <= 0.002) return;
+    var s = Math.pow(ICON_MASS / (cov * bw * bh), ICON_K);
+    var w = bw * s, h = bh * s, i;
+    for (i = 0; i < 3; i++) {
+      if (h > ICON_MAXH) { w *= ICON_MAXH / h; h = ICON_MAXH; }
+      if (w > ICON_MAXW) { h *= ICON_MAXW / w; w = ICON_MAXW; }
+    }
+    img.style.width = w.toFixed(1) + 'px';
+    img.style.height = h.toFixed(1) + 'px';
+    img.style.flex = '0 0 ' + w.toFixed(1) + 'px';
+    img.style.marginRight = (ICON_BOX - w).toFixed(1) + 'px';
+  }
+  function albSetSrc(img, url) {
+    img.onload = function () { albFitIcon(img); };
+    img.src = url;
+    if (img.complete && img.naturalWidth) albFitIcon(img);
+  }
   function iconT(base) { return base === ICON_LOCAL ? ICON_T_LOCAL : ICON_T_MIRROR; }
 
   function fetchIcon(url, ms) {
@@ -1139,7 +1185,7 @@
 
   function loadIconFor(img, file, kind, initial) {
     if (img.__albDone || !img.parentNode) return;
-    if (ICON_CACHE[file]) { img.src = ICON_CACHE[file]; img.__albDone = true; return; }
+    if (ICON_CACHE[file]) { albSetSrc(img, ICON_CACHE[file]); img.__albDone = true; return; }
     var cand = iconCandidates(file, kind);
     if (!cand.length) { iconFallback(img, initial); return; }
     var solved = false;
@@ -1152,7 +1198,7 @@
       try { u = URL.createObjectURL(blob); } catch (e) {}
       if (!u) { iconFallback(img, initial); return; }
       ICON_CACHE[file] = u;
-      img.src = u;
+      albSetSrc(img, u);
       img.__albDone = true;
     }
 
@@ -1201,7 +1247,7 @@
     var file = img.getAttribute('data-file') || '';
     if (!file) return;
     var kind = img.getAttribute('data-kind') === 'l' ? 'l' : 'c';
-    if (ICON_CACHE[file]) { img.src = ICON_CACHE[file]; img.__albDone = true; return; }
+    if (ICON_CACHE[file]) { albSetSrc(img, ICON_CACHE[file]); img.__albDone = true; return; }
     if (albIO) { albIO.observe(img); return; }
     loadIconFor(img, file, kind, img.getAttribute('data-initial') || '?');
   }
