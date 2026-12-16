@@ -317,6 +317,12 @@
   white-space: nowrap;
 }
 
+/* 「持续模式」Persistent：和强度胶囊同形状，换一种颜色（紫） */
+.alb-effort.is-mode {
+  background: #f5f1ff;
+  border-color: #e4d8ff;
+  color: #7c3aed;
+}
 /* 「思考关闭」用灰色，跟档位（蓝）区分开 */
 .alb-effort.is-off {
   background: #f3f4f6;
@@ -748,7 +754,7 @@
   var ICON_JS_F = 'https://fastly.jsdelivr.net/gh/lamp23333/lamp23333.github.io@main/ai-leaderboards/assets/icons/';
   var ICON_GC = 'https://gcore.jsdelivr.net/gh/lamp23333/lamp23333.github.io@main/ai-leaderboards/assets/icons/';
   var ICON_CDN = ICON_BASE;
-  var ICON_VER = '?v=20261226';   /* 换图标时改这个数字即可破 CDN 缓存 */
+  var ICON_VER = '?v=20261227';   /* 换图标时改这个数字即可破 CDN 缓存 */
   var ICON_MIRRORS = [ICON_TC, ICON_JS_F, ICON_GC];
   /* 本地有文件的：镜像 -> 同源 -> lobehub */
   var CHAIN_LOCAL = ICON_MIRRORS.concat([ICON_LOCAL, ICON_CDN]);
@@ -1524,6 +1530,20 @@
     return '<span class="' + cls + '"' + title + '>' + esc(text) + '</span>';
   }
 
+/* 「持续模式」(Persistent)：与强度胶囊同样的形状，但用另一种颜色区分。
+     目前只出现在 Artificial Analysis（GPT-6.3 Astra (Persistent)），Arena 也可能有。
+     文案三语：中文「持续模式」/ 繁中「持續模式」/ 英文「Persistent」。 */
+  var MODE_EN = { 'persistent': 1 };
+  var MODE_LABEL = { 'persistent': { cn: '持续模式', tw: '持續模式', en: 'Persistent' } };
+  function isModeWord(token) { return !!MODE_EN[String(token || '').trim().toLowerCase()]; }
+  function modePillHTML(tag) {
+    var raw = String(tag || '').trim();
+    var low = raw.toLowerCase();
+    if (!MODE_EN[low]) return '';
+    var pack = MODE_LABEL[low] || {};
+    var text = pack[langKey()] || pack.en || raw;
+    return '<span class="alb-effort is-mode" title="' + esc(raw) + '">' + esc(text) + '</span>';
+  }
   function looksLikeSlug(text) {
     return /^[a-z0-9][a-z0-9\-\.]*$/.test(String(text || '').trim()) && /-/.test(String(text || ''));
   }
@@ -1623,7 +1643,7 @@
       String(inner).split(/[,，\/;；]/).forEach(function (piece) {
         var token = piece.trim();
         if (!token) return;
-        if (isEffortWord(token)) {
+        if (isEffortWord(token) || isModeWord(token)) {
           tags.push(token);
           taken += 1;
           return;
@@ -1666,7 +1686,7 @@
     while (changed) {
       changed = false;
       var m = /(?:^|[\s\-])([A-Za-z][A-Za-z\-]*)$/.exec(name);
-      if (m && isEffortWord(m[1])) {
+      if (m && (isEffortWord(m[1]) || isModeWord(m[1]))) {
         tags.push(m[1]);
         name = name.slice(0, m.index).replace(/[\s\-]+$/, '');
         changed = true;
@@ -1689,7 +1709,7 @@
   function modelCellHTML(row) {
     var resolved = resolveRow(row);
     var tags = resolved.tags.map(function (tag) {
-      return effortPillHTML(tag);
+      return effortPillHTML(tag) || modePillHTML(tag);
     }).join('');
     return '<div class="alb-model-cell">' +
       logoHTML(row.vendor, resolved.name) +
