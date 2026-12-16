@@ -69,6 +69,22 @@ def prune(local_dir, keep_date):
             CHANGED.append(p + '/ (removed)')
 
 
+def copy_tree(remote_dir, remote_rel, local_dir, local_rel):
+    """递归复制目录（含 all/ 子目录 —— 页面切「分类」时读的是 <date>/all/<slug>.json，
+    早期版本只 copy 「文件」，把 all/ 漏了，导致除「综合」以外的分类全部 404）。"""
+    entries = api('/contents/%s/%s?ref=main' % (remote_dir, remote_rel))
+    n = 0
+    for e in entries:
+        rel = remote_rel + '/' + e['name']
+        if e['type'] == 'dir':
+            n += copy_tree(remote_dir, rel, local_dir, local_rel + '/' + e['name'])
+        else:
+            save(os.path.join(local_dir, local_rel, e['name']),
+                 raw('%s/%s' % (remote_dir, rel)))
+            n += 1
+    return n
+
+
 def sync_set(remote_dir, local_dir, rebuild_boot=False):
     lb = raw(remote_dir + '/latest.json')
     date = json.loads(lb.decode('utf-8'))['date']
@@ -77,12 +93,8 @@ def sync_set(remote_dir, local_dir, rebuild_boot=False):
     save(os.path.join(local_dir, 'latest.json'), lb)
     prune(local_dir, date)
 
-    entries = api('/contents/%s/%s?ref=main' % (remote_dir, date))
-    files = [e for e in entries if e['type'] == 'file']
-    for e in files:
-        save(os.path.join(local_dir, date, e['name']),
-             raw('%s/%s/%s' % (remote_dir, date, e['name'])))
-    print('  files: %d' % len(files))
+    n = copy_tree(remote_dir, date, local_dir, date)
+    print('  files: %d' % n)
 
     if rebuild_boot:
         idx = json.loads(raw('%s/%s/_index.json' % (remote_dir, date)).decode('utf-8'))

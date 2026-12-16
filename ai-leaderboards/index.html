@@ -748,7 +748,7 @@
   var ICON_JS_F = 'https://fastly.jsdelivr.net/gh/lamp23333/lamp23333.github.io@main/ai-leaderboards/assets/icons/';
   var ICON_GC = 'https://gcore.jsdelivr.net/gh/lamp23333/lamp23333.github.io@main/ai-leaderboards/assets/icons/';
   var ICON_CDN = ICON_BASE;
-  var ICON_VER = '?v=20261224';   /* 换图标时改这个数字即可破 CDN 缓存 */
+  var ICON_VER = '?v=20261225';   /* 换图标时改这个数字即可破 CDN 缓存 */
   var ICON_MIRRORS = [ICON_TC, ICON_JS_F, ICON_GC];
   /* 本地有文件的：镜像 -> 同源 -> lobehub */
   var CHAIN_LOCAL = ICON_MIRRORS.concat([ICON_LOCAL, ICON_CDN]);
@@ -1890,6 +1890,14 @@
   function fetchJSON(path) {
     return raceFetch(path, DATA_SOURCES, DATA_DEAD, 4000, 9000);
   }
+  /* boot.json 是首屏索引，必须拿「当前」那一份：
+     jsDelivr 的 @main 缓存最长约 12 小时，三个节点还可能各差一天
+     （实测 fastly 12-16 / testingcf、gcore 12-15）。索引一旦拿到旧日期，
+     后面所有 <date>/<slug>.json 全 404。所以索引只认同源。 */
+  function fetchBoot() {
+    var base = DATA_SOURCES[DATA_SOURCES.length - 1];   /* 最后一项固定是同源 */
+    return fetchJsonOne(dataUrl(base, 'boot.json'), 9000);
+  }
 
   /* ---------- 渲染：榜单 / 分类胶囊 ---------- */
 
@@ -2555,7 +2563,8 @@
     }
     setStatus(t('loading'), false);
     /* 首屏只花一次往返：boot.json 已把 date 与榜索引合并；取不到才退回旧的两步 */
-    fetchJSON('boot.json')
+    fetchBoot()
+      .catch(function () { return fetchJSON('boot.json'); })
       .catch(function () {
         return fetchJSON('latest.json').then(function (latest) {
           var d = latest.date || latest.path;
