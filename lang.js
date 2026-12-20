@@ -62,7 +62,12 @@
      albRowsAll: '全部',
      albShown: '已显示',
      albOf: ' /共',
-     albShowAll: '显示全部'
+     albShowAll: '显示全部',
+      urPageTitle: 'Project Uranus - LAMP白炽灯',
+      urIntro1: 'Project Uranus 是一个长期进行的个人项目。',
+      urIntro2: '它围绕动画、科技、音乐、游戏与摄影五个方向展开。现阶段要做的是打好基础：学习这些领域的知识与技能，把想法一点点变成作品。',
+      urIntro3: '目前它还处在很早期的阶段。',
+      urContactTitle: '联系方式'
 
     },
 
@@ -119,7 +124,12 @@
      albRowsAll: '全部',
      albShown: '已顯示',
      albOf: ' /共',
-     albShowAll: '顯示全部'
+     albShowAll: '顯示全部',
+      urPageTitle: 'Project Uranus - lamp23333',
+      urIntro1: 'Project Uranus 是一個長期進行的個人計畫。',
+      urIntro2: '它圍繞動畫、科技、音樂、遊戲與攝影五個方向展開。現階段要做的是打好基礎：學習這些領域的知識與技能，把想法一點點變成作品。',
+      urIntro3: '目前它還處在很早期的階段。',
+      urContactTitle: '聯絡方式'
 
     },
 
@@ -176,7 +186,12 @@
      albRowsAll: 'All',
      albShown: 'Showing',
      albOf: ' of',
-     albShowAll: 'Show all'
+     albShowAll: 'Show all',
+      urPageTitle: 'Project Uranus - lamp23333',
+      urIntro1: 'Project Uranus is an ongoing long-term personal project.',
+      urIntro2: 'It spans five areas: animation, technology, music, games, and photography. At this stage, the goal is to build a solid foundation: learning the knowledge and skills these fields require, and gradually turning ideas into work.',
+      urIntro3: 'It is still at a very early stage.',
+      urContactTitle: 'Contact'
 
     }
   };

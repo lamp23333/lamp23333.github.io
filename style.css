@@ -322,6 +322,41 @@ p { margin-bottom: 18px; font-size: 15px; }
   padding-left: 0.22em;
 }
 
+/* ===== Project Uranus ===== */
+.ur-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin: 24px 0 32px;
+}
+.ur-logo {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  display: block;
+}
+.ur-head h1 { margin-bottom: 0; }
+
+.ur-contact {
+  margin-top: 40px;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+}
+.ur-contact-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.ur-contact-mail {
+  color: #06c;
+  font-weight: 500;
+}
+.ur-contact-mail:hover { text-decoration: underline; }
+
 /* ===== 手机自适应 ===== */
 @media (max-width: 500px) {
   .nav { padding: 0 12px; }
