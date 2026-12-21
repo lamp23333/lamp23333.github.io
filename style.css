@@ -357,6 +357,9 @@ p { margin-bottom: 18px; font-size: 15px; }
 }
 .ur-contact-mail:hover { text-decoration: underline; }
 
+/* 引用署名：引文段内另起一行、靠右，段间距离仍由 p 的 18px 控制 */
+.ur-quote-by { display: block; text-align: right; }
+
 /* ===== 手机自适应 ===== */
 @media (max-width: 500px) {
   .nav { padding: 0 12px; }
