@@ -24,6 +24,7 @@ import urllib.request
 
 ARENA = os.environ.get('ARENA_REPO', 'lamp23333/arena-ai-leaderboards')
 TOKEN = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_TOKEN') or ''
+# 数据在 arena 仓库的 data 分支（那边永远只有 1 个提交），不在 main
 API = 'https://api.github.com/repos/' + ARENA
 
 H = {'User-Agent': 'sync-data', 'Accept': 'application/vnd.github+json'}
@@ -40,7 +41,7 @@ def api(path):
 
 
 def raw(path):
-    req = urllib.request.Request(API + '/contents/' + path + '?ref=main',
+    req = urllib.request.Request(API + '/contents/' + path + '?ref=data',
                                  headers=dict(H, Accept='application/vnd.github.raw'))
     with urllib.request.urlopen(req, timeout=180) as resp:
         return resp.read()
@@ -72,7 +73,7 @@ def prune(local_dir, keep_date):
 def copy_tree(remote_dir, remote_rel, local_dir, local_rel):
     """递归复制目录（含 all/ 子目录 —— 页面切「分类」时读的是 <date>/all/<slug>.json，
     早期版本只 copy 「文件」，把 all/ 漏了，导致除「综合」以外的分类全部 404）。"""
-    entries = api('/contents/%s/%s?ref=main' % (remote_dir, remote_rel))
+    entries = api('/contents/%s/%s?ref=data' % (remote_dir, remote_rel))
     n = 0
     for e in entries:
         rel = remote_rel + '/' + e['name']
