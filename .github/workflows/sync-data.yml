@@ -40,5 +40,10 @@ jobs:
             echo "数据无变化，不提交"
             exit 0
           fi
-          git commit -m "data: sync from arena-ai-leaderboards"
-          git push
+          # 只保留一个提交：把整棵树（站点代码 + 当天数据）做成「无父提交」再强推。
+          # git 里每个 commit 都会永久保存它当时那棵完整目录树，所以「提交完删掉旧
+          # 日期」并不能省空间 —— 旧数据还挂在旧 commit 上。改成每次覆盖之后，
+          # 仓库体积 = 当前这一棵树，不随天数增长（历史只有最新一条）。
+          NEW=$(git commit-tree "$(git write-tree)" -m "data: sync from arena-ai-leaderboards")
+          git push --force origin "$NEW:refs/heads/main"
+          echo "已强推单提交: $NEW"

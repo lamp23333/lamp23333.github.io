@@ -1,0 +1,20 @@
+name: squash selftest
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: test commit-tree + force push on scratch branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B test-squash
+          echo selftest > .selftest.txt
+          git add -A
+          NEW=$(git commit-tree "$(git write-tree)" -m "selftest")
+          git push --force origin "$NEW:refs/heads/test-squash"
+          echo "TEST_NEW=$NEW"
