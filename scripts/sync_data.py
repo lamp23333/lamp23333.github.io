@@ -145,6 +145,39 @@ def build_api_v1():
         })
         save('%s/aa/%s.json' % (API, slug), open('ai-leaderboards/assets/data-aa/%s/%s.json' % (aa_date, slug), 'rb').read())
 
+    # ---- 单天完整数据：按分类切片，api/v1/arena/<slug>/<category>.json ----
+    #   来源 data/<date>/all/<slug>.json（models 里带 category 字段）
+    #   overall 也有单独文件，schema 与 api/v1/arena/<slug>.json 一致
+    cat_counts = {}
+    for slug in [b['slug'] for b in arena['boards']]:
+        p = 'data/%s/all/%s.json' % (arena_date, slug)
+        if not os.path.exists(p):
+            continue
+        d = json.loads(open(p, encoding='utf-8').read())
+        models = d.get('models') or []
+        cats = sorted({m.get('category') for m in models if m.get('category')})
+        cat_counts[slug] = cats
+        for cat in cats:
+            sub = []
+            for m in models:
+                if m.get('category') != cat:
+                    continue
+                mm = dict(m)
+                mm.pop('category', None)
+                sub.append(mm)
+            meta = {
+                'leaderboard': slug, 'category': cat,
+                'source_url': d.get('meta', {}).get('source_url'),
+                'fetched_at': d.get('meta', {}).get('fetched_at'),
+                'last_updated': d.get('meta', {}).get('last_updated'),
+                'model_count': len(sub),
+            }
+            save('%s/arena/%s/%s.json' % (API, slug, cat),
+                 json.dumps({'meta': meta, 'models': sub}, ensure_ascii=False, indent=2).encode('utf-8'))
+    for b in arena['boards']:
+        b['category_count'] = len(cat_counts.get(b['slug'], []))
+        b['category_url'] = 'https://www.valency.cn/%s/arena/%s/<category>.json' % (API, b['slug'])
+
     index = {'updated': idx.get('fetched_at'), 'arena': arena, 'aa': aa}
     save('%s/index.json' % API, json.dumps(index, ensure_ascii=False, indent=2).encode('utf-8'))
 
@@ -155,9 +188,15 @@ def build_api_v1():
         d = '%s/%s' % (API, group)
         if os.path.isdir(d):
             for fn in sorted(os.listdir(d)):
+                fp = os.path.join(d, fn)
+                if os.path.isdir(fp):
+                    if fn not in names:
+                        shutil.rmtree(fp)
+                        CHANGED.append(fp + '/ (removed)')
+                    continue
                 if fn.endswith('.json') and fn[:-5] not in names:
-                    os.remove(os.path.join(d, fn))
-                    CHANGED.append(d + '/' + fn + ' (removed)')
+                    os.remove(fp)
+                    CHANGED.append(fp + ' (removed)')
     print('api/v1: arena %d boards, aa %d boards' % (len(arena['boards']), len(aa['boards'])))
 
 
