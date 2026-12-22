@@ -11,39 +11,45 @@ on:
 
 permissions:
   contents: write
-
 concurrency:
   group: sync-data
   cancel-in-progress: false
-
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
-
+      # 数据全部放在 data 分支（只有 1 个提交），main 只放代码。
+      # 先把现网数据取进工作区，脚本才能做字节级对比、只写真正变动的那几个文件。
+      - name: Pull data branch into worktree
+        run: |
+          git checkout origin/data -- data api ai-leaderboards/assets/data-aa
       - name: Sync latest data from arena repo
         env:
           GH_TOKEN: ${{ github.token }}
         run: python scripts/sync_data.py
-
-      - name: Commit if changed
+      - name: Commit to data branch (single commit)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A data ai-leaderboards/assets/data-aa api
-          if git diff --cached --quiet; then
+          # 只把三个数据目录写进「独立的索引」，生成一棵只含数据的树 ——
+          # main 的代码文件不参与。每次都是无父提交 + 强推覆盖，所以
+          # data 分支永远只有 1 个提交，历史里不堆积每日快照。
+          export GIT_INDEX_FILE="$PWD/.git/data.index"
+          git read-tree --empty
+          git add -f data api ai-leaderboards/assets/data-aa
+          TREE=$(git write-tree)
+          unset GIT_INDEX_FILE
+          OLD=$(git rev-parse "origin/data^{tree}")
+          if [ "$TREE" = "$OLD" ]; then
             echo "数据无变化，不提交"
             exit 0
           fi
-          # 只保留一个提交：把整棵树（站点代码 + 当天数据）做成「无父提交」再强推。
-          # git 里每个 commit 都会永久保存它当时那棵完整目录树，所以「提交完删掉旧
-          # 日期」并不能省空间 —— 旧数据还挂在旧 commit 上。改成每次覆盖之后，
-          # 仓库体积 = 当前这一棵树，不随天数增长（历史只有最新一条）。
-          NEW=$(git commit-tree "$(git write-tree)" -m "data: sync from arena-ai-leaderboards")
-          git push --force origin "$NEW:refs/heads/main"
-          echo "已强推单提交: $NEW"
+          NEW=$(git commit-tree "$TREE" -m "data: sync from arena-ai-leaderboards")
+          git push --force origin "$NEW:refs/heads/data"
+          echo "data 分支已更新: $NEW"
