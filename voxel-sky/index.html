@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#050a12" />
+  <title>VOXEL SKY · 方块星海</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23050a12'/%3E%3Cpath d='M32 7 55 19v24L32 57 9 43V19z' fill='none' stroke='%237be8ff' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23ff9a4d'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./assets/fonts/local.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene"></canvas>
+    <div id="fx-vignette"></div>
+    <div id="fx-scanlines"></div>
+    <div id="fx-grain"></div>
+
+    <!-- ═══════════════ HUD ═══════════════ -->
+    <div id="hud" class="hidden">
+      <div id="hud-loc" class="hud-block">
+        <div class="loc-row"><span class="loc-dot"></span><span id="loc-sys">ELYSIUM</span><span class="loc-code" id="loc-code">EKL-001</span></div>
+        <div class="loc-planet" id="loc-planet">VERDANT PRIME · 繁茂星球</div>
+        <div class="loc-sub" id="loc-sub">科瓦族领域 · 和平</div>
+      </div>
+
+      <div id="compass-wrap">
+        <div class="compass-window"><div id="compass-strip"></div><div class="compass-needle"></div></div>
+        <div id="heading-readout">000°</div>
+        <div id="compass-waypoints"></div>
+      </div>
+
+      <div id="hud-currencies" class="hud-block">
+        <div id="net-status" class="net-status"><i></i><span id="net-count">离线</span></div>
+        <div class="currency"><span class="cur-icon units"></span><span id="cur-units">250</span><span class="cur-label">单位</span></div>
+        <div class="currency"><span class="cur-icon nanites"></span><span id="cur-nanites">0</span><span class="cur-label">纳米星团</span></div>
+        <div class="clock"><span id="clock-icon">◈</span><span id="clock-text">08:30</span></div>
+      </div>
+
+      <div id="toasts"></div>
+      <div id="chapter-rail" class="hud-block"></div>
+      <div id="threat"></div>
+
+      <div id="panel-onfoot" class="hud-block status-panel">
+        <div class="status-title"><span class="status-kicker">EXOSUIT // 外骨骼状态</span></div>
+        <div class="stat-row use-row" data-stat="health" data-action="use-item" data-arg="medGel" title="点击使用医疗凝胶（V）">
+          <div class="stat-icon">✚</div><div class="stat-meta"><div class="stat-name">生命体征 <span>HEALTH</span></div><div class="stat-bar"><i id="bar-health"></i></div></div><div class="stat-val" id="val-health">100</div>
+        </div>
+        <div class="stat-row use-row" data-stat="hazard" data-action="use-item" data-arg="sodium" title="点击使用钠（T）">
+          <div class="stat-icon" id="icon-hazard">◈</div><div class="stat-meta"><div class="stat-name"><span id="hazard-name">危险防护</span> <span>HAZARD</span></div><div class="stat-bar"><i id="bar-hazard"></i></div></div><div class="stat-val" id="val-hazard">100</div>
+        </div>
+        <div class="stat-row use-row" data-stat="life" data-action="use-item" data-arg="oxygen" title="点击使用氧气（R）">
+          <div class="stat-icon">O₂</div><div class="stat-meta"><div class="stat-name">生命维持 <span>LIFE SUPPORT</span></div><div class="stat-bar"><i id="bar-life"></i></div></div><div class="stat-val" id="val-life">100</div>
+        </div>
+        <div class="stat-row" data-stat="jetpack">
+          <div class="stat-icon">▲</div><div class="stat-meta"><div class="stat-name">喷气背包 <span>JETPACK</span></div><div class="stat-bar"><i id="bar-jetpack"></i></div></div><div class="stat-val" id="val-jetpack">100</div>
+        </div>
+      </div>
+
+      <div id="panel-flight" class="hud-block flight-panel">
+        <div class="status-title"><span class="status-kicker" id="flight-kicker">STARSHIP // 星舰系统</span></div>
+        <div class="flight-top">
+          <div><div class="flight-num" id="flight-speed">00</div><div class="flight-label">速度 <span>M/S</span></div></div>
+          <div><div class="flight-num" id="flight-alt">00</div><div class="flight-label">高度 <span>ALT</span></div></div>
+          <div><div class="flight-num small" id="flight-mode">大气层</div><div class="flight-label">飞行模式 <span>MODE</span></div></div>
+        </div>
+        <div class="flight-bar-row"><span>推进器 THROTTLE</span><div class="stat-bar thin"><i id="bar-throttle"></i></div><span id="val-throttle">45%</span></div>
+        <div class="flight-bar-row use-row" id="pulse-row" data-action="use-item" data-arg="tritium" title="点击使用氚补充脉冲燃料（H）"><span>脉冲引擎 PULSE</span><div class="stat-bar thin cyan"><i id="bar-pulse"></i></div><span id="val-pulse">100</span></div>
+        <div class="flight-foot"><span>发射燃料 <b id="val-launch">0</b></span><span>氚储备 <b id="val-tritium">0</b></span><span>护盾 <b>稳定</b></span></div>
+      </div>
+
+      <div id="env-panel" class="hud-block">
+        <div class="env-row"><span class="env-k">生态 <i>BIOME</i></span><span id="env-biome">繁茂</span></div>
+        <div class="env-row"><span class="env-k">温度 <i>TEMP</i></span><span id="env-temp">18°C</span></div>
+        <div class="env-row"><span class="env-k">重力 <i>GRAV</i></span><span id="env-grav">1.00 G</span></div>
+        <div class="env-row"><span class="env-k">坐标 <i>POS</i></span><span id="env-pos">0, 0</span></div>
+        <div class="env-row"><span class="env-k">哨兵 <i>SENTINEL</i></span><span id="env-sentinel">低</span></div>
+      </div>
+
+      <div id="sentinel-watch">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 16c4-6 8.5-9 13-9s9 3 13 9c-4 6-8.5 9-13 9S7 22 3 16z"/><circle cx="16" cy="16" r="4.2"/><circle cx="16" cy="16" r="1.4" fill="currentColor" stroke="none"/></svg>
+        <div><b id="sw-title">哨兵正在扫描</b><small id="sw-sub">停止采矿 · 离开视线即可脱身</small></div>
+      </div>
+
+      <div id="hotbar-wrap">
+        <div id="hotbar-name">草方块</div>
+        <div id="hotbar"></div>
+        <div id="hotbar-hints"><span><kbd>LMB</kbd> 采集</span><span><kbd>RMB</kbd> 放置</span><span><kbd>Q</kbd> 扫描</span><span><kbd>R</kbd> 氧</span><span><kbd>T</kbd> 钠</span><span><kbd>V</kbd> 治疗</span><span><kbd>E</kbd> 交互</span><span><kbd>I</kbd> 背包</span></div>
+      </div>
+
+      <div id="reticle">
+        <div class="ret-corner tl"></div><div class="ret-corner tr"></div><div class="ret-corner bl"></div><div class="ret-corner br"></div>
+        <div class="ret-dot"></div>
+        <div id="mine-ring" class="ring"><div class="ring-inner"></div></div>
+      </div>
+
+      <div id="interaction-prompt"></div>
+      <div id="target-info"></div>
+      <div id="pickup-feed"></div>
+      <div id="markers"></div>
+      <div id="scan-overlay">
+        <div class="scan-corner tl"></div><div class="scan-corner tr"></div><div class="scan-corner bl"></div><div class="scan-corner br"></div>
+        <div class="scan-line"></div><div class="scan-title">分析面罩 <span>ANALYSIS VISOR</span></div>
+      </div>
+      <div id="scan-panel" class="hud-block">
+        <div class="scan-kicker">TARGET // 扫描目标</div>
+        <div class="scan-name" id="scan-name">—</div>
+        <div class="scan-cat" id="scan-cat">—</div>
+        <div class="scan-desc" id="scan-desc"></div>
+        <div class="scan-progress-row"><div class="stat-bar cyan"><i id="scan-bar"></i></div><span id="scan-pct">0%</span></div>
+        <div class="scan-hint" id="scan-hint">对准目标并按住左键进行扫描</div>
+      </div>
+      <div id="banner"><div class="banner-kicker" id="banner-kicker"></div><div class="banner-title" id="banner-title"></div><div class="banner-sub" id="banner-sub"></div></div>
+      <div id="travel-hud" class="hidden">
+        <div class="tv-head"><div><div class="tv-kicker" id="tv-kicker">WARP DRIVE // 曲速航行</div><div class="tv-route"><span id="tv-from">—</span><span class="tv-arrow">⟶</span><span id="tv-to">—</span></div></div><div class="tv-eta"><small>ETA</small><b id="tv-eta">00:00</b></div></div>
+        <div class="tv-bar"><i id="tv-progress"></i></div>
+        <div class="tv-foot"><span id="tv-phase">曲速引擎充能中</span><span id="tv-dist"></span></div>
+      </div>
+      <div id="lock-hint"><span class="lock-dot"></span>点击画面捕获鼠标 · 按 <kbd>Esc</kbd> 暂停</div>
+      <div id="tool-panel" class="hud-block">
+        <div class="tool-head"><span class="tool-diamond">◆</span><span>多用途工具 <i>MULTI-TOOL</i></span></div>
+        <div class="tool-heat"><span>光束温度</span><div class="stat-bar thin orange"><i id="bar-heat"></i></div></div>
+        <div class="tool-status" id="tool-status">就绪</div>
+      </div>
+
+      <!-- ═══════════════ TOUCH CONTROL LAYER ═══════════════ -->
+      <div id="touch-ui">
+        <div id="touch-look"></div>
+        <div id="touch-top">
+          <button class="tbtn small" data-action="open-panel" data-arg="inventory"><span>背包</span></button>
+          <button class="tbtn small" data-action="open-panel" data-arg="craft"><span>合成</span></button>
+          <button class="tbtn small" data-action="open-panel" data-arg="missions"><span>任务</span></button>
+          <button class="tbtn small" data-action="open-panel" data-arg="upgrades"><span>升级</span></button>
+          <button class="tbtn small" data-action="open-panel" data-arg="galaxy"><span>星图</span></button>
+          <button class="tbtn small" data-action="chat"><span>聊天</span></button>
+          <button class="tbtn small" data-action="toggle-pause"><span>暂停</span></button>
+        </div>
+        <div id="touch-stick"><div class="stick-deco"></div><div id="touch-knob"></div></div>
+        <div id="touch-actions">
+          <button id="t-jump" class="tbtn th-onfoot th-space"><span>跳跃</span></button>
+          <button id="t-land" class="tbtn th-flight"><span>降落</span></button>
+          <button id="t-interact" class="tbtn"><span>互动</span></button>
+          <button id="t-place" class="tbtn th-onfoot"><span>放置</span></button>
+          <button id="t-scan" class="tbtn th-onfoot"><span>扫描</span></button>
+          <button id="t-block" class="tbtn th-onfoot" title="选择建筑方块"><img alt=""><b class="tb-count">0</b><span>方块</span></button>
+          <button id="t-mine" class="tbtn primary"><span>采集</span></button>
+        </div>
+        <div id="touch-quick">
+          <button id="t-oxygen" class="tbtn qbtn" title="使用氧气（R）"><img alt=""><b class="q-count">0</b><span>氧</span></button>
+          <button id="t-sodium" class="tbtn qbtn" title="使用钠（T）"><img alt=""><b class="q-count">0</b><span>钠</span></button>
+          <button id="t-tritium" class="tbtn qbtn" title="使用氚补充脉冲燃料（H）"><img alt=""><b class="q-count">0</b><span>氚</span></button>
+          <button id="t-heal" class="tbtn qbtn heal" title="使用医疗凝胶（V）"><img alt=""><b id="t-heal-count">0</b><span>治疗</span></button>
+        </div>
+        <div id="touch-palette">
+          <div class="tp-head"><span>建筑方块 // BUILD</span><button id="tp-close" class="tp-close" type="button">✕</button></div>
+          <div id="tp-slots"></div>
+        </div>
+      </div>
+      <!-- ONLINE CHAT -->
+      <div id="chat-overlay" class="faded">
+        <div id="chat-log"></div>
+        <div id="chat-input-wrap">
+          <span class="chat-prompt">›</span>
+          <input id="chat-input" type="text" maxlength="120" placeholder="向银河广播…" autocomplete="off" spellcheck="false">
+          <span class="chat-enter">ENTER</span>
+          <button class="chat-send" id="chat-send" type="button">发送</button>
+          <button class="chat-close" id="chat-close" type="button" aria-label="关闭聊天">✕</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ TITLE ═══════════════ -->
+    <div id="title-screen" class="screen hidden">
+      <div class="title-shade"></div>
+      <header class="title-top">
+        <div class="brand-small"><span class="brand-mark"></span> VOXEL SKY <span class="brand-sep">/</span> 方块星海 <span class="brand-ver">v1.3</span></div>
+        <div class="title-top-actions">
+          <button class="ghost-btn" data-action="open-panel" data-arg="help">操作指南</button>
+          <button class="ghost-btn" data-action="open-panel" data-arg="settings">设置</button>
+        </div>
+      </header>
+      <main class="title-main">
+        <div class="title-copy">
+          <div class="kicker"><span class="kicker-line"></span> A VOXEL SPACE ODYSSEY <span class="kicker-code">// 001</span></div>
+          <h1 class="logo"><span class="logo-voxel">VOXEL</span><span class="logo-sky">SKY</span></h1>
+          <div class="logo-cn">方 块 星 海</div>
+          <p class="tagline">在方块构成的星海中，采集、建造、跃迁。<br><span>我的世界 × 无人深空</span> —— 无缝星际生存冒险。</p>
+          <div class="menu-buttons">
+            <button class="btn btn-primary" data-action="start-new"><span class="btn-key">01</span><span class="btn-label">开始新旅程</span><span class="btn-arrow">→</span></button>
+            <button class="btn" id="btn-continue" data-action="continue"><span class="btn-key">02</span><span class="btn-label">继续游戏</span><span class="btn-meta" id="continue-meta"></span><span class="btn-arrow">→</span></button>
+            <button class="btn btn-ghost" data-action="open-panel" data-arg="help"><span class="btn-key">03</span><span class="btn-label">操作指南</span><span class="btn-arrow">?</span></button>
+          </div>
+          <div class="title-chips">
+            <span><b>32</b> 个星系</span><span><b>7</b> 种生态</span><span><b>∞</b> 方块世界</span><span><b>无缝</b> 大气层切入</span>
+          </div>
+        </div>
+        <aside class="title-side">
+          <div class="title-card">
+            <div class="tc-top"><span class="card-kicker">GALACTIC REGISTRY</span><span class="tc-live"><i></i> LIVE</span></div>
+            <div class="tc-title">EKL-001 <span>ELYSIUM</span></div>
+            <div class="tc-sub">G型黄矮星 · 科瓦族领域 · 和平</div>
+            <div class="tc-divider"></div>
+            <div class="tc-row"><span>已知行星</span><b>04</b></div>
+            <div class="tc-row"><span>空间站</span><b>02</b></div>
+            <div class="tc-row"><span>经济类型</span><b>采矿经济</b></div>
+            <div class="tc-row"><span>曲速引擎</span><b class="ok">在线</b></div>
+            <div class="tc-planets">
+              <div class="tc-planet"><i style="--c:#57c86a"></i><span>Verdant Prime</span><em>繁茂</em></div>
+              <div class="tc-planet"><i style="--c:#e2b35d"></i><span>Cindral IV</span><em>炙热</em></div>
+              <div class="tc-planet"><i style="--c:#a6dcf5"></i><span>Nixara II</span><em>冰封</em></div>
+              <div class="tc-planet"><i style="--c:#d47bff"></i><span>Vespera IX</span><em>异象</em></div>
+            </div>
+          </div>
+          <div class="title-tip"><span class="tip-k">旅者提示</span><span id="title-tip">按住采矿光束切开方块，采集到的元素会自动存入外骨骼背包。</span></div>
+        </aside>
+      </main>
+      <footer class="title-foot">
+        <span>PROCEDURAL GALAXY · SEED 20260421</span>
+        <span class="foot-mid">◆ 建议使用键盘与鼠标游玩 ◆</span>
+        <span>VOXEL SKY © 2026</span>
+      </footer>
+    </div>
+
+    <!-- ═══════════════ LOADING ═══════════════ -->
+    <div id="loading">
+      <div class="loading-inner">
+        <div class="loading-mark"><span>VOXEL</span><span>SKY</span></div>
+        <div class="loading-cn">方块星海</div>
+        <div class="loading-bar"><i></i></div>
+        <div class="loading-text" id="loading-text">正在校准星图 · 生成初始星系…</div>
+        <div class="loading-sub">PROCEDURAL UNIVERSE INITIALIZING</div>
+      </div>
+    </div>
+
+    <!-- overlays -->
+    <div id="modal-root"></div>
+    <div id="transition">
+      <div class="tr-streaks" id="tr-streaks"></div>
+      <div class="tr-inner">
+        <div class="tr-kicker" id="tr-kicker">ATMOSPHERIC ENTRY</div>
+        <div class="tr-title" id="tr-title">进入大气层</div>
+        <div class="tr-sub" id="tr-sub">VERDANT PRIME</div>
+        <div class="tr-bar"><i></i></div>
+      </div>
+    </div>
+  </div>
+  <script src="./out/bundle.js"></script>
+</body>
+</html>
