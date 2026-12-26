@@ -1,0 +1,600 @@
+{
+  "updated": "2026-12-26T07:45:52.186794+00:00",
+  "arena": {
+    "date": "2026-12-26",
+    "boards": [
+      {
+        "slug": "agent",
+        "publish_date": "2026-12-23",
+        "count": 81,
+        "categories": [
+          "overall"
+        ],
+        "url": "https://www.valency.cn/api/v1/arena/agent.json",
+        "category_count": 1,
+        "category_url": "https://www.valency.cn/api/v1/arena/agent/<category>.json"
+      },
+      {
+        "slug": "agent-bash-recovery-steps",
+        "publish_date": "2026-10-08",
+        "count": 52,
+        "categories": [
+          "overall"
+        ],
+        "url": "https://www.valency.cn/api/v1/arena/agent-bash-recovery-steps.json",
+        "category_count": 1,
+        "category_url": "https://www.valency.cn/api/v1/arena/agent-bash-recovery-steps/<category>.json"
+      },
+      {
+        "slug": "agent-bash-reliability",
+        "publish_date": "2026-12-15",
+        "count": 77,
+        "categories": [
+          "overall"
+        ],
+        "url": "https://www.valency.cn/api/v1/arena/agent-bash-reliability.json",
+        "category_count": 1,
+        "category_url": "https://www.valency.cn/api/v1/arena/agent-bash-reliability/<category>.json"
+      },
+      {
+        "slug": "agent-capability",
+        "publish_date": "2026-12-23",
+        "count": 81,
+        "categories": [
+          "chat",
+          "code",
+          "overall",
+          "work"
+        ],
+        "url": "https://www.valency.cn/api/v1/arena/agent-capability.json",
+        "category_count": 4,
+        "category_url": "https://www.valency.cn/api/v1/arena/agent-capability/<category>.json"
+      },
+      {
+        "slug": "agent-praise-complaint",
+        "publish_date": "2026-12-23",
+        "count": 83,
+        "categories": [
+          "overall"
+        ],
+        "url": "https://www.valency.cn/api/v1/arena/agent-praise-complaint.json",
+        "category_count": 1,
+        "category_url": "https://www.valency.cn/api/v1/arena/agent-praise-complaint/<category>.json"
+      },
+      {
+        "slug": "agent-steerability",
+        "publish_date": "2026-12-23",
+        "count": 83,
+        "categories": [
+          "overall"
+        ],
+        "url": "https://www.valency.cn/api/v1/arena/agent-steerability.json",
+        "category_count": 1,
+        "category_url": "https://www.valency.cn/api/v1/arena/agent-steerability/<category>.json"
+      },
+      {
+        "slug": "agent-task-outcome",
+        "publish_date": "2026-12-23",
+        "count": 83,
+        "categories": [
+          "chat",
+          "code",
+          "overall",
+          "work"
+        ],
+        "url": "https://www.valency.cn/api/v1/arena/agent-task-outcome.json",
+        "category_count": 4,
+        "category_url": "https://www.valency.cn/api/v1/arena/agent-task-outcome/<category>.json"
+      },
+      {
+        "slug": "agent-task-outcome-explicit",
+        "publish_date": "2026-12-23",
+        "count": 83,
+        "categories": [
+          "overall"
+        ],
+        "url": "https://www.valency.cn/api/v1/arena/agent-task-outcome-explicit.json",
+        "category_count": 1,
+        "category_url": "https://www.valency.cn/api/v1/arena/agent-task-outcome-explicit/<category>.json"
+      },
+      {
+        "slug": "agent-tool-efficiency",
+        "publish_date": "2026-12-23",
+        "count": 81,
+        "categories": [
+          "chat",
+          "code",
+          "overall",
+          "work"
+        ],
+        "url": "https://www.valency.cn/api/v1/arena/agent-tool-efficiency.json",
+        "category_count": 4,
+        "category_url": "https://www.valency.cn/api/v1/arena/agent-tool-efficiency/<category>.json"
+      },
+      {
+        "slug": "agent-tool-hallucination",
+        "publish_date": "2026-11-22",
+        "count": 69,
+        "categories": [
+          "overall"
+        ],
+        "url": "https://www.valency.cn/api/v1/arena/agent-tool-hallucination.json",
+        "category_count": 1,
+        "category_url": "https://www.valency.cn/api/v1/arena/agent-tool-hallucination/<category>.json"
+      },
+      {
+        "slug": "document",
+        "publish_date": "2026-12-23",
+        "count": 54,
+        "categories": [
+          "overall"
+        ],
+        "url": "https://www.valency.cn/api/v1/arena/document.json",
+        "category_count": 1,
+        "category_url": "https://www.valency.cn/api/v1/arena/document/<category>.json"
+      },
+      {
+        "slug": "document-style-control",
+        "publish_date": "2026-12-23",
+        "count": 54,
+        "categories": [
+          "overall"
+        ],
+        "url": "https://www.valency.cn/api/v1/arena/document-style-control.json",
+        "category_count": 1,
+        "category_url": "https://www.valency.cn/api/v1/arena/document-style-control/<category>.json"
+      },
+      {
+        "slug": "image-edit",
+        "publish_date": "2026-12-16",
+        "count": 67,
+        "categories": [
+          "agentic",
+          "multi_image_edit",
+          "multi_image_edit_agentic",
+          "overall"
+        ],
+        "url": "https://www.valency.cn/api/v1/arena/image-edit.json",
+        "category_count": 4,
+        "category_url": "https://www.valency.cn/api/v1/arena/image-edit/<category>.json"
+      },
+      {
+        "slug": "image-to-video",
+        "publish_date": "2026-12-22",
+        "count": 53,
+        "categories": [
+          "overall"
+        ],
+        "url": "https://www.valency.cn/api/v1/arena/image-to-video.json",
+        "category_count": 1,
+        "category_url": "https://www.valency.cn/api/v1/arena/image-to-video/<category>.json"
+      },
+      {
+        "slug": "search",
+        "publish_date": "2026-11-19",
+        "count": 45,
+        "categories": [
+          "overall"
+        ],
+        "url": "https://www.valency.cn/api/v1/arena/search.json",
+        "category_count": 1,
+        "category_url": "https://www.valency.cn/api/v1/arena/search/<category>.json"
+      },
+      {
+        "slug": "search-factuality",
+        "publish_date": "2026-11-19",
+        "count": 43,
+        "categories": [
+          "overall"
+        ],
+        "url": "https://www.valency.cn/api/v1/arena/search-factuality.json",
+        "category_count": 1,
+        "category_url": "https://www.valency.cn/api/v1/arena/search-factuality/<category>.json"
+      },
+      {
+        "slug": "search-style-control",
+        "publish_date": "2026-11-19",
+        "count": 45,
+        "categories": [
+          "overall"
+        ],
+        "url": "https://www.valency.cn/api/v1/arena/search-style-control.json",
+        "category_count": 1,
+        "category_url": "https://www.valency.cn/api/v1/arena/search-style-control/<category>.json"
+      },
+      {
+        "slug": "text",
+        "publish_date": "2026-12-24",
+        "count": 436,
+        "categories": [
+          "chinese",
+          "coding",
+          "creative_writing",
+          "english",
+          "exclude_ties",
+          "expert",
+          "french",
+          "german",
+          "hard_prompts",
+          "hard_prompts_english",
+          "industry_business_and_management_and_financial_operations",
+          "industry_entertainment_and_sports_and_media",
+          "industry_legal_and_government",
+          "industry_life_and_physical_and_social_science",
+          "industry_mathematical",
+          "industry_medicine_and_healthcare",
+          "industry_software_and_it_services",
+          "industry_writing_and_literature_and_language",
+          "instruction_following",
+          "japanese",
+          "korean",
+          "longer_query",
+          "math",
+          "multi_turn",
+          "non_english",
+          "overall",
+          "polish",
+          "russian",
+          "spanish"
+        ],
+        "url": "https://www.valency.cn/api/v1/arena/text.json",
+        "category_count": 29,
+        "category_url": "https://www.valency.cn/api/v1/arena/text/<category>.json"
+      },
+      {
+        "slug": "text-factuality",
+        "publish_date": "2026-12-24",
+        "count": 205,
+        "categories": [
+          "chinese",
+          "coding",
+          "creative_writing",
+          "english",
+          "exclude_ties",
+          "expert",
+          "french",
+          "german",
+          "hard_prompts",
+          "hard_prompts_english",
+          "industry_business_and_management_and_financial_operations",
+          "industry_entertainment_and_sports_and_media",
+          "industry_legal_and_government",
+          "industry_life_and_physical_and_social_science",
+          "industry_mathematical",
+          "industry_medicine_and_healthcare",
+          "industry_software_and_it_services",
+          "industry_writing_and_literature_and_language",
+          "instruction_following",
+          "japanese",
+          "korean",
+          "longer_query",
+          "math",
+          "multi_turn",
+          "non_english",
+          "overall",
+          "polish",
+          "russian",
+          "spanish"
+        ],
+        "url": "https://www.valency.cn/api/v1/arena/text-factuality.json",
+        "category_count": 29,
+        "category_url": "https://www.valency.cn/api/v1/arena/text-factuality/<category>.json"
+      },
+      {
+        "slug": "text-style-control",
+        "publish_date": "2026-12-24",
+        "count": 436,
+        "categories": [
+          "chinese",
+          "coding",
+          "creative_writing",
+          "english",
+          "exclude_ties",
+          "expert",
+          "french",
+          "german",
+          "hard_prompts",
+          "hard_prompts_english",
+          "industry_business_and_management_and_financial_operations",
+          "industry_entertainment_and_sports_and_media",
+          "industry_legal_and_government",
+          "industry_life_and_physical_and_social_science",
+          "industry_mathematical",
+          "industry_medicine_and_healthcare",
+          "industry_software_and_it_services",
+          "industry_writing_and_literature_and_language",
+          "instruction_following",
+          "japanese",
+          "korean",
+          "longer_query",
+          "math",
+          "multi_turn",
+          "non_english",
+          "overall",
+          "polish",
+          "russian",
+          "spanish"
+        ],
+        "url": "https://www.valency.cn/api/v1/arena/text-style-control.json",
+        "category_count": 29,
+        "category_url": "https://www.valency.cn/api/v1/arena/text-style-control/<category>.json"
+      },
+      {
+        "slug": "text-to-image",
+        "publish_date": "2026-12-16",
+        "count": 90,
+        "categories": [
+          "3d_modeling",
+          "agentic",
+          "art",
+          "cartoon",
+          "chinese",
+          "commercial_design",
+          "english",
+          "overall",
+          "photorealistic",
+          "portraits",
+          "russian",
+          "text_rendering"
+        ],
+        "url": "https://www.valency.cn/api/v1/arena/text-to-image.json",
+        "category_count": 12,
+        "category_url": "https://www.valency.cn/api/v1/arena/text-to-image/<category>.json"
+      },
+      {
+        "slug": "text-to-video",
+        "publish_date": "2026-12-22",
+        "count": 53,
+        "categories": [
+          "overall"
+        ],
+        "url": "https://www.valency.cn/api/v1/arena/text-to-video.json",
+        "category_count": 1,
+        "category_url": "https://www.valency.cn/api/v1/arena/text-to-video/<category>.json"
+      },
+      {
+        "slug": "video-edit",
+        "publish_date": "2026-12-22",
+        "count": 14,
+        "categories": [
+          "overall"
+        ],
+        "url": "https://www.valency.cn/api/v1/arena/video-edit.json",
+        "category_count": 1,
+        "category_url": "https://www.valency.cn/api/v1/arena/video-edit/<category>.json"
+      },
+      {
+        "slug": "vision",
+        "publish_date": "2026-12-23",
+        "count": 180,
+        "categories": [
+          "captioning",
+          "chinese",
+          "creative_writing",
+          "creative_writing_vision",
+          "diagram",
+          "english",
+          "entity_recognition",
+          "homework",
+          "humor",
+          "ocr",
+          "overall"
+        ],
+        "url": "https://www.valency.cn/api/v1/arena/vision.json",
+        "category_count": 11,
+        "category_url": "https://www.valency.cn/api/v1/arena/vision/<category>.json"
+      },
+      {
+        "slug": "vision-style-control",
+        "publish_date": "2026-12-23",
+        "count": 180,
+        "categories": [
+          "captioning",
+          "chinese",
+          "creative_writing",
+          "creative_writing_vision",
+          "diagram",
+          "english",
+          "entity_recognition",
+          "homework",
+          "humor",
+          "ocr",
+          "overall"
+        ],
+        "url": "https://www.valency.cn/api/v1/arena/vision-style-control.json",
+        "category_count": 11,
+        "category_url": "https://www.valency.cn/api/v1/arena/vision-style-control/<category>.json"
+      },
+      {
+        "slug": "webdev",
+        "publish_date": "2026-12-23",
+        "count": 177,
+        "categories": [
+          "image_to_webdev",
+          "overall",
+          "webdev",
+          "webdev-html",
+          "webdev-react"
+        ],
+        "url": "https://www.valency.cn/api/v1/arena/webdev.json",
+        "category_count": 5,
+        "category_url": "https://www.valency.cn/api/v1/arena/webdev/<category>.json"
+      }
+    ]
+  },
+  "aa": {
+    "date": "2026-12-26",
+    "boards": [
+      {
+        "slug": "language",
+        "label": "Language Models",
+        "score_label": "Index",
+        "count": 112,
+        "columns": [
+          "rank",
+          "model",
+          "vendor",
+          "score",
+          "price_in",
+          "price_out",
+          "speed"
+        ],
+        "url": "https://www.valency.cn/api/v1/aa/language.json"
+      },
+      {
+        "slug": "text-to-image",
+        "label": "Text to Image",
+        "score_label": "ELO",
+        "count": 87,
+        "columns": [
+          "rank",
+          "model",
+          "vendor",
+          "score",
+          "ci"
+        ],
+        "url": "https://www.valency.cn/api/v1/aa/text-to-image.json"
+      },
+      {
+        "slug": "image-editing",
+        "label": "Image Editing",
+        "score_label": "ELO",
+        "count": 62,
+        "columns": [
+          "rank",
+          "model",
+          "vendor",
+          "score",
+          "ci"
+        ],
+        "url": "https://www.valency.cn/api/v1/aa/image-editing.json"
+      },
+      {
+        "slug": "text-to-video",
+        "label": "Text to Video",
+        "score_label": "ELO",
+        "count": 48,
+        "columns": [
+          "rank",
+          "model",
+          "vendor",
+          "score",
+          "ci"
+        ],
+        "url": "https://www.valency.cn/api/v1/aa/text-to-video.json"
+      },
+      {
+        "slug": "text-to-video-audio",
+        "label": "Text to Video (Audio)",
+        "score_label": "ELO",
+        "count": 45,
+        "columns": [
+          "rank",
+          "model",
+          "vendor",
+          "score",
+          "ci"
+        ],
+        "url": "https://www.valency.cn/api/v1/aa/text-to-video-audio.json"
+      },
+      {
+        "slug": "image-to-video",
+        "label": "Image to Video",
+        "score_label": "ELO",
+        "count": 50,
+        "columns": [
+          "rank",
+          "model",
+          "vendor",
+          "score",
+          "ci"
+        ],
+        "url": "https://www.valency.cn/api/v1/aa/image-to-video.json"
+      },
+      {
+        "slug": "image-to-video-audio",
+        "label": "Image to Video (Audio)",
+        "score_label": "ELO",
+        "count": 46,
+        "columns": [
+          "rank",
+          "model",
+          "vendor",
+          "score",
+          "ci"
+        ],
+        "url": "https://www.valency.cn/api/v1/aa/image-to-video-audio.json"
+      },
+      {
+        "slug": "text-to-speech",
+        "label": "Text to Speech",
+        "score_label": "ELO",
+        "count": 113,
+        "columns": [
+          "rank",
+          "model",
+          "vendor",
+          "score",
+          "ci"
+        ],
+        "url": "https://www.valency.cn/api/v1/aa/text-to-speech.json"
+      },
+      {
+        "slug": "speech-to-speech",
+        "label": "Speech to Speech",
+        "score_label": "BBA",
+        "count": 52,
+        "columns": [
+          "rank",
+          "model",
+          "vendor",
+          "score",
+          "fdb",
+          "tau"
+        ],
+        "url": "https://www.valency.cn/api/v1/aa/speech-to-speech.json"
+      },
+      {
+        "slug": "speech-to-text",
+        "label": "Speech to Text",
+        "score_label": "WER",
+        "count": 69,
+        "columns": [
+          "rank",
+          "model",
+          "vendor",
+          "wer"
+        ],
+        "url": "https://www.valency.cn/api/v1/aa/speech-to-text.json"
+      },
+      {
+        "slug": "music-instrumental",
+        "label": "Music (Instrumental)",
+        "score_label": "ELO",
+        "count": 21,
+        "columns": [
+          "rank",
+          "model",
+          "vendor",
+          "score",
+          "ci"
+        ],
+        "url": "https://www.valency.cn/api/v1/aa/music-instrumental.json"
+      },
+      {
+        "slug": "music-with-vocals",
+        "label": "Music (Vocals)",
+        "score_label": "ELO",
+        "count": 17,
+        "columns": [
+          "rank",
+          "model",
+          "vendor",
+          "score",
+          "ci"
+        ],
+        "url": "https://www.valency.cn/api/v1/aa/music-with-vocals.json"
+      }
+    ]
+  }
+}
