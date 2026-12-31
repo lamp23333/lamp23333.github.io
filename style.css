@@ -256,8 +256,8 @@ p { margin-bottom: 18px; font-size: 15px; }
 }
 .nav-button:hover { border-color: #ccc; }
 .nav-button:active { transform: scale(0.98); }
-.nav-button img { width: 20px; height: 20px; flex-shrink: 0; }
-.nav-button span { font-size: 15px; font-weight: 500; }
+.nav-button img { width: 20px; height: 20px; flex-shrink: 0; opacity: 0.75; }
+.nav-button span { font-size: 15px; font-weight: 500; color: #666; }
 
 /* ===== 404 ===== */
 .container.center { text-align: center; }
