@@ -256,8 +256,11 @@ p { margin-bottom: 18px; font-size: 15px; }
 }
 .nav-button:hover { border-color: #ccc; }
 .nav-button:active { transform: scale(0.98); }
-.nav-button img { width: 20px; height: 20px; flex-shrink: 0; opacity: 0.75; }
-.nav-button span { font-size: 15px; font-weight: 500; color: #666; }
+.nav-button img { width: 20px; height: 20px; flex-shrink: 0; }
+.nav-button span { font-size: 15px; font-weight: 500; }
+/* 敬请期待：未上线的占位项，图标与文字淡一些 */
+.nav-button.soon img { opacity: 0.75; }
+.nav-button.soon span { color: #666; }
 
 /* ===== 404 ===== */
 .container.center { text-align: center; }
