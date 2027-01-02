@@ -1,0 +1,4362 @@
+{
+  "meta": {
+    "leaderboard": "text",
+    "category": "industry_writing_and_literature_and_language",
+    "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "fetched_at": "2027-01-02T08:23:55.105550+00:00",
+    "last_updated": "2026-12-28",
+    "model_count": 435
+  },
+  "models": [
+    {
+      "rank": 1,
+      "model": "gemini-4-carbon-high",
+      "model_display": "Gemini 4 Carbon (High)",
+      "vendor": "google",
+      "license": "proprietary",
+      "score": 1555.360108744744,
+      "ci": 10.5843,
+      "votes": 4207
+    },
+    {
+      "rank": 2,
+      "model": "gpt-6-3-astra-max",
+      "model_display": "GPT-6.3 Astra (Max)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1537.8671569600835,
+      "ci": 18.7332,
+      "votes": 1229
+    },
+    {
+      "rank": 3,
+      "model": "gemini-4-argon-high",
+      "model_display": "Gemini 4 Argon (High)",
+      "vendor": "google",
+      "license": "proprietary",
+      "score": 1536.3857485436067,
+      "ci": 7.2214,
+      "votes": 13024
+    },
+    {
+      "rank": 4,
+      "model": "gemini-4-neon-xhigh",
+      "model_display": "Gemini 4 Neon (xHigh)",
+      "vendor": "google",
+      "license": "proprietary",
+      "score": 1535.0452317103993,
+      "ci": 9.9934,
+      "votes": 4706
+    },
+    {
+      "rank": 5,
+      "model": "claude-opus-5-5-high",
+      "model_display": "Claude Opus 5.5 (High)",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1527.184624137902,
+      "ci": 8.3737,
+      "votes": 7671
+    },
+    {
+      "rank": 6,
+      "model": "claude-fable-5-1-max",
+      "model_display": "Claude Fable 5.1 (Max)",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1514.510378317114,
+      "ci": 7.8033,
+      "votes": 8180
+    },
+    {
+      "rank": 7,
+      "model": "gemini-helium-xhigh",
+      "model_display": "Gemini Helium (xHigh)",
+      "vendor": "google",
+      "license": "proprietary",
+      "score": 1514.3076034345152,
+      "ci": 17.7154,
+      "votes": 1394
+    },
+    {
+      "rank": 8,
+      "model": "gemini-4-hydrogen-xhigh",
+      "model_display": "Gemini 4 Hydrogen (xHigh)",
+      "vendor": "google",
+      "license": "proprietary",
+      "score": 1513.5455118926002,
+      "ci": 10.0208,
+      "votes": 4555
+    },
+    {
+      "rank": 9,
+      "model": "claude-fable-5-2-max",
+      "model_display": "Claude Fable 5.2 (Max)",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1504.8155893144406,
+      "ci": 11.4289,
+      "votes": 3377
+    },
+    {
+      "rank": 10,
+      "model": "claude-fable-5-high",
+      "model_display": "Claude Fable 5 (High)",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1502.8438353087447,
+      "ci": 6.3894,
+      "votes": 12628
+    },
+    {
+      "rank": 11,
+      "model": "claude-opus-4-6-high",
+      "model_display": "Claude Opus 4.6 (High)",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1502.0567436226083,
+      "ci": 5.2126,
+      "votes": 21724
+    },
+    {
+      "rank": 12,
+      "model": "gemini-3-8-flash-high",
+      "model_display": "Gemini 3.8 Flash (High)",
+      "vendor": "google",
+      "license": "proprietary",
+      "score": 1501.54359694238,
+      "ci": 5.0319,
+      "votes": 38066
+    },
+    {
+      "rank": 13,
+      "model": "claude-opus-5-max",
+      "model_display": "Claude Opus 5 (Max)",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1498.3516290274918,
+      "ci": 7.0475,
+      "votes": 10261
+    },
+    {
+      "rank": 14,
+      "model": "muse-wonder-max",
+      "model_display": "Muse Wonder (Max)",
+      "vendor": "meta",
+      "license": "proprietary",
+      "score": 1494.7239402166585,
+      "ci": 8.0695,
+      "votes": 8141
+    },
+    {
+      "rank": 15,
+      "model": "claude-opus-5-high",
+      "model_display": "Claude Opus 5 (High)",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1494.0600438843624,
+      "ci": 5.7877,
+      "votes": 20903
+    },
+    {
+      "rank": 16,
+      "model": "claude-opus-4-7-high",
+      "model_display": "Claude Opus 4.7 (High)",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1493.5157534200061,
+      "ci": 6.0344,
+      "votes": 16173
+    },
+    {
+      "rank": 17,
+      "model": "claude-opus-4-6",
+      "model_display": "Claude Opus 4.6",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1490.8046059211013,
+      "ci": 5.1206,
+      "votes": 22107
+    },
+    {
+      "rank": 18,
+      "model": "gemini-3-7-flash-high",
+      "model_display": "Gemini 3.7 Flash (High)",
+      "vendor": "google",
+      "license": "proprietary",
+      "score": 1489.9853412405243,
+      "ci": 7.3372,
+      "votes": 9210
+    },
+    {
+      "rank": 19,
+      "model": "qwen3-8-max",
+      "model_display": "Qwen3.8-Max",
+      "vendor": "alibaba",
+      "license": "proprietary",
+      "score": 1482.8073848727,
+      "ci": 6.2494,
+      "votes": 13988
+    },
+    {
+      "rank": 20,
+      "model": "gemini-3-1-pro-preview",
+      "model_display": "Gemini 3.1 Pro Preview",
+      "vendor": "google",
+      "license": "proprietary",
+      "score": 1480.997794249966,
+      "ci": 4.5763,
+      "votes": 33586
+    },
+    {
+      "rank": 21,
+      "model": "claude-opus-4-7",
+      "model_display": "Claude Opus 4.7",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1478.9690091649416,
+      "ci": 5.9787,
+      "votes": 16538
+    },
+    {
+      "rank": 22,
+      "model": "gemini-3-5-flash-high",
+      "model_display": "Gemini 3.5 Flash (High)",
+      "vendor": "google",
+      "license": "proprietary",
+      "score": 1478.798204065392,
+      "ci": 6.3305,
+      "votes": 12230
+    },
+    {
+      "rank": 23,
+      "model": "gemini-3-pro",
+      "model_display": "Gemini 3 Pro",
+      "vendor": "google",
+      "license": "proprietary",
+      "score": 1477.526463462581,
+      "ci": 6.892,
+      "votes": 9448
+    },
+    {
+      "rank": 24,
+      "model": "muse-spark-1-3-max",
+      "model_display": "Muse Spark 1.3 (Max)",
+      "vendor": "meta",
+      "license": "proprietary",
+      "score": 1475.7240184991538,
+      "ci": 6.7758,
+      "votes": 11887
+    },
+    {
+      "rank": 25,
+      "model": "claude-opus-5-6-medium",
+      "model_display": "Claude Opus 5.6 (Medium)",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1473.2789431712167,
+      "ci": 18.4659,
+      "votes": 1194
+    },
+    {
+      "rank": 26,
+      "model": "gemini-3-5-flash-medium",
+      "model_display": "Gemini 3.5 Flash (Medium)",
+      "vendor": "google",
+      "license": "proprietary",
+      "score": 1472.8713192190728,
+      "ci": 6.4322,
+      "votes": 12373
+    },
+    {
+      "rank": 27,
+      "model": "mimo-v2-6-pro",
+      "model_display": "MiMo-V2.6-Pro",
+      "vendor": "xiaomi",
+      "license": "open",
+      "score": 1471.1994336238688,
+      "ci": 18.5684,
+      "votes": 1010
+    },
+    {
+      "rank": 28,
+      "model": "kimi-k3-max",
+      "model_display": "Kimi K3 (Max)",
+      "vendor": "moonshot",
+      "license": "open",
+      "score": 1470.8961030381552,
+      "ci": 6.0608,
+      "votes": 14777
+    },
+    {
+      "rank": 29,
+      "model": "gemini-3-6-flash-high",
+      "model_display": "Gemini 3.6 Flash (High)",
+      "vendor": "google",
+      "license": "proprietary",
+      "score": 1470.2186401717659,
+      "ci": 7.1049,
+      "votes": 9484
+    },
+    {
+      "rank": 30,
+      "model": "claude-sonnet-5-6-medium",
+      "model_display": "Claude Sonnet 5.6 (Medium)",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1469.8871208088417,
+      "ci": 18.3189,
+      "votes": 1182
+    },
+    {
+      "rank": 31,
+      "model": "claude-sonnet-5-5-xhigh",
+      "model_display": "Claude Sonnet 5.5 (xHigh)",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1468.8172408636444,
+      "ci": 8.4232,
+      "votes": 7073
+    },
+    {
+      "rank": 32,
+      "model": "qwen3-5-max-preview",
+      "model_display": "Qwen3.5-Max-Preview",
+      "vendor": "alibaba",
+      "license": "proprietary",
+      "score": 1467.468866212635,
+      "ci": 8.6859,
+      "votes": 5070
+    },
+    {
+      "rank": 33,
+      "model": "glm-5-3-max",
+      "model_display": "GLM-5.3 (Max)",
+      "vendor": "zai",
+      "license": "open",
+      "score": 1466.8296561302693,
+      "ci": 6.4631,
+      "votes": 13100
+    },
+    {
+      "rank": 34,
+      "model": "gpt-5-5-high",
+      "model_display": "GPT-5.5 (High)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1464.7510696594973,
+      "ci": 5.7787,
+      "votes": 17641
+    },
+    {
+      "rank": 35,
+      "model": "gpt-5-5",
+      "model_display": "GPT-5.5",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1463.89563950485,
+      "ci": 5.7727,
+      "votes": 18018
+    },
+    {
+      "rank": 36,
+      "model": "gpt-5-6-sol-xhigh",
+      "model_display": "GPT-5.6 Sol (xHigh)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1463.5603480091079,
+      "ci": 6.6052,
+      "votes": 11940
+    },
+    {
+      "rank": 37,
+      "model": "qwen3-7-max-preview",
+      "model_display": "Qwen3.7-Max-Preview",
+      "vendor": "alibaba",
+      "license": "proprietary",
+      "score": 1462.744328472316,
+      "ci": 20.1588,
+      "votes": 894
+    },
+    {
+      "rank": 38,
+      "model": "claude-opus-4-8-high",
+      "model_display": "Claude Opus 4.8 (High)",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1462.5042811488195,
+      "ci": 5.8139,
+      "votes": 16776
+    },
+    {
+      "rank": 39,
+      "model": "glm-5-2-max",
+      "model_display": "GLM-5.2 (Max)",
+      "vendor": "zai",
+      "license": "open",
+      "score": 1461.5517680192097,
+      "ci": 6.0275,
+      "votes": 14308
+    },
+    {
+      "rank": 40,
+      "model": "muse-spark-1-2-xhigh",
+      "model_display": "Muse Spark 1.2 (xHigh)",
+      "vendor": "meta",
+      "license": "proprietary",
+      "score": 1458.860013178301,
+      "ci": 8.2335,
+      "votes": 7338
+    },
+    {
+      "rank": 41,
+      "model": "gemini-3-flash",
+      "model_display": "Gemini 3 Flash",
+      "vendor": "google",
+      "license": "proprietary",
+      "score": 1458.8369374568215,
+      "ci": 7.7995,
+      "votes": 6966
+    },
+    {
+      "rank": 42,
+      "model": "gpt-5-4-high",
+      "model_display": "GPT-5.4 (High)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1456.8462821819369,
+      "ci": 5.9201,
+      "votes": 15953
+    },
+    {
+      "rank": 43,
+      "model": "kimi-k3-1-pro-max",
+      "model_display": "Kimi K3.1 Pro (Max)",
+      "vendor": "moonshot",
+      "license": "open",
+      "score": 1456.7673217448153,
+      "ci": 10.1919,
+      "votes": 4529
+    },
+    {
+      "rank": 44,
+      "model": "muse-spark",
+      "model_display": "Muse Spark",
+      "vendor": "meta",
+      "license": "proprietary",
+      "score": 1454.7922644145058,
+      "ci": 10.7357,
+      "votes": 3234
+    },
+    {
+      "rank": 45,
+      "model": "glm-5-1",
+      "model_display": "GLM-5.1",
+      "vendor": "zai",
+      "license": "open",
+      "score": 1454.5437446069006,
+      "ci": 5.45,
+      "votes": 17625
+    },
+    {
+      "rank": 46,
+      "model": "glm-5-3-flash",
+      "model_display": "GLM-5.3-Flash",
+      "vendor": "zai",
+      "license": "open",
+      "score": 1454.182183115199,
+      "ci": 5.5433,
+      "votes": 22858
+    },
+    {
+      "rank": 47,
+      "model": "gemini-2-5-pro",
+      "model_display": "Gemini 2.5 Pro",
+      "vendor": "google",
+      "license": "proprietary",
+      "score": 1454.0199805213663,
+      "ci": 4.2362,
+      "votes": 27989
+    },
+    {
+      "rank": 48,
+      "model": "claude-opus-4-8",
+      "model_display": "Claude Opus 4.8",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1452.5294520277253,
+      "ci": 5.8175,
+      "votes": 16883
+    },
+    {
+      "rank": 49,
+      "model": "mimo-v2-5-pro",
+      "model_display": "MiMo-V2.5-Pro",
+      "vendor": "xiaomi",
+      "license": "open",
+      "score": 1451.8618946380518,
+      "ci": 5.4122,
+      "votes": 19592
+    },
+    {
+      "rank": 50,
+      "model": "claude-opus-4-5-20251101",
+      "model_display": "Claude Opus 4.5 (20251101)",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1451.077382258765,
+      "ci": 5.4396,
+      "votes": 16633
+    },
+    {
+      "rank": 51,
+      "model": "ernie-5-1",
+      "model_display": "ERNIE 5.1",
+      "vendor": "baidu",
+      "license": "proprietary",
+      "score": 1449.142846951332,
+      "ci": 7.2062,
+      "votes": 9429
+    },
+    {
+      "rank": 52,
+      "model": "muse-spark-1-1",
+      "model_display": "Muse Spark 1.1",
+      "vendor": "meta",
+      "license": "proprietary",
+      "score": 1448.915170833394,
+      "ci": 6.3783,
+      "votes": 12504
+    },
+    {
+      "rank": 53,
+      "model": "gpt-5-4",
+      "model_display": "GPT-5.4",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1448.4036443109871,
+      "ci": 5.8688,
+      "votes": 16341
+    },
+    {
+      "rank": 54,
+      "model": "deepseek-v4-pro",
+      "model_display": "DeepSeek-V4-Pro",
+      "vendor": "deepseek",
+      "license": "open",
+      "score": 1447.4600379293845,
+      "ci": 6.29,
+      "votes": 13768
+    },
+    {
+      "rank": 55,
+      "model": "grok-4-5",
+      "model_display": "Grok 4.5",
+      "vendor": "xai",
+      "license": "proprietary",
+      "score": 1444.6343582064233,
+      "ci": 6.7865,
+      "votes": 10484
+    },
+    {
+      "rank": 56,
+      "model": "claude-opus-4-5-high-32k-20251101",
+      "model_display": "Claude Opus 4.5 (High, 32K, 20251101)",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1444.3101964535335,
+      "ci": 6.99,
+      "votes": 8479
+    },
+    {
+      "rank": 57,
+      "model": "deepseek-v4-pro-high-20260813",
+      "model_display": "DeepSeek-V4-Pro (High, 20260813)",
+      "vendor": "deepseek",
+      "license": "open",
+      "score": 1443.6789432525397,
+      "ci": 12.1383,
+      "votes": 2521
+    },
+    {
+      "rank": 58,
+      "model": "claude-sonnet-4-6",
+      "model_display": "Claude Sonnet 4.6",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1443.3579541201398,
+      "ci": 5.6692,
+      "votes": 17155
+    },
+    {
+      "rank": 59,
+      "model": "qwen3-6-max-preview",
+      "model_display": "Qwen3.6-Max-Preview",
+      "vendor": "alibaba",
+      "license": "proprietary",
+      "score": 1442.7762730257393,
+      "ci": 17.6564,
+      "votes": 1171
+    },
+    {
+      "rank": 60,
+      "model": "minimax-m4",
+      "model_display": "MiniMax-M4",
+      "vendor": "minimax",
+      "license": "proprietary",
+      "score": 1442.0213157238761,
+      "ci": 16.0934,
+      "votes": 1491
+    },
+    {
+      "rank": 61,
+      "model": "claude-sonnet-4-5-20250929",
+      "model_display": "Claude Sonnet 4.5 (20250929)",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1441.8219694274608,
+      "ci": 5.0007,
+      "votes": 18742
+    },
+    {
+      "rank": 62,
+      "model": "gpt-6-astra-max",
+      "model_display": "GPT-6 Astra (Max)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1441.1938587023014,
+      "ci": 8.0453,
+      "votes": 7340
+    },
+    {
+      "rank": 63,
+      "model": "kimi-k2-6",
+      "model_display": "Kimi K2.6",
+      "vendor": "moonshot",
+      "license": "open",
+      "score": 1439.6412424609841,
+      "ci": 7.0443,
+      "votes": 9368
+    },
+    {
+      "rank": 64,
+      "model": "deepseek-v4-pro-preview-high",
+      "model_display": "DeepSeek-V4-Pro Preview (High)",
+      "vendor": "deepseek",
+      "license": "open",
+      "score": 1437.988352261132,
+      "ci": 6.3542,
+      "votes": 13412
+    },
+    {
+      "rank": 65,
+      "model": "qwen3-7-plus",
+      "model_display": "Qwen3.7-Plus",
+      "vendor": "alibaba",
+      "license": "proprietary",
+      "score": 1437.3910933776763,
+      "ci": 6.6707,
+      "votes": 10465
+    },
+    {
+      "rank": 66,
+      "model": "gpt-6-1-sol-max",
+      "model_display": "GPT-6.1 Sol (Max)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1436.6081802833712,
+      "ci": 8.9689,
+      "votes": 6033
+    },
+    {
+      "rank": 67,
+      "model": "gemini-3-flash-minimal",
+      "model_display": "Gemini 3 Flash (Minimal)",
+      "vendor": "google",
+      "license": "proprietary",
+      "score": 1436.4584618501221,
+      "ci": 5.0455,
+      "votes": 21525
+    },
+    {
+      "rank": 68,
+      "model": "kimi-k3-2-flash-max",
+      "model_display": "Kimi K3.2 Flash (Max)",
+      "vendor": "moonshot",
+      "license": "proprietary",
+      "score": 1436.1985424579043,
+      "ci": 24.9466,
+      "votes": 600
+    },
+    {
+      "rank": 69,
+      "model": "glm-5",
+      "model_display": "GLM-5",
+      "vendor": "zai",
+      "license": "open",
+      "score": 1435.8183642699637,
+      "ci": 7.4254,
+      "votes": 6910
+    },
+    {
+      "rank": 70,
+      "model": "claude-sonnet-5-high",
+      "model_display": "Claude Sonnet 5 (High)",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1435.3060041722465,
+      "ci": 6.0995,
+      "votes": 14343
+    },
+    {
+      "rank": 71,
+      "model": "muse-ember-1-0-max",
+      "model_display": "Muse Ember 1.0 (Max)",
+      "vendor": "meta",
+      "license": "proprietary",
+      "score": 1434.899177236125,
+      "ci": 10.1441,
+      "votes": 4591
+    },
+    {
+      "rank": 72,
+      "model": "grok-4-20-beta-reasoning-0309",
+      "model_display": "Grok 4.20 Beta (Reasoning, 0309)",
+      "vendor": "xai",
+      "license": "proprietary",
+      "score": 1434.6341240896024,
+      "ci": 5.867,
+      "votes": 16218
+    },
+    {
+      "rank": 73,
+      "model": "grok-4-6-high",
+      "model_display": "Grok 4.6 (High)",
+      "vendor": "xai",
+      "license": "proprietary",
+      "score": 1432.9628962191175,
+      "ci": 7.0658,
+      "votes": 9776
+    },
+    {
+      "rank": 74,
+      "model": "gpt-5-6-terra-xhigh",
+      "model_display": "GPT-5.6 Terra (xHigh)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1431.8656366941539,
+      "ci": 6.2916,
+      "votes": 13541
+    },
+    {
+      "rank": 75,
+      "model": "grok-4-20-multi-agent-beta-0309",
+      "model_display": "Grok 4.20 Multi-Agent Beta (0309)",
+      "vendor": "xai",
+      "license": "proprietary",
+      "score": 1431.4454981447298,
+      "ci": 5.8629,
+      "votes": 15781
+    },
+    {
+      "rank": 76,
+      "model": "claude-sonnet-4-5-high-32k-20250929",
+      "model_display": "Claude Sonnet 4.5 (High, 32K, 20250929)",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1431.3030912249749,
+      "ci": 4.9095,
+      "votes": 19084
+    },
+    {
+      "rank": 77,
+      "model": "step-5-preview",
+      "model_display": "Step 5 Preview",
+      "vendor": "stepfun",
+      "license": "proprietary",
+      "score": 1431.1216220015128,
+      "ci": 10.8965,
+      "votes": 3409
+    },
+    {
+      "rank": 78,
+      "model": "gemma-4-31b",
+      "model_display": "Gemma 4 31B",
+      "vendor": "google",
+      "license": "open",
+      "score": 1431.079348653968,
+      "ci": 15.3531,
+      "votes": 1411
+    },
+    {
+      "rank": 79,
+      "model": "gemini-3-5-flash-lite",
+      "model_display": "Gemini 3.5 Flash-Lite",
+      "vendor": "google",
+      "license": "proprietary",
+      "score": 1428.2167151372366,
+      "ci": 7.1363,
+      "votes": 9370
+    },
+    {
+      "rank": 80,
+      "model": "grok-4-20-beta-1",
+      "model_display": "Grok 4.20 Beta 1",
+      "vendor": "xai",
+      "license": "proprietary",
+      "score": 1427.9970306443274,
+      "ci": 7.9107,
+      "votes": 6256
+    },
+    {
+      "rank": 81,
+      "model": "gpt-5-1-high",
+      "model_display": "GPT-5.1 (High)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1427.8516921028033,
+      "ci": 6.7967,
+      "votes": 9236
+    },
+    {
+      "rank": 82,
+      "model": "mimo-v2-pro",
+      "model_display": "MiMo-V2-Pro",
+      "vendor": "xiaomi",
+      "license": "proprietary",
+      "score": 1425.0134027702895,
+      "ci": 8.189,
+      "votes": 5806
+    },
+    {
+      "rank": 83,
+      "model": "kimi-k2-5-thinking",
+      "model_display": "Kimi K2.5 (Thinking)",
+      "vendor": "moonshot",
+      "license": "open",
+      "score": 1424.716344523428,
+      "ci": 5.3391,
+      "votes": 17500
+    },
+    {
+      "rank": 84,
+      "model": "ernie-5-0-0110",
+      "model_display": "ERNIE 5.0 (0110)",
+      "vendor": "baidu",
+      "license": "proprietary",
+      "score": 1421.7196618098892,
+      "ci": 6.8036,
+      "votes": 8228
+    },
+    {
+      "rank": 85,
+      "model": "hy3",
+      "model_display": "Hy3",
+      "vendor": "tencent",
+      "license": "open",
+      "score": 1421.344417543669,
+      "ci": 8.7513,
+      "votes": 5132
+    },
+    {
+      "rank": 86,
+      "model": "gpt-5-2-chat-20260210",
+      "model_display": "GPT-5.2 Chat (20260210)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1421.3302332320804,
+      "ci": 6.9749,
+      "votes": 8312
+    },
+    {
+      "rank": 87,
+      "model": "gpt-5-5-instant",
+      "model_display": "GPT-5.5 Instant",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1420.7479697316328,
+      "ci": 8.02,
+      "votes": 6542
+    },
+    {
+      "rank": 88,
+      "model": "qwen3-6-plus",
+      "model_display": "Qwen3.6-Plus",
+      "vendor": "alibaba",
+      "license": "proprietary",
+      "score": 1419.0100861613116,
+      "ci": 6.6674,
+      "votes": 10964
+    },
+    {
+      "rank": 89,
+      "model": "gpt-5-6-luna-xhigh",
+      "model_display": "GPT-5.6 Luna (xHigh)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1418.8580932920374,
+      "ci": 6.6761,
+      "votes": 10977
+    },
+    {
+      "rank": 90,
+      "model": "gpt-6-1-terra-max",
+      "model_display": "GPT-6.1 Terra (Max)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1417.9354771824505,
+      "ci": 10.2358,
+      "votes": 4553
+    },
+    {
+      "rank": 91,
+      "model": "claude-opus-4-1-20250805",
+      "model_display": "Claude Opus 4.1 (20250805)",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1417.6899243504697,
+      "ci": 5.1808,
+      "votes": 17308
+    },
+    {
+      "rank": 92,
+      "model": "claude-opus-4-1-thinking-16k-20250805",
+      "model_display": "Claude Opus 4.1 (Thinking 16K, 20250805)",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1417.559938793826,
+      "ci": 6.2128,
+      "votes": 10985
+    },
+    {
+      "rank": 93,
+      "model": "glm-4-6",
+      "model_display": "GLM-4.6",
+      "vendor": "zai",
+      "license": "open",
+      "score": 1415.75084522581,
+      "ci": 6.9593,
+      "votes": 7989
+    },
+    {
+      "rank": 94,
+      "model": "qwen3-5-397b-a17b",
+      "model_display": "Qwen3.5-397B-A17B",
+      "vendor": "alibaba",
+      "license": "open",
+      "score": 1415.487308547248,
+      "ci": 4.7775,
+      "votes": 23971
+    },
+    {
+      "rank": 95,
+      "model": "mimo-v2-6-flash",
+      "model_display": "MiMo-V2.6-Flash",
+      "vendor": "xiaomi",
+      "license": "open",
+      "score": 1415.369885828883,
+      "ci": 6.7273,
+      "votes": 14382
+    },
+    {
+      "rank": 96,
+      "model": "chatgpt-4o-latest-20250326",
+      "model_display": "ChatGPT-4o Latest (20250326)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1414.4476908815514,
+      "ci": 4.8581,
+      "votes": 18435
+    },
+    {
+      "rank": 97,
+      "model": "gpt-6-2-sol-max",
+      "model_display": "GPT-6.2 Sol (Max)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1414.2986871469473,
+      "ci": 8.5054,
+      "votes": 6478
+    },
+    {
+      "rank": 98,
+      "model": "ernie-5-0-preview-1203",
+      "model_display": "ERNIE-5.0-Preview (1203)",
+      "vendor": "baidu",
+      "license": "proprietary",
+      "score": 1413.96302282029,
+      "ci": 12.4546,
+      "votes": 2183
+    },
+    {
+      "rank": 99,
+      "model": "gpt-6-2-astra-max",
+      "model_display": "GPT-6.2 Astra (Max)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1413.076344051933,
+      "ci": 9.0338,
+      "votes": 5498
+    },
+    {
+      "rank": 100,
+      "model": "gpt-4-5-preview-2025-02-27",
+      "model_display": "GPT-4.5 Preview (2025-02-27)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1411.5242333963854,
+      "ci": 9.6619,
+      "votes": 4092
+    },
+    {
+      "rank": 101,
+      "model": "gpt-5-1",
+      "model_display": "GPT-5.1",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1411.4492971789175,
+      "ci": 6.5114,
+      "votes": 10012
+    },
+    {
+      "rank": 102,
+      "model": "grok-3-preview-02-24",
+      "model_display": "Grok 3 Preview (02-24)",
+      "vendor": "xai",
+      "license": "proprietary",
+      "score": 1410.803989703079,
+      "ci": 7.2182,
+      "votes": 7736
+    },
+    {
+      "rank": 103,
+      "model": "glm-4-7",
+      "model_display": "GLM-4.7",
+      "vendor": "zai",
+      "license": "open",
+      "score": 1410.736204562334,
+      "ci": 11.0304,
+      "votes": 2792
+    },
+    {
+      "rank": 104,
+      "model": "dola-seed-2-0-pro",
+      "model_display": "Dola Seed 2.0 Pro",
+      "vendor": "bytedance",
+      "license": "proprietary",
+      "score": 1410.5365338988565,
+      "ci": 5.405,
+      "votes": 18619
+    },
+    {
+      "rank": 105,
+      "model": "inkling",
+      "model_display": "Inkling",
+      "vendor": "thinky",
+      "license": "open",
+      "score": 1410.0189750849393,
+      "ci": 5.7216,
+      "votes": 17560
+    },
+    {
+      "rank": 106,
+      "model": "deepseek-v4-flash",
+      "model_display": "DeepSeek-V4-Flash",
+      "vendor": "deepseek",
+      "license": "open",
+      "score": 1409.384724138468,
+      "ci": 6.5065,
+      "votes": 12280
+    },
+    {
+      "rank": 107,
+      "model": "deepseek-v4-flash-preview-high",
+      "model_display": "DeepSeek-V4-Flash Preview (High)",
+      "vendor": "deepseek",
+      "license": "open",
+      "score": 1409.1462417051857,
+      "ci": 6.505,
+      "votes": 12487
+    },
+    {
+      "rank": 108,
+      "model": "ernie-5-0-preview-1022",
+      "model_display": "ERNIE-5.0-Preview (1022)",
+      "vendor": "baidu",
+      "license": "proprietary",
+      "score": 1409.0204575196149,
+      "ci": 17.1233,
+      "votes": 1129
+    },
+    {
+      "rank": 109,
+      "model": "deepseek-v3-1-terminus-thinking",
+      "model_display": "DeepSeek-V3.1-Terminus (Thinking)",
+      "vendor": "deepseek",
+      "license": "open",
+      "score": 1408.9344688196145,
+      "ci": 21.197,
+      "votes": 756
+    },
+    {
+      "rank": 110,
+      "model": "mimo-v2-5",
+      "model_display": "MiMo-V2.5",
+      "vendor": "xiaomi",
+      "license": "open",
+      "score": 1408.9008576966537,
+      "ci": 6.7815,
+      "votes": 11287
+    },
+    {
+      "rank": 111,
+      "model": "gemini-3-1-flash-lite-preview",
+      "model_display": "Gemini 3.1 Flash-Lite Preview",
+      "vendor": "google",
+      "license": "proprietary",
+      "score": 1408.5305009947604,
+      "ci": 5.8335,
+      "votes": 15290
+    },
+    {
+      "rank": 112,
+      "model": "deepseek-v3-2",
+      "model_display": "DeepSeek-V3.2",
+      "vendor": "deepseek",
+      "license": "open",
+      "score": 1407.522163903269,
+      "ci": 6.3082,
+      "votes": 10530
+    },
+    {
+      "rank": 113,
+      "model": "grok-4-1",
+      "model_display": "Grok 4.1",
+      "vendor": "xai",
+      "license": "proprietary",
+      "score": 1407.4815017899018,
+      "ci": 5.5394,
+      "votes": 15148
+    },
+    {
+      "rank": 114,
+      "model": "qwen3-max-preview",
+      "model_display": "Qwen3-Max-Preview",
+      "vendor": "alibaba",
+      "license": "proprietary",
+      "score": 1407.3535134784981,
+      "ci": 7.8451,
+      "votes": 6131
+    },
+    {
+      "rank": 115,
+      "model": "deepseek-v3-2-exp",
+      "model_display": "DeepSeek-V3.2-Exp",
+      "vendor": "deepseek",
+      "license": "open",
+      "score": 1406.7639633614933,
+      "ci": 11.4279,
+      "votes": 2641
+    },
+    {
+      "rank": 116,
+      "model": "gemma-4-26b-a4b",
+      "model_display": "Gemma 4 26B A4B",
+      "vendor": "google",
+      "license": "open",
+      "score": 1406.445785854337,
+      "ci": 15.2379,
+      "votes": 1385
+    },
+    {
+      "rank": 117,
+      "model": "deepseek-v3-1-terminus",
+      "model_display": "DeepSeek-V3.1-Terminus",
+      "vendor": "deepseek",
+      "license": "open",
+      "score": 1406.4150112132988,
+      "ci": 20.7239,
+      "votes": 785
+    },
+    {
+      "rank": 118,
+      "model": "nvidia-nemotron-3-ultra-550b-a55b-nvfp4",
+      "model_display": "NVIDIA-Nemotron-3-Ultra-550B-A55B (NVFP4)",
+      "vendor": "nvidia",
+      "license": "open",
+      "score": 1406.3793449877157,
+      "ci": 11.3827,
+      "votes": 2975
+    },
+    {
+      "rank": 119,
+      "model": "gemini-2-5-flash",
+      "model_display": "Gemini 2.5 Flash",
+      "vendor": "google",
+      "license": "proprietary",
+      "score": 1405.284220989905,
+      "ci": 4.1113,
+      "votes": 28164
+    },
+    {
+      "rank": 120,
+      "model": "deepseek-v3-1-thinking",
+      "model_display": "DeepSeek-V3.1 (Thinking)",
+      "vendor": "deepseek",
+      "license": "open",
+      "score": 1404.8205597490746,
+      "ci": 11.4727,
+      "votes": 2707
+    },
+    {
+      "rank": 121,
+      "model": "grok-4-1-thinking",
+      "model_display": "Grok 4.1 (Thinking)",
+      "vendor": "xai",
+      "license": "proprietary",
+      "score": 1404.7426063822275,
+      "ci": 5.5116,
+      "votes": 15087
+    },
+    {
+      "rank": 122,
+      "model": "glm-4-5",
+      "model_display": "GLM-4.5",
+      "vendor": "zai",
+      "license": "open",
+      "score": 1402.2863523715494,
+      "ci": 8.3998,
+      "votes": 5266
+    },
+    {
+      "rank": 123,
+      "model": "qwen3-8-27b",
+      "model_display": "Qwen3.8-27B",
+      "vendor": "alibaba",
+      "license": "open",
+      "score": 1401.4001623233346,
+      "ci": 6.7585,
+      "votes": 11127
+    },
+    {
+      "rank": 124,
+      "model": "deepseek-r1-0528",
+      "model_display": "DeepSeek-R1 (0528)",
+      "vendor": "deepseek",
+      "license": "open",
+      "score": 1401.2930095459214,
+      "ci": 9.5037,
+      "votes": 4195
+    },
+    {
+      "rank": 125,
+      "model": "deepseek-v3-2-thinking",
+      "model_display": "DeepSeek-V3.2 (Thinking)",
+      "vendor": "deepseek",
+      "license": "open",
+      "score": 1399.0036132935104,
+      "ci": 6.4009,
+      "votes": 9602
+    },
+    {
+      "rank": 126,
+      "model": "minimax-m3",
+      "model_display": "MiniMax-M3",
+      "vendor": "minimax",
+      "license": "open",
+      "score": 1398.6177447842435,
+      "ci": 5.1095,
+      "votes": 22970
+    },
+    {
+      "rank": 127,
+      "model": "grok-4-0709",
+      "model_display": "Grok 4 (0709)",
+      "vendor": "xai",
+      "license": "proprietary",
+      "score": 1398.6093265953677,
+      "ci": 6.7206,
+      "votes": 8935
+    },
+    {
+      "rank": 128,
+      "model": "kimi-k2-5-instant",
+      "model_display": "Kimi K2.5 (Instant)",
+      "vendor": "moonshot",
+      "license": "open",
+      "score": 1397.865891261223,
+      "ci": 13.1261,
+      "votes": 1920
+    },
+    {
+      "rank": 129,
+      "model": "mistral-large-3",
+      "model_display": "Mistral Large 3",
+      "vendor": "mistral",
+      "license": "open",
+      "score": 1397.589617540995,
+      "ci": 4.6755,
+      "votes": 22098
+    },
+    {
+      "rank": 130,
+      "model": "grok-4-7-xhigh",
+      "model_display": "Grok 4.7 (xHigh)",
+      "vendor": "xai",
+      "license": "proprietary",
+      "score": 1397.3956228768134,
+      "ci": 7.2911,
+      "votes": 10569
+    },
+    {
+      "rank": 131,
+      "model": "deepseek-v3-1",
+      "model_display": "DeepSeek-V3.1",
+      "vendor": "deepseek",
+      "license": "open",
+      "score": 1396.7166495349325,
+      "ci": 10.2374,
+      "votes": 3399
+    },
+    {
+      "rank": 132,
+      "model": "mimo-v2-omni",
+      "model_display": "MiMo-V2-Omni",
+      "vendor": "xiaomi",
+      "license": "proprietary",
+      "score": 1396.7109533939945,
+      "ci": 9.0535,
+      "votes": 5064
+    },
+    {
+      "rank": 133,
+      "model": "deepseek-v3-2-exp-thinking",
+      "model_display": "DeepSeek-V3.2-Exp (Thinking)",
+      "vendor": "deepseek",
+      "license": "open",
+      "score": 1396.1169902289428,
+      "ci": 13.0016,
+      "votes": 2076
+    },
+    {
+      "rank": 134,
+      "model": "mistral-medium-3-1-2508",
+      "model_display": "Mistral Medium 3.1 (2508)",
+      "vendor": "mistral",
+      "license": "proprietary",
+      "score": 1395.006959004936,
+      "ci": 4.5258,
+      "votes": 21679
+    },
+    {
+      "rank": 135,
+      "model": "beam-1-0-501b-a23b",
+      "model_display": "Beam 1.0 501B A23B",
+      "vendor": "reflection",
+      "license": "open",
+      "score": 1394.9146139728493,
+      "ci": 17.6158,
+      "votes": 1214
+    },
+    {
+      "rank": 136,
+      "model": "gemini-2-5-flash-preview-09-2025",
+      "model_display": "Gemini 2.5 Flash Preview (09-2025)",
+      "vendor": "google",
+      "license": "proprietary",
+      "score": 1394.739724020864,
+      "ci": 7.3204,
+      "votes": 7304
+    },
+    {
+      "rank": 137,
+      "model": "gpt-6-sol-max",
+      "model_display": "GPT-6 Sol (Max)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1393.2612618591636,
+      "ci": 7.8807,
+      "votes": 8310
+    },
+    {
+      "rank": 138,
+      "model": "gpt-5-4-mini-high",
+      "model_display": "GPT-5.4 mini (High)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1393.210295797236,
+      "ci": 5.9751,
+      "votes": 15500
+    },
+    {
+      "rank": 139,
+      "model": "claude-opus-4-thinking-16k-20250514",
+      "model_display": "Claude Opus 4 (Thinking 16K, 20250514)",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1392.0760264445412,
+      "ci": 7.3224,
+      "votes": 7785
+    },
+    {
+      "rank": 140,
+      "model": "gpt-5-2-high",
+      "model_display": "GPT-5.2 (High)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1391.4053513619017,
+      "ci": 6.1526,
+      "votes": 11353
+    },
+    {
+      "rank": 141,
+      "model": "gpt-5-2",
+      "model_display": "GPT-5.2",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1391.1459026994248,
+      "ci": 5.2046,
+      "votes": 20032
+    },
+    {
+      "rank": 142,
+      "model": "qwen3-vl-235b-a22b-instruct",
+      "model_display": "Qwen3-VL-235B-A22B-Instruct",
+      "vendor": "alibaba",
+      "license": "open",
+      "score": 1391.1234227701998,
+      "ci": 12.9615,
+      "votes": 2337
+    },
+    {
+      "rank": 143,
+      "model": "qwen3-max-2025-09-23",
+      "model_display": "Qwen3-Max (2025-09-23)",
+      "vendor": "alibaba",
+      "license": "proprietary",
+      "score": 1391.1118564444548,
+      "ci": 12.9626,
+      "votes": 1967
+    },
+    {
+      "rank": 144,
+      "model": "grok-4-fast-non-reasoning",
+      "model_display": "Grok 4 Fast (Non-Reasoning)",
+      "vendor": "xai",
+      "license": "proprietary",
+      "score": 1390.716634349815,
+      "ci": 15.4735,
+      "votes": 1459
+    },
+    {
+      "rank": 145,
+      "model": "amazon-nova-experimental-chat-26-02-10",
+      "model_display": "amazon-nova-experimental-chat (26-02-10)",
+      "vendor": "amazon",
+      "license": "proprietary",
+      "score": 1390.282636567785,
+      "ci": 20.5629,
+      "votes": 712
+    },
+    {
+      "rank": 146,
+      "model": "muse-glimmer-1-5-xhigh",
+      "model_display": "Muse Glimmer 1.5 (xhigh)",
+      "vendor": "meta",
+      "license": "open",
+      "score": 1389.9836800303317,
+      "ci": 18.7688,
+      "votes": 1157
+    },
+    {
+      "rank": 147,
+      "model": "qwen3-235b-a22b-instruct-2507",
+      "model_display": "Qwen3-235B-A22B-Instruct (2507)",
+      "vendor": "alibaba",
+      "license": "open",
+      "score": 1389.2800603150924,
+      "ci": 4.4436,
+      "votes": 21879
+    },
+    {
+      "rank": 148,
+      "model": "hunyuan-vision-1-5-thinking",
+      "model_display": "Hunyuan Vision 1.5 Thinking",
+      "vendor": "tencent",
+      "license": "proprietary",
+      "score": 1388.4438039631846,
+      "ci": 25.8489,
+      "votes": 483
+    },
+    {
+      "rank": 149,
+      "model": "grok-4-1-fast-reasoning",
+      "model_display": "Grok 4.1 Fast (Reasoning)",
+      "vendor": "xai",
+      "license": "proprietary",
+      "score": 1388.0546411120301,
+      "ci": 5.6709,
+      "votes": 13207
+    },
+    {
+      "rank": 150,
+      "model": "qwen3-5-122b-a10b",
+      "model_display": "Qwen3.5-122B-A10B",
+      "vendor": "alibaba",
+      "license": "open",
+      "score": 1387.6039686618694,
+      "ci": 7.5741,
+      "votes": 6693
+    },
+    {
+      "rank": 151,
+      "model": "longcat-flash-chat-exp-2602",
+      "model_display": "LongCat-Flash-Chat Exp (2602)",
+      "vendor": "meituan",
+      "license": "proprietary",
+      "score": 1387.582358940067,
+      "ci": 7.6623,
+      "votes": 6702
+    },
+    {
+      "rank": 152,
+      "model": "qwen3-235b-a22b-thinking-2507",
+      "model_display": "Qwen3-235B-A22B-Thinking (2507)",
+      "vendor": "alibaba",
+      "license": "open",
+      "score": 1387.441761510498,
+      "ci": 13.4994,
+      "votes": 1857
+    },
+    {
+      "rank": 153,
+      "model": "claude-haiku-4-5-20251001",
+      "model_display": "Claude Haiku 4.5 (20251001)",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1385.9970415757625,
+      "ci": 3.9608,
+      "votes": 37471
+    },
+    {
+      "rank": 154,
+      "model": "grok-4-3",
+      "model_display": "Grok 4.3",
+      "vendor": "xai",
+      "license": "proprietary",
+      "score": 1385.1927158578774,
+      "ci": 5.7154,
+      "votes": 18109
+    },
+    {
+      "rank": 155,
+      "model": "hunyuan-t1-20250711",
+      "model_display": "Hunyuan T1 (20250711)",
+      "vendor": "tencent",
+      "license": "proprietary",
+      "score": 1384.8350676221803,
+      "ci": 18.2167,
+      "votes": 1003
+    },
+    {
+      "rank": 156,
+      "model": "mimo-v2-flash-non-thinking",
+      "model_display": "MiMo-V2-Flash (Non-Thinking)",
+      "vendor": "xiaomi",
+      "license": "open",
+      "score": 1384.0227231439546,
+      "ci": 6.1335,
+      "votes": 10803
+    },
+    {
+      "rank": 157,
+      "model": "gpt-5-chat",
+      "model_display": "GPT-5 Chat",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1383.8934195951283,
+      "ci": 7.5329,
+      "votes": 6733
+    },
+    {
+      "rank": 158,
+      "model": "mistral-medium-3-5",
+      "model_display": "Mistral Medium 3.5",
+      "vendor": "mistral",
+      "license": "open",
+      "score": 1382.54938619554,
+      "ci": 11.3042,
+      "votes": 2942
+    },
+    {
+      "rank": 159,
+      "model": "claude-opus-4-20250514",
+      "model_display": "Claude Opus 4 (20250514)",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1381.4104903295697,
+      "ci": 6.9596,
+      "votes": 9264
+    },
+    {
+      "rank": 160,
+      "model": "qwen3-5-27b",
+      "model_display": "Qwen3.5-27B",
+      "vendor": "alibaba",
+      "license": "open",
+      "score": 1380.7704733195326,
+      "ci": 7.6984,
+      "votes": 6384
+    },
+    {
+      "rank": 161,
+      "model": "kimi-k2-thinking-turbo",
+      "model_display": "Kimi K2 Thinking Turbo",
+      "vendor": "moonshot",
+      "license": "open",
+      "score": 1380.6724727051994,
+      "ci": 5.4625,
+      "votes": 14453
+    },
+    {
+      "rank": 162,
+      "model": "mistral-5-flash-max",
+      "model_display": "Mistral 5 Flash (max)",
+      "vendor": "mistral",
+      "license": "open",
+      "score": 1380.2905909935787,
+      "ci": 16.7466,
+      "votes": 1467
+    },
+    {
+      "rank": 163,
+      "model": "amazon-nova-experimental-chat-12-10",
+      "model_display": "amazon-nova-experimental-chat (12-10)",
+      "vendor": "amazon",
+      "license": "proprietary",
+      "score": 1380.2213580480125,
+      "ci": 19.4029,
+      "votes": 856
+    },
+    {
+      "rank": 164,
+      "model": "grok-4-fast-reasoning",
+      "model_display": "Grok 4 Fast (Reasoning)",
+      "vendor": "xai",
+      "license": "proprietary",
+      "score": 1380.202463631251,
+      "ci": 9.2453,
+      "votes": 4124
+    },
+    {
+      "rank": 165,
+      "model": "gpt-6-luna-max",
+      "model_display": "GPT-6 Luna (Max)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1379.380140396551,
+      "ci": 5.0194,
+      "votes": 45504
+    },
+    {
+      "rank": 166,
+      "model": "gpt-5-high",
+      "model_display": "GPT-5 (High)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1378.3078005085242,
+      "ci": 7.51,
+      "votes": 7000
+    },
+    {
+      "rank": 167,
+      "model": "gpt-5-3-chat",
+      "model_display": "GPT-5.3 Chat",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1377.845164417347,
+      "ci": 7.2525,
+      "votes": 7840
+    },
+    {
+      "rank": 168,
+      "model": "inkling-2-small",
+      "model_display": "Inkling 2 Small",
+      "vendor": "thinky",
+      "license": "open",
+      "score": 1375.945181759068,
+      "ci": 21.4704,
+      "votes": 814
+    },
+    {
+      "rank": 169,
+      "model": "minimax-m2-7",
+      "model_display": "MiniMax-M2.7",
+      "vendor": "minimax",
+      "license": "open",
+      "score": 1375.6989266214819,
+      "ci": 5.1339,
+      "votes": 21632
+    },
+    {
+      "rank": 170,
+      "model": "nvidia-nemotron-3-5-super-vl-120b-a12b-nvfp4",
+      "model_display": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B (NVFP4)",
+      "vendor": "nvidia",
+      "license": "open",
+      "score": 1375.3288667654404,
+      "ci": 18.3308,
+      "votes": 1134
+    },
+    {
+      "rank": 171,
+      "model": "gemini-2-5-flash-lite-preview-thinking-06-17",
+      "model_display": "Gemini 2.5 Flash-Lite Preview (Thinking, 06-17)",
+      "vendor": "google",
+      "license": "proprietary",
+      "score": 1374.925602135266,
+      "ci": 7.4714,
+      "votes": 7020
+    },
+    {
+      "rank": 172,
+      "model": "minimax-m2-1-preview",
+      "model_display": "MiniMax-M2.1 Preview",
+      "vendor": "minimax",
+      "license": "open",
+      "score": 1373.2309201619323,
+      "ci": 9.3486,
+      "votes": 3976
+    },
+    {
+      "rank": 173,
+      "model": "mistral-large-4",
+      "model_display": "Mistral Large 4",
+      "vendor": "mistral",
+      "license": "open",
+      "score": 1372.5968104236135,
+      "ci": 9.1259,
+      "votes": 6277
+    },
+    {
+      "rank": 174,
+      "model": "step-3-5-flash",
+      "model_display": "Step-3.5-Flash",
+      "vendor": "stepfun",
+      "license": "open",
+      "score": 1372.0511346502883,
+      "ci": 5.7235,
+      "votes": 14479
+    },
+    {
+      "rank": 175,
+      "model": "o3-2025-04-16",
+      "model_display": "o3 (2025-04-16)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1371.3905680960227,
+      "ci": 5.9373,
+      "votes": 13195
+    },
+    {
+      "rank": 176,
+      "model": "gpt-4-1-2025-04-14",
+      "model_display": "GPT-4.1 (2025-04-14)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1371.3021807567452,
+      "ci": 6.1802,
+      "votes": 11290
+    },
+    {
+      "rank": 177,
+      "model": "hy3-preview",
+      "model_display": "Hy3 preview",
+      "vendor": "tencent",
+      "license": "open",
+      "score": 1370.7843720237859,
+      "ci": 15.266,
+      "votes": 1576
+    },
+    {
+      "rank": 178,
+      "model": "amazon-nova-experimental-chat-11-10",
+      "model_display": "amazon-nova-experimental-chat (11-10)",
+      "vendor": "amazon",
+      "license": "proprietary",
+      "score": 1370.2208355845494,
+      "ci": 7.7908,
+      "votes": 5809
+    },
+    {
+      "rank": 179,
+      "model": "qwen3-5-flash",
+      "model_display": "Qwen3.5-Flash",
+      "vendor": "alibaba",
+      "license": "proprietary",
+      "score": 1369.7222001901725,
+      "ci": 5.8809,
+      "votes": 14368
+    },
+    {
+      "rank": 180,
+      "model": "claude-haiku-5-5-high",
+      "model_display": "Claude Haiku 5.5 (High)",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1369.299986575317,
+      "ci": 8.0083,
+      "votes": 8589
+    },
+    {
+      "rank": 181,
+      "model": "gemini-2-5-flash-lite-preview-non-thinking-09-2025",
+      "model_display": "Gemini 2.5 Flash-Lite Preview (Non-Thinking, 09-2025)",
+      "vendor": "google",
+      "license": "proprietary",
+      "score": 1368.5422235245578,
+      "ci": 6.1903,
+      "votes": 10522
+    },
+    {
+      "rank": 182,
+      "model": "longcat-flash-chat",
+      "model_display": "LongCat-Flash-Chat",
+      "vendor": "meituan",
+      "license": "open",
+      "score": 1367.153787988166,
+      "ci": 11.8408,
+      "votes": 2446
+    },
+    {
+      "rank": 183,
+      "model": "qwen3-235b-a22b-non-thinking",
+      "model_display": "Qwen3-235B-A22B (Non-Thinking)",
+      "vendor": "alibaba",
+      "license": "open",
+      "score": 1366.167189708202,
+      "ci": 7.1669,
+      "votes": 7965
+    },
+    {
+      "rank": 184,
+      "model": "qwen3-5-35b-a3b",
+      "model_display": "Qwen3.5-35B-A3B",
+      "vendor": "alibaba",
+      "license": "open",
+      "score": 1366.0101253260805,
+      "ci": 7.4357,
+      "votes": 6936
+    },
+    {
+      "rank": 185,
+      "model": "deepseek-v3-0324",
+      "model_display": "DeepSeek-V3 (0324)",
+      "vendor": "deepseek",
+      "license": "open",
+      "score": 1364.3857319443646,
+      "ci": 6.3915,
+      "votes": 10257
+    },
+    {
+      "rank": 186,
+      "model": "deepseek-r1",
+      "model_display": "DeepSeek-R1",
+      "vendor": "deepseek",
+      "license": "open",
+      "score": 1364.2711575563078,
+      "ci": 8.1612,
+      "votes": 5355
+    },
+    {
+      "rank": 187,
+      "model": "qwen3-vl-235b-a22b-thinking",
+      "model_display": "Qwen3-VL-235B-A22B-Thinking",
+      "vendor": "alibaba",
+      "license": "open",
+      "score": 1364.2089853845357,
+      "ci": 14.0442,
+      "votes": 1740
+    },
+    {
+      "rank": 188,
+      "model": "mimo-v2-flash-thinking",
+      "model_display": "MiMo-V2-Flash (Thinking)",
+      "vendor": "xiaomi",
+      "license": "open",
+      "score": 1363.3466177113105,
+      "ci": 11.6986,
+      "votes": 2478
+    },
+    {
+      "rank": 189,
+      "model": "inkling-small",
+      "model_display": "Inkling-Small",
+      "vendor": "thinky",
+      "license": "open",
+      "score": 1360.4990812877381,
+      "ci": 7.0133,
+      "votes": 10473
+    },
+    {
+      "rank": 190,
+      "model": "o1-2024-12-17",
+      "model_display": "o1 (2024-12-17)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1359.9282131069158,
+      "ci": 7.3269,
+      "votes": 7663
+    },
+    {
+      "rank": 191,
+      "model": "muse-glimmer",
+      "model_display": "Muse Glimmer",
+      "vendor": "meta",
+      "license": "open",
+      "score": 1357.4262895033605,
+      "ci": 19.8485,
+      "votes": 936
+    },
+    {
+      "rank": 192,
+      "model": "claude-sonnet-4-thinking-32k-20250514",
+      "model_display": "Claude Sonnet 4 (Thinking 32K, 20250514)",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1356.785457980718,
+      "ci": 7.4292,
+      "votes": 7350
+    },
+    {
+      "rank": 193,
+      "model": "qwen3-next-80b-a3b-instruct",
+      "model_display": "Qwen3-Next-80B-A3B-Instruct",
+      "vendor": "alibaba",
+      "license": "open",
+      "score": 1354.9110248221596,
+      "ci": 8.439,
+      "votes": 5010
+    },
+    {
+      "rank": 194,
+      "model": "glm-4-5-air",
+      "model_display": "GLM-4.5-Air",
+      "vendor": "zai",
+      "license": "open",
+      "score": 1354.1065629923323,
+      "ci": 7.3626,
+      "votes": 6956
+    },
+    {
+      "rank": 195,
+      "model": "mistral-medium-3-2505",
+      "model_display": "Mistral Medium 3 (2505)",
+      "vendor": "mistral",
+      "license": "proprietary",
+      "score": 1351.7941567775572,
+      "ci": 7.5251,
+      "votes": 7159
+    },
+    {
+      "rank": 196,
+      "model": "hunyuan-turbos-20250416",
+      "model_display": "Hunyuan TurboS (20250416)",
+      "vendor": "tencent",
+      "license": "proprietary",
+      "score": 1350.9459572499597,
+      "ci": 11.6625,
+      "votes": 2523
+    },
+    {
+      "rank": 197,
+      "model": "claude-sonnet-4-20250514",
+      "model_display": "Claude Sonnet 4 (20250514)",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1350.7523065178812,
+      "ci": 7.1119,
+      "votes": 8465
+    },
+    {
+      "rank": 198,
+      "model": "amazon-nova-experimental-chat-10-20",
+      "model_display": "amazon-nova-experimental-chat (10-20)",
+      "vendor": "amazon",
+      "license": "proprietary",
+      "score": 1349.8703224635183,
+      "ci": 11.6421,
+      "votes": 2531
+    },
+    {
+      "rank": 199,
+      "model": "gemma-3-27b-it",
+      "model_display": "Gemma 3 27B IT",
+      "vendor": "google",
+      "license": "open",
+      "score": 1347.344613593685,
+      "ci": 6.1446,
+      "votes": 10567
+    },
+    {
+      "rank": 200,
+      "model": "gemini-2-0-flash-001",
+      "model_display": "Gemini 2.0 Flash (001)",
+      "vendor": "google",
+      "license": "proprietary",
+      "score": 1346.9019802301095,
+      "ci": 6.1541,
+      "votes": 10533
+    },
+    {
+      "rank": 201,
+      "model": "amazon-nova-experimental-chat-26-01-10",
+      "model_display": "amazon-nova-experimental-chat (26-01-10)",
+      "vendor": "amazon",
+      "license": "proprietary",
+      "score": 1346.233430203804,
+      "ci": 20.3802,
+      "votes": 794
+    },
+    {
+      "rank": 202,
+      "model": "qwen2-5-max",
+      "model_display": "Qwen2.5-Max",
+      "vendor": "alibaba",
+      "license": "proprietary",
+      "score": 1346.0567721595937,
+      "ci": 6.7994,
+      "votes": 8188
+    },
+    {
+      "rank": 203,
+      "model": "grok-3-mini-beta",
+      "model_display": "Grok 3 Mini Beta",
+      "vendor": "xai",
+      "license": "proprietary",
+      "score": 1345.6006630696522,
+      "ci": 8.8455,
+      "votes": 4545
+    },
+    {
+      "rank": 204,
+      "model": "grok-3-mini-high",
+      "model_display": "Grok 3 Mini (High)",
+      "vendor": "xai",
+      "license": "proprietary",
+      "score": 1345.5252660255578,
+      "ci": 10.1262,
+      "votes": 3399
+    },
+    {
+      "rank": 205,
+      "model": "minimax-m2-5",
+      "model_display": "MiniMax-M2.5",
+      "vendor": "minimax",
+      "license": "open",
+      "score": 1345.3706497419184,
+      "ci": 6.5424,
+      "votes": 9933
+    },
+    {
+      "rank": 206,
+      "model": "kimi-k2-preview-0905",
+      "model_display": "Kimi K2 Preview (0905)",
+      "vendor": "moonshot",
+      "license": "open",
+      "score": 1345.3501680390416,
+      "ci": 11.6827,
+      "votes": 2568
+    },
+    {
+      "rank": 207,
+      "model": "glm-4-6v",
+      "model_display": "GLM-4.6V",
+      "vendor": "zai",
+      "license": "open",
+      "score": 1345.034390236948,
+      "ci": 23.3724,
+      "votes": 616
+    },
+    {
+      "rank": 208,
+      "model": "solar-pro-4",
+      "model_display": "Solar Pro 4",
+      "vendor": "upstage",
+      "license": "proprietary",
+      "score": 1344.6701945832644,
+      "ci": 7.9391,
+      "votes": 7485
+    },
+    {
+      "rank": 209,
+      "model": "gpt-5-mini-high",
+      "model_display": "GPT-5 mini (High)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1344.5585788040462,
+      "ci": 7.8919,
+      "votes": 6113
+    },
+    {
+      "rank": 210,
+      "model": "qwen3-coder-480b-a35b-instruct",
+      "model_display": "Qwen3-Coder-480B-A35B-Instruct",
+      "vendor": "alibaba",
+      "license": "open",
+      "score": 1339.5949052790293,
+      "ci": 8.4887,
+      "votes": 5300
+    },
+    {
+      "rank": 211,
+      "model": "o1-preview",
+      "model_display": "o1-preview",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1339.382291755213,
+      "ci": 8.021,
+      "votes": 8360
+    },
+    {
+      "rank": 212,
+      "model": "claude-3-7-sonnet-thinking-32k-20250219",
+      "model_display": "Claude 3.7 Sonnet (Thinking 32K, 20250219)",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1337.620404657494,
+      "ci": 6.8719,
+      "votes": 8751
+    },
+    {
+      "rank": 213,
+      "model": "gpt-5-4-nano-high",
+      "model_display": "GPT-5.4 nano (High)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1337.3593021648007,
+      "ci": 6.1409,
+      "votes": 15058
+    },
+    {
+      "rank": 214,
+      "model": "qwen3-235b-a22b",
+      "model_display": "Qwen3-235B-A22B",
+      "vendor": "alibaba",
+      "license": "open",
+      "score": 1336.2162418526964,
+      "ci": 7.8636,
+      "votes": 6125
+    },
+    {
+      "rank": 215,
+      "model": "qwen3-30b-a3b-instruct-2507",
+      "model_display": "Qwen3-30B-A3B-Instruct (2507)",
+      "vendor": "alibaba",
+      "license": "open",
+      "score": 1335.4606322363384,
+      "ci": 8.4952,
+      "votes": 5042
+    },
+    {
+      "rank": 216,
+      "model": "intellect-3",
+      "model_display": "INTELLECT-3",
+      "vendor": "prime-intellect",
+      "license": "open",
+      "score": 1335.2580544292741,
+      "ci": 16.4155,
+      "votes": 1295
+    },
+    {
+      "rank": 217,
+      "model": "mistral-5-nano-max",
+      "model_display": "Mistral 5 Nano (max)",
+      "vendor": "mistral",
+      "license": "open",
+      "score": 1332.9371829731176,
+      "ci": 17.4729,
+      "votes": 1425
+    },
+    {
+      "rank": 218,
+      "model": "nvidia-nemotron-3-super-120b-a12b",
+      "model_display": "NVIDIA-Nemotron-3-Super-120B-A12B",
+      "vendor": "nvidia",
+      "license": "open",
+      "score": 1331.2274235323027,
+      "ci": 13.7959,
+      "votes": 1720
+    },
+    {
+      "rank": 219,
+      "model": "deepseek-v3",
+      "model_display": "DeepSeek-V3",
+      "vendor": "deepseek",
+      "license": "open",
+      "score": 1331.070496697773,
+      "ci": 8.1529,
+      "votes": 5913
+    },
+    {
+      "rank": 220,
+      "model": "qwen3-next-80b-a3b-thinking",
+      "model_display": "Qwen3-Next-80B-A3B-Thinking",
+      "vendor": "alibaba",
+      "license": "open",
+      "score": 1330.0580546050803,
+      "ci": 10.7048,
+      "votes": 3038
+    },
+    {
+      "rank": 221,
+      "model": "kimi-k2-preview-0711",
+      "model_display": "Kimi K2 Preview (0711)",
+      "vendor": "moonshot",
+      "license": "open",
+      "score": 1328.8675492137008,
+      "ci": 8.0343,
+      "votes": 5954
+    },
+    {
+      "rank": 222,
+      "model": "trinity-large-preview",
+      "model_display": "Trinity Large Preview",
+      "vendor": "arcee-ai",
+      "license": "open",
+      "score": 1328.840715050559,
+      "ci": 7.4974,
+      "votes": 7135
+    },
+    {
+      "rank": 223,
+      "model": "command-a-03-2025",
+      "model_display": "Command A (03-2025)",
+      "vendor": "cohere",
+      "license": "open",
+      "score": 1327.5345942490183,
+      "ci": 5.7556,
+      "votes": 12759
+    },
+    {
+      "rank": 224,
+      "model": "glm-4-plus-0111",
+      "model_display": "GLM-4-Plus (0111)",
+      "vendor": "zai",
+      "license": "proprietary",
+      "score": 1326.249308531781,
+      "ci": 15.0687,
+      "votes": 1459
+    },
+    {
+      "rank": 225,
+      "model": "gemini-1-5-pro-002",
+      "model_display": "Gemini 1.5 Pro (002)",
+      "vendor": "google",
+      "license": "proprietary",
+      "score": 1326.1367640892038,
+      "ci": 5.904,
+      "votes": 14953
+    },
+    {
+      "rank": 226,
+      "model": "step-3",
+      "model_display": "Step-3",
+      "vendor": "stepfun",
+      "license": "open",
+      "score": 1326.0296740082433,
+      "ci": 15.2807,
+      "votes": 1376
+    },
+    {
+      "rank": 227,
+      "model": "claude-3-7-sonnet-20250219",
+      "model_display": "Claude 3.7 Sonnet (20250219)",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1323.856860633413,
+      "ci": 6.5716,
+      "votes": 9697
+    },
+    {
+      "rank": 228,
+      "model": "gemini-2-0-flash-lite-preview-02-05",
+      "model_display": "Gemini 2.0 Flash-Lite Preview (02-05)",
+      "vendor": "google",
+      "license": "proprietary",
+      "score": 1321.4213745019617,
+      "ci": 7.3537,
+      "votes": 6681
+    },
+    {
+      "rank": 229,
+      "model": "amazon-nova-experimental-chat-10-09",
+      "model_display": "amazon-nova-experimental-chat (10-09)",
+      "vendor": "amazon",
+      "license": "proprietary",
+      "score": 1320.8220576958508,
+      "ci": 23.1852,
+      "votes": 605
+    },
+    {
+      "rank": 230,
+      "model": "glm-4-7-flash",
+      "model_display": "GLM-4.7-Flash",
+      "vendor": "zai",
+      "license": "open",
+      "score": 1319.467102996981,
+      "ci": 11.4964,
+      "votes": 2621
+    },
+    {
+      "rank": 231,
+      "model": "gpt-4-1-mini-2025-04-14",
+      "model_display": "GPT-4.1 mini (2025-04-14)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1318.553177266567,
+      "ci": 6.9337,
+      "votes": 8606
+    },
+    {
+      "rank": 232,
+      "model": "trinity-large-thinking",
+      "model_display": "Trinity Large Thinking",
+      "vendor": "arcee-ai",
+      "license": "open",
+      "score": 1318.2935208644985,
+      "ci": 7.8014,
+      "votes": 7114
+    },
+    {
+      "rank": 233,
+      "model": "amazon-nova-2-lite",
+      "model_display": "Amazon Nova 2 Lite",
+      "vendor": "amazon",
+      "license": "proprietary",
+      "score": 1318.1726004347302,
+      "ci": 11.3625,
+      "votes": 2769
+    },
+    {
+      "rank": 234,
+      "model": "o4-mini-2025-04-16",
+      "model_display": "o4-mini (2025-04-16)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1315.4405229674485,
+      "ci": 6.5066,
+      "votes": 9988
+    },
+    {
+      "rank": 235,
+      "model": "claude-3-5-sonnet-20241022",
+      "model_display": "Claude 3.5 Sonnet (20241022)",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1313.4674407718394,
+      "ci": 4.9626,
+      "votes": 21801
+    },
+    {
+      "rank": 236,
+      "model": "o3-mini-high",
+      "model_display": "o3-mini (High)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1313.1139822777775,
+      "ci": 8.7786,
+      "votes": 4762
+    },
+    {
+      "rank": 237,
+      "model": "minimax-m1",
+      "model_display": "MiniMax-M1",
+      "vendor": "minimax",
+      "license": "open",
+      "score": 1310.770974271802,
+      "ci": 7.1007,
+      "votes": 7684
+    },
+    {
+      "rank": 238,
+      "model": "mistral-small-3-2-2506",
+      "model_display": "Mistral Small 3.2 (2506)",
+      "vendor": "mistral",
+      "license": "open",
+      "score": 1309.9183343989214,
+      "ci": 9.639,
+      "votes": 3750
+    },
+    {
+      "rank": 239,
+      "model": "step-1o-turbo-202506",
+      "model_display": "Step-1o Turbo (202506)",
+      "vendor": "stepfun",
+      "license": "proprietary",
+      "score": 1309.0397278416176,
+      "ci": 13.7,
+      "votes": 1828
+    },
+    {
+      "rank": 240,
+      "model": "granite-4-2-30b",
+      "model_display": "Granite 4.2 30B",
+      "vendor": "ibm",
+      "license": "open",
+      "score": 1307.8677952012567,
+      "ci": 21.5476,
+      "votes": 833
+    },
+    {
+      "rank": 241,
+      "model": "gemma-3-12b-it",
+      "model_display": "Gemma 3 12B IT",
+      "vendor": "google",
+      "license": "open",
+      "score": 1307.005427986391,
+      "ci": 17.4466,
+      "votes": 1010
+    },
+    {
+      "rank": 242,
+      "model": "gpt-oss-120b",
+      "model_display": "gpt-oss-120b",
+      "vendor": "openai",
+      "license": "open",
+      "score": 1305.6854791666365,
+      "ci": 7.5995,
+      "votes": 6589
+    },
+    {
+      "rank": 243,
+      "model": "step-2-16k-exp-202412",
+      "model_display": "Step-2 16K Exp (202412)",
+      "vendor": "stepfun",
+      "license": "proprietary",
+      "score": 1303.3653449546812,
+      "ci": 15.4475,
+      "votes": 1326
+    },
+    {
+      "rank": 244,
+      "model": "hunyuan-turbos-20250226",
+      "model_display": "Hunyuan TurboS (20250226)",
+      "vendor": "tencent",
+      "license": "proprietary",
+      "score": 1301.8559944417855,
+      "ci": 21.1674,
+      "votes": 662
+    },
+    {
+      "rank": 245,
+      "model": "mercury-2",
+      "model_display": "Mercury 2",
+      "vendor": "inception-ai",
+      "license": "proprietary",
+      "score": 1301.470110709442,
+      "ci": 21.7895,
+      "votes": 725
+    },
+    {
+      "rank": 246,
+      "model": "qwq-32b",
+      "model_display": "QwQ-32B",
+      "vendor": "alibaba",
+      "license": "open",
+      "score": 1300.9357052214195,
+      "ci": 7.6152,
+      "votes": 6131
+    },
+    {
+      "rank": 247,
+      "model": "glm-4-5v",
+      "model_display": "GLM-4.5V",
+      "vendor": "zai",
+      "license": "open",
+      "score": 1300.7448490105933,
+      "ci": 17.6351,
+      "votes": 1062
+    },
+    {
+      "rank": 248,
+      "model": "llama-3-3-nemotron-super-49b-v1",
+      "model_display": "Llama 3.3 Nemotron Super 49B v1",
+      "vendor": "nvidia",
+      "license": "open",
+      "score": 1300.4272740341448,
+      "ci": 22.5185,
+      "votes": 614
+    },
+    {
+      "rank": 249,
+      "model": "llama-3-1-nemotron-ultra-253b-v1",
+      "model_display": "Llama 3.1 Nemotron Ultra 253B v1",
+      "vendor": "nvidia",
+      "license": "open",
+      "score": 1300.1565017301373,
+      "ci": 20.8237,
+      "votes": 712
+    },
+    {
+      "rank": 250,
+      "model": "qwen3-32b",
+      "model_display": "Qwen3-32B",
+      "vendor": "alibaba",
+      "license": "open",
+      "score": 1298.225663957386,
+      "ci": 16.6626,
+      "votes": 1121
+    },
+    {
+      "rank": 251,
+      "model": "gpt-4o-2024-05-13",
+      "model_display": "GPT-4o (2024-05-13)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1297.631526598056,
+      "ci": 5.8509,
+      "votes": 29959
+    },
+    {
+      "rank": 252,
+      "model": "qwen-plus-0125",
+      "model_display": "Qwen-Plus (0125)",
+      "vendor": "alibaba",
+      "license": "proprietary",
+      "score": 1295.8932145200483,
+      "ci": 14.7285,
+      "votes": 1512
+    },
+    {
+      "rank": 253,
+      "model": "ring-flash-2-0",
+      "model_display": "Ring-flash-2.0",
+      "vendor": "ant-group",
+      "license": "open",
+      "score": 1295.6633143558004,
+      "ci": 15.2148,
+      "votes": 1486
+    },
+    {
+      "rank": 254,
+      "model": "o3-mini",
+      "model_display": "o3-mini",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1294.8877102436916,
+      "ci": 5.6607,
+      "votes": 13375
+    },
+    {
+      "rank": 255,
+      "model": "ling-flash-2-0",
+      "model_display": "Ling-flash-2.0",
+      "vendor": "ant-group",
+      "license": "open",
+      "score": 1294.8694043637452,
+      "ci": 15.2626,
+      "votes": 1469
+    },
+    {
+      "rank": 256,
+      "model": "minimax-m2",
+      "model_display": "MiniMax-M2",
+      "vendor": "minimax",
+      "license": "open",
+      "score": 1294.8603155489411,
+      "ci": 15.4595,
+      "votes": 1472
+    },
+    {
+      "rank": 257,
+      "model": "llama-3-3-nemotron-super-49b-v1-5",
+      "model_display": "Llama 3.3 Nemotron Super 49B v1.5",
+      "vendor": "nvidia",
+      "license": "open",
+      "score": 1293.620099774583,
+      "ci": 21.9078,
+      "votes": 663
+    },
+    {
+      "rank": 258,
+      "model": "gemini-1-5-flash-002",
+      "model_display": "Gemini 1.5 Flash (002)",
+      "vendor": "google",
+      "license": "proprietary",
+      "score": 1293.3041921497315,
+      "ci": 6.9698,
+      "votes": 9441
+    },
+    {
+      "rank": 259,
+      "model": "grok-2-2024-08-13",
+      "model_display": "Grok 2 (2024-08-13)",
+      "vendor": "xai",
+      "license": "proprietary",
+      "score": 1291.777129275053,
+      "ci": 5.921,
+      "votes": 17406
+    },
+    {
+      "rank": 260,
+      "model": "hunyuan-turbo-0110",
+      "model_display": "Hunyuan Turbo (0110)",
+      "vendor": "tencent",
+      "license": "proprietary",
+      "score": 1290.4811377606072,
+      "ci": 19.8131,
+      "votes": 711
+    },
+    {
+      "rank": 261,
+      "model": "qwen3-30b-a3b",
+      "model_display": "Qwen3-30B-A3B",
+      "vendor": "alibaba",
+      "license": "open",
+      "score": 1290.3732215292262,
+      "ci": 7.9444,
+      "votes": 5925
+    },
+    {
+      "rank": 262,
+      "model": "gpt-4o-2024-08-06",
+      "model_display": "GPT-4o (2024-08-06)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1289.5427576139934,
+      "ci": 6.8497,
+      "votes": 12147
+    },
+    {
+      "rank": 263,
+      "model": "gemini-1-5-pro-001",
+      "model_display": "Gemini 1.5 Pro (001)",
+      "vendor": "google",
+      "license": "proprietary",
+      "score": 1288.6396208747667,
+      "ci": 6.7579,
+      "votes": 20950
+    },
+    {
+      "rank": 264,
+      "model": "gemma-3-4b-it",
+      "model_display": "Gemma 3 4B IT",
+      "vendor": "google",
+      "license": "open",
+      "score": 1288.0012343590831,
+      "ci": 16.9354,
+      "votes": 1080
+    },
+    {
+      "rank": 265,
+      "model": "gemma-3n-e4b-it",
+      "model_display": "Gemma 3n E4B IT",
+      "vendor": "google",
+      "license": "open",
+      "score": 1286.863453205399,
+      "ci": 8.7387,
+      "votes": 4852
+    },
+    {
+      "rank": 266,
+      "model": "gemini-advanced-0514",
+      "model_display": "Gemini Advanced (0514)",
+      "vendor": "google",
+      "license": "proprietary",
+      "score": 1286.0803139603233,
+      "ci": 7.8495,
+      "votes": 13201
+    },
+    {
+      "rank": 267,
+      "model": "gpt-5-nano-high",
+      "model_display": "GPT-5 nano (High)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1283.911547670743,
+      "ci": 14.1037,
+      "votes": 1722
+    },
+    {
+      "rank": 268,
+      "model": "nvidia-nemotron-3-nano-30b-a3b-bf16",
+      "model_display": "NVIDIA-Nemotron-3-Nano-30B-A3B (BF16)",
+      "vendor": "nvidia",
+      "license": "open",
+      "score": 1283.570027377578,
+      "ci": 10.1928,
+      "votes": 3546
+    },
+    {
+      "rank": 269,
+      "model": "deepseek-v2-5-1210",
+      "model_display": "DeepSeek-V2.5 (1210)",
+      "vendor": "deepseek",
+      "license": "open",
+      "score": 1282.9418172992387,
+      "ci": 13.3122,
+      "votes": 1930
+    },
+    {
+      "rank": 270,
+      "model": "gpt-4o-mini-2024-07-18",
+      "model_display": "GPT-4o mini (2024-07-18)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1281.8573727215767,
+      "ci": 5.6052,
+      "votes": 18532
+    },
+    {
+      "rank": 271,
+      "model": "nvidia-nemotron-3-5-lightning-30b-a3b-nvfp4",
+      "model_display": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B (NVFP4)",
+      "vendor": "nvidia",
+      "license": "open",
+      "score": 1281.7222627251035,
+      "ci": 8.6703,
+      "votes": 6835
+    },
+    {
+      "rank": 272,
+      "model": "inkling-2-mini",
+      "model_display": "Inkling 2 Mini",
+      "vendor": "thinky",
+      "license": "open",
+      "score": 1280.7662308438566,
+      "ci": 12.1522,
+      "votes": 3604
+    },
+    {
+      "rank": 273,
+      "model": "claude-3-5-sonnet-20240620",
+      "model_display": "Claude 3.5 Sonnet (20240620)",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1279.9292595077225,
+      "ci": 6.1024,
+      "votes": 21916
+    },
+    {
+      "rank": 274,
+      "model": "o1-mini",
+      "model_display": "o1-mini",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1279.829286302295,
+      "ci": 6.0857,
+      "votes": 14272
+    },
+    {
+      "rank": 275,
+      "model": "gpt-4-turbo-2024-04-09",
+      "model_display": "GPT-4 Turbo (2024-04-09)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1278.5627239496462,
+      "ci": 6.4215,
+      "votes": 24529
+    },
+    {
+      "rank": 276,
+      "model": "glm-4-plus",
+      "model_display": "GLM-4-Plus",
+      "vendor": "zai",
+      "license": "proprietary",
+      "score": 1278.4765863320627,
+      "ci": 8.2777,
+      "votes": 7164
+    },
+    {
+      "rank": 277,
+      "model": "llama-4-maverick-17b-128e-instruct",
+      "model_display": "Llama 4 Maverick 17B 128E Instruct",
+      "vendor": "meta",
+      "license": "open",
+      "score": 1277.361588695472,
+      "ci": 6.9111,
+      "votes": 8705
+    },
+    {
+      "rank": 278,
+      "model": "yi-lightning",
+      "model_display": "Yi Lightning",
+      "vendor": "zeroone-ai",
+      "license": "proprietary",
+      "score": 1276.187073910786,
+      "ci": 8.1965,
+      "votes": 7632
+    },
+    {
+      "rank": 279,
+      "model": "olmo-3-1-32b-instruct",
+      "model_display": "Olmo 3.1 32B Instruct",
+      "vendor": "allenai",
+      "license": "open",
+      "score": 1275.0706535812853,
+      "ci": 11.7738,
+      "votes": 2633
+    },
+    {
+      "rank": 280,
+      "model": "llama-3-1-405b-instruct-fp8",
+      "model_display": "Llama 3.1 405B Instruct (FP8)",
+      "vendor": "meta",
+      "license": "open",
+      "score": 1274.072114700985,
+      "ci": 6.1672,
+      "votes": 15999
+    },
+    {
+      "rank": 281,
+      "model": "qwen2-5-plus-1127",
+      "model_display": "Qwen2.5-Plus (1127)",
+      "vendor": "alibaba",
+      "license": "proprietary",
+      "score": 1273.3369369711604,
+      "ci": 10.9064,
+      "votes": 2823
+    },
+    {
+      "rank": 282,
+      "model": "hunyuan-large-2025-02-10",
+      "model_display": "Hunyuan Large (2025-02-10)",
+      "vendor": "tencent",
+      "license": "proprietary",
+      "score": 1270.8850713594984,
+      "ci": 18.6898,
+      "votes": 890
+    },
+    {
+      "rank": 283,
+      "model": "llama-3-1-405b-instruct-bf16",
+      "model_display": "Llama 3.1 405B Instruct (BF16)",
+      "vendor": "meta",
+      "license": "open",
+      "score": 1270.4136770654156,
+      "ci": 6.1489,
+      "votes": 11150
+    },
+    {
+      "rank": 284,
+      "model": "qwen-max-0919",
+      "model_display": "Qwen-Max (0919)",
+      "vendor": "alibaba",
+      "license": "open",
+      "score": 1270.1238503083177,
+      "ci": 9.454,
+      "votes": 4631
+    },
+    {
+      "rank": 285,
+      "model": "claude-3-opus-20240229",
+      "model_display": "Claude 3 Opus (20240229)",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1268.494400124067,
+      "ci": 5.262,
+      "votes": 49929
+    },
+    {
+      "rank": 286,
+      "model": "llama-4-scout-17b-16e-instruct",
+      "model_display": "Llama 4 Scout 17B 16E Instruct",
+      "vendor": "meta",
+      "license": "open",
+      "score": 1268.2328265844408,
+      "ci": 7.726,
+      "votes": 6671
+    },
+    {
+      "rank": 287,
+      "model": "mistral-small-3-1-24b-instruct-2503",
+      "model_display": "Mistral Small 3.1 24B Instruct (2503)",
+      "vendor": "mistral",
+      "license": "open",
+      "score": 1268.2055963943574,
+      "ci": 7.4868,
+      "votes": 7035
+    },
+    {
+      "rank": 288,
+      "model": "olmo-3-32b-think",
+      "model_display": "Olmo 3 32B Think",
+      "vendor": "allenai",
+      "license": "open",
+      "score": 1267.7779172387545,
+      "ci": 16.6699,
+      "votes": 1313
+    },
+    {
+      "rank": 289,
+      "model": "granite-4-2-8b",
+      "model_display": "Granite 4.2 8B",
+      "vendor": "ibm",
+      "license": "open",
+      "score": 1267.7765207389755,
+      "ci": 22.9604,
+      "votes": 805
+    },
+    {
+      "rank": 290,
+      "model": "gpt-4-turbo-preview-1106",
+      "model_display": "GPT-4 Turbo Preview (1106)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1264.2631836489156,
+      "ci": 6.4943,
+      "votes": 24682
+    },
+    {
+      "rank": 291,
+      "model": "granite-4-1-8b",
+      "model_display": "Granite 4.1 8B",
+      "vendor": "ibm",
+      "license": "open",
+      "score": 1262.4275786759881,
+      "ci": 20.5686,
+      "votes": 974
+    },
+    {
+      "rank": 292,
+      "model": "grok-2-mini-2024-08-13",
+      "model_display": "Grok 2 mini (2024-08-13)",
+      "vendor": "xai",
+      "license": "proprietary",
+      "score": 1262.1170721485787,
+      "ci": 6.2117,
+      "votes": 14508
+    },
+    {
+      "rank": 293,
+      "model": "gpt-4-1-nano-2025-04-14",
+      "model_display": "GPT-4.1 nano (2025-04-14)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1260.8072192642342,
+      "ci": 14.168,
+      "votes": 1583
+    },
+    {
+      "rank": 294,
+      "model": "mistral-large-2411",
+      "model_display": "Mistral Large (2411)",
+      "vendor": "mistral",
+      "license": "open",
+      "score": 1260.359397462008,
+      "ci": 7.1579,
+      "votes": 7416
+    },
+    {
+      "rank": 295,
+      "model": "hunyuan-large-vision",
+      "model_display": "Hunyuan Large Vision",
+      "vendor": "tencent",
+      "license": "proprietary",
+      "score": 1259.3034473822202,
+      "ci": 18.2388,
+      "votes": 1076
+    },
+    {
+      "rank": 296,
+      "model": "mistral-large-2-2407",
+      "model_display": "Mistral Large 2 (2407)",
+      "vendor": "mistral",
+      "license": "open",
+      "score": 1257.7583383896033,
+      "ci": 6.8207,
+      "votes": 12224
+    },
+    {
+      "rank": 297,
+      "model": "gpt-4-turbo-preview-0125",
+      "model_display": "GPT-4 Turbo Preview (0125)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1257.0860298682278,
+      "ci": 6.6606,
+      "votes": 23492
+    },
+    {
+      "rank": 298,
+      "model": "hunyuan-standard-2025-02-10",
+      "model_display": "Hunyuan Standard (2025-02-10)",
+      "vendor": "tencent",
+      "license": "proprietary",
+      "score": 1256.962756060414,
+      "ci": 18.0654,
+      "votes": 937
+    },
+    {
+      "rank": 299,
+      "model": "magistral-medium-2506",
+      "model_display": "Magistral Medium (2506)",
+      "vendor": "mistral",
+      "license": "proprietary",
+      "score": 1256.8396451349267,
+      "ci": 12.4095,
+      "votes": 2377
+    },
+    {
+      "rank": 300,
+      "model": "claude-3-5-haiku-20241022",
+      "model_display": "Claude 3.5 Haiku (20241022)",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1256.2094934563386,
+      "ci": 5.1694,
+      "votes": 16781
+    },
+    {
+      "rank": 301,
+      "model": "llama-3-3-70b-instruct",
+      "model_display": "Llama 3.3 70B Instruct",
+      "vendor": "meta",
+      "license": "open",
+      "score": 1254.8368183330567,
+      "ci": 5.6126,
+      "votes": 13793
+    },
+    {
+      "rank": 302,
+      "model": "llama-3-1-tulu-3-70b",
+      "model_display": "Llama 3.1 Tulu 3 70B",
+      "vendor": "allenai",
+      "license": "open",
+      "score": 1254.1763429603038,
+      "ci": 19.1511,
+      "votes": 758
+    },
+    {
+      "rank": 303,
+      "model": "athene-v2-chat",
+      "model_display": "Athene V2 Chat",
+      "vendor": "nexusflow",
+      "license": "open",
+      "score": 1254.0204930949965,
+      "ci": 7.6212,
+      "votes": 6686
+    },
+    {
+      "rank": 304,
+      "model": "llama-3-1-nemotron-70b-instruct",
+      "model_display": "Llama 3.1 Nemotron 70B Instruct",
+      "vendor": "nvidia",
+      "license": "open",
+      "score": 1252.5080685220994,
+      "ci": 13.706,
+      "votes": 1828
+    },
+    {
+      "rank": 305,
+      "model": "gemini-1-5-flash-001",
+      "model_display": "Gemini 1.5 Flash (001)",
+      "vendor": "google",
+      "license": "proprietary",
+      "score": 1251.6903894999239,
+      "ci": 6.8663,
+      "votes": 16463
+    },
+    {
+      "rank": 306,
+      "model": "olmo-3-1-32b-think",
+      "model_display": "Olmo 3.1 32B Think",
+      "vendor": "allenai",
+      "license": "open",
+      "score": 1250.7659331429174,
+      "ci": 13.8871,
+      "votes": 1922
+    },
+    {
+      "rank": 307,
+      "model": "gemma-2-27b-it",
+      "model_display": "Gemma 2 27B IT",
+      "vendor": "google",
+      "license": "open",
+      "score": 1248.6121441363473,
+      "ci": 5.5215,
+      "votes": 20390
+    },
+    {
+      "rank": 308,
+      "model": "qwen2-5-72b-instruct",
+      "model_display": "Qwen2.5-72B-Instruct",
+      "vendor": "alibaba",
+      "license": "open",
+      "score": 1246.794329244469,
+      "ci": 6.7577,
+      "votes": 10827
+    },
+    {
+      "rank": 309,
+      "model": "deepseek-v2-5",
+      "model_display": "DeepSeek-V2.5",
+      "vendor": "deepseek",
+      "license": "open",
+      "score": 1246.7272021005178,
+      "ci": 8.1972,
+      "votes": 6613
+    },
+    {
+      "rank": 310,
+      "model": "amazon-nova-pro-1-0",
+      "model_display": "Amazon Nova Pro 1.0",
+      "vendor": "amazon",
+      "license": "proprietary",
+      "score": 1246.468552588943,
+      "ci": 7.407,
+      "votes": 6609
+    },
+    {
+      "rank": 311,
+      "model": "reka-core-20240904",
+      "model_display": "Reka Core (20240904)",
+      "vendor": "reka-ai",
+      "license": "proprietary",
+      "score": 1242.2861125179409,
+      "ci": 13.3372,
+      "votes": 1890
+    },
+    {
+      "rank": 312,
+      "model": "command-r-08-2024",
+      "model_display": "Command R+ (08-2024)",
+      "vendor": "cohere",
+      "license": "open",
+      "score": 1240.938921603267,
+      "ci": 11.2676,
+      "votes": 2672
+    },
+    {
+      "rank": 313,
+      "model": "athene-70b-0725",
+      "model_display": "Athene 70B (0725)",
+      "vendor": "nexusflow",
+      "license": "open",
+      "score": 1240.7159030192981,
+      "ci": 8.8598,
+      "votes": 5378
+    },
+    {
+      "rank": 314,
+      "model": "gpt-oss-20b",
+      "model_display": "gpt-oss-20b",
+      "vendor": "openai",
+      "license": "open",
+      "score": 1238.6290538232324,
+      "ci": 13.0124,
+      "votes": 2164
+    },
+    {
+      "rank": 315,
+      "model": "llama-3-1-70b-instruct",
+      "model_display": "Llama 3.1 70B Instruct",
+      "vendor": "meta",
+      "license": "open",
+      "score": 1235.5922257552763,
+      "ci": 6.2369,
+      "votes": 14962
+    },
+    {
+      "rank": 316,
+      "model": "mercury",
+      "model_display": "Mercury",
+      "vendor": "inception-ai",
+      "license": "proprietary",
+      "score": 1229.4107417509908,
+      "ci": 28.5698,
+      "votes": 461
+    },
+    {
+      "rank": 317,
+      "model": "jamba-1-5-large",
+      "model_display": "Jamba 1.5 Large",
+      "vendor": "ai21-labs",
+      "license": "open",
+      "score": 1227.5384982210182,
+      "ci": 12.5981,
+      "votes": 2350
+    },
+    {
+      "rank": 318,
+      "model": "gemini-1-5-flash-8b-001",
+      "model_display": "Gemini 1.5 Flash-8B (001)",
+      "vendor": "google",
+      "license": "proprietary",
+      "score": 1226.6383260055115,
+      "ci": 7.0763,
+      "votes": 9499
+    },
+    {
+      "rank": 319,
+      "model": "granite-4-0-h-small",
+      "model_display": "Granite-4.0-H-Small",
+      "vendor": "ibm",
+      "license": "open",
+      "score": 1226.567746156,
+      "ci": 17.7702,
+      "votes": 1188
+    },
+    {
+      "rank": 320,
+      "model": "gemma-2-9b-it-simpo",
+      "model_display": "Gemma 2 9B IT SimPO",
+      "vendor": "princeton",
+      "license": "open",
+      "score": 1225.772588021249,
+      "ci": 11.6215,
+      "votes": 2801
+    },
+    {
+      "rank": 321,
+      "model": "nemotron-4-340b-instruct",
+      "model_display": "Nemotron-4 340B Instruct",
+      "vendor": "nvidia",
+      "license": "open",
+      "score": 1223.2437108401093,
+      "ci": 9.3388,
+      "votes": 5386
+    },
+    {
+      "rank": 322,
+      "model": "aya-expanse-32b",
+      "model_display": "Aya Expanse 32B",
+      "vendor": "cohere",
+      "license": "open",
+      "score": 1222.0525982858467,
+      "ci": 7.7721,
+      "votes": 7297
+    },
+    {
+      "rank": 323,
+      "model": "llama-3-1-nemotron-51b-instruct",
+      "model_display": "Llama 3.1 Nemotron 51B Instruct",
+      "vendor": "nvidia",
+      "license": "open",
+      "score": 1219.7902661212272,
+      "ci": 18.0404,
+      "votes": 1007
+    },
+    {
+      "rank": 324,
+      "model": "gemma-2-9b-it",
+      "model_display": "Gemma 2 9B IT",
+      "vendor": "google",
+      "license": "open",
+      "score": 1218.8830383269185,
+      "ci": 6.0252,
+      "votes": 14640
+    },
+    {
+      "rank": 325,
+      "model": "gpt-4-0314",
+      "model_display": "GPT-4 (0314)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1218.5955962216394,
+      "ci": 8.294,
+      "votes": 12861
+    },
+    {
+      "rank": 326,
+      "model": "command-r",
+      "model_display": "Command R+",
+      "vendor": "cohere",
+      "license": "open",
+      "score": 1218.5876351093561,
+      "ci": 7.0899,
+      "votes": 19567
+    },
+    {
+      "rank": 327,
+      "model": "claude-3-sonnet-20240229",
+      "model_display": "Claude 3 Sonnet (20240229)",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1217.6045349284605,
+      "ci": 6.5858,
+      "votes": 27297
+    },
+    {
+      "rank": 328,
+      "model": "reka-flash-20240904",
+      "model_display": "Reka Flash (20240904)",
+      "vendor": "reka-ai",
+      "license": "proprietary",
+      "score": 1216.9713698781788,
+      "ci": 12.9569,
+      "votes": 1950
+    },
+    {
+      "rank": 329,
+      "model": "granite-4-2-3b",
+      "model_display": "Granite 4.2 3B",
+      "vendor": "ibm",
+      "license": "open",
+      "score": 1215.3048125614982,
+      "ci": 24.6173,
+      "votes": 800
+    },
+    {
+      "rank": 330,
+      "model": "gpt-4-0613",
+      "model_display": "GPT-4 (0613)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1213.8567037796495,
+      "ci": 6.8338,
+      "votes": 22099
+    },
+    {
+      "rank": 331,
+      "model": "mistral-small-24b-instruct-2501",
+      "model_display": "Mistral Small 24B Instruct (2501)",
+      "vendor": "mistral",
+      "license": "open",
+      "score": 1213.8410720700447,
+      "ci": 9.446,
+      "votes": 3942
+    },
+    {
+      "rank": 332,
+      "model": "amazon-nova-lite-1-0",
+      "model_display": "Amazon Nova Lite 1.0",
+      "vendor": "amazon",
+      "license": "proprietary",
+      "score": 1211.048378086838,
+      "ci": 8.3555,
+      "votes": 5254
+    },
+    {
+      "rank": 333,
+      "model": "glm-4-0520",
+      "model_display": "GLM-4 (0520)",
+      "vendor": "zai",
+      "license": "proprietary",
+      "score": 1210.4329694451233,
+      "ci": 11.9192,
+      "votes": 2609
+    },
+    {
+      "rank": 334,
+      "model": "llama-3-70b-instruct",
+      "model_display": "Llama 3 70B Instruct",
+      "vendor": "meta",
+      "license": "open",
+      "score": 1205.9592052707883,
+      "ci": 6.314,
+      "votes": 37706
+    },
+    {
+      "rank": 335,
+      "model": "olmo-2-32b-instruct-0325",
+      "model_display": "OLMo 2 32B Instruct (0325)",
+      "vendor": "allenai",
+      "license": "open",
+      "score": 1203.5656881341056,
+      "ci": 19.3433,
+      "votes": 872
+    },
+    {
+      "rank": 336,
+      "model": "qwen2-72b-instruct",
+      "model_display": "Qwen2-72B-Instruct",
+      "vendor": "alibaba",
+      "license": "open",
+      "score": 1201.5551039834675,
+      "ci": 7.8118,
+      "votes": 9976
+    },
+    {
+      "rank": 337,
+      "model": "phi-4",
+      "model_display": "Phi-4",
+      "vendor": "microsoft",
+      "license": "open",
+      "score": 1197.773857150385,
+      "ci": 7.7445,
+      "votes": 6470
+    },
+    {
+      "rank": 338,
+      "model": "claude-3-haiku-20240307",
+      "model_display": "Claude 3 Haiku (20240307)",
+      "vendor": "anthropic",
+      "license": "proprietary",
+      "score": 1193.7969194159223,
+      "ci": 6.2559,
+      "votes": 29876
+    },
+    {
+      "rank": 339,
+      "model": "command-r-08-2024",
+      "model_display": "Command R (08-2024)",
+      "vendor": "cohere",
+      "license": "open",
+      "score": 1192.951153814272,
+      "ci": 11.5711,
+      "votes": 2597
+    },
+    {
+      "rank": 340,
+      "model": "amazon-nova-micro-1-0",
+      "model_display": "Amazon Nova Micro 1.0",
+      "vendor": "amazon",
+      "license": "proprietary",
+      "score": 1192.167520621236,
+      "ci": 8.4141,
+      "votes": 5246
+    },
+    {
+      "rank": 341,
+      "model": "qwen2-5-coder-32b-instruct",
+      "model_display": "Qwen2.5-Coder-32B-Instruct",
+      "vendor": "alibaba",
+      "license": "open",
+      "score": 1190.9388182484045,
+      "ci": 14.5862,
+      "votes": 1540
+    },
+    {
+      "rank": 342,
+      "model": "aya-expanse-8b",
+      "model_display": "Aya Expanse 8B",
+      "vendor": "cohere",
+      "license": "open",
+      "score": 1185.3777864758574,
+      "ci": 11.1893,
+      "votes": 2746
+    },
+    {
+      "rank": 343,
+      "model": "ministral-8b-2410",
+      "model_display": "Ministral 8B (2410)",
+      "vendor": "mistral",
+      "license": "open",
+      "score": 1180.4716908337407,
+      "ci": 15.423,
+      "votes": 1350
+    },
+    {
+      "rank": 344,
+      "model": "mistral-large-2402",
+      "model_display": "Mistral Large (2402)",
+      "vendor": "mistral",
+      "license": "proprietary",
+      "score": 1179.6382811039566,
+      "ci": 7.6429,
+      "votes": 15192
+    },
+    {
+      "rank": 345,
+      "model": "llama-3-1-tulu-3-8b",
+      "model_display": "Llama 3.1 Tulu 3 8B",
+      "vendor": "allenai",
+      "license": "open",
+      "score": 1177.4640541546662,
+      "ci": 19.2938,
+      "votes": 816
+    },
+    {
+      "rank": 346,
+      "model": "hunyuan-standard-256k",
+      "model_display": "Hunyuan Standard 256K",
+      "vendor": "tencent",
+      "license": "proprietary",
+      "score": 1173.2588107076415,
+      "ci": 20.5517,
+      "votes": 752
+    },
+    {
+      "rank": 347,
+      "model": "mistral-medium",
+      "model_display": "Mistral Medium",
+      "vendor": "mistral",
+      "license": "proprietary",
+      "score": 1171.9212537205303,
+      "ci": 9.2987,
+      "votes": 8402
+    },
+    {
+      "rank": 348,
+      "model": "qwen1-5-110b-chat",
+      "model_display": "Qwen1.5-110B-Chat",
+      "vendor": "alibaba",
+      "license": "open",
+      "score": 1170.3856421928392,
+      "ci": 9.4304,
+      "votes": 6502
+    },
+    {
+      "rank": 349,
+      "model": "deepseek-coder-v2",
+      "model_display": "DeepSeek-Coder-V2",
+      "vendor": "deepseek",
+      "license": "open",
+      "score": 1170.167620811489,
+      "ci": 10.7887,
+      "votes": 3882
+    },
+    {
+      "rank": 350,
+      "model": "jamba-1-5-mini",
+      "model_display": "Jamba 1.5 Mini",
+      "vendor": "ai21-labs",
+      "license": "open",
+      "score": 1165.2655405984024,
+      "ci": 12.4573,
+      "votes": 2361
+    },
+    {
+      "rank": 351,
+      "model": "llama-3-1-8b-instruct",
+      "model_display": "Llama 3.1 8B Instruct",
+      "vendor": "meta",
+      "license": "open",
+      "score": 1161.952347500746,
+      "ci": 6.5994,
+      "votes": 13505
+    },
+    {
+      "rank": 352,
+      "model": "command-r",
+      "model_display": "Command R",
+      "vendor": "cohere",
+      "license": "open",
+      "score": 1161.5602856769005,
+      "ci": 7.7929,
+      "votes": 13537
+    },
+    {
+      "rank": 353,
+      "model": "mixtral-8x22b-instruct-v0-1",
+      "model_display": "Mixtral 8x22B Instruct v0.1",
+      "vendor": "mistral",
+      "license": "open",
+      "score": 1160.9269463138537,
+      "ci": 7.5654,
+      "votes": 12808
+    },
+    {
+      "rank": 354,
+      "model": "reka-flash-21b-online-20240226",
+      "model_display": "Reka Flash 21B (Online, 20240226)",
+      "vendor": "reka-ai",
+      "license": "proprietary",
+      "score": 1160.183632041575,
+      "ci": 12.0112,
+      "votes": 3632
+    },
+    {
+      "rank": 355,
+      "model": "qwen1-5-72b-chat",
+      "model_display": "Qwen1.5-72B-Chat",
+      "vendor": "alibaba",
+      "license": "open",
+      "score": 1159.0178663520348,
+      "ci": 8.4699,
+      "votes": 9492
+    },
+    {
+      "rank": 356,
+      "model": "gemma-2-2b-it",
+      "model_display": "Gemma 2 2B IT",
+      "vendor": "google",
+      "license": "open",
+      "score": 1157.0040603501038,
+      "ci": 6.4788,
+      "votes": 12543
+    },
+    {
+      "rank": 357,
+      "model": "reka-flash-21b-20240226",
+      "model_display": "Reka Flash 21B (20240226)",
+      "vendor": "reka-ai",
+      "license": "proprietary",
+      "score": 1152.1054226931765,
+      "ci": 9.8752,
+      "votes": 5831
+    },
+    {
+      "rank": 358,
+      "model": "llama-3-8b-instruct",
+      "model_display": "Llama 3 8B Instruct",
+      "vendor": "meta",
+      "license": "open",
+      "score": 1147.6825450126294,
+      "ci": 6.6416,
+      "votes": 25481
+    },
+    {
+      "rank": 359,
+      "model": "wizardlm-70b",
+      "model_display": "WizardLM 70B",
+      "vendor": "microsoft",
+      "license": "open",
+      "score": 1144.4583882478087,
+      "ci": 14.6529,
+      "votes": 2313
+    },
+    {
+      "rank": 360,
+      "model": "yi-1-5-34b-chat",
+      "model_display": "Yi 1.5 34B Chat",
+      "vendor": "zeroone-ai",
+      "license": "open",
+      "score": 1144.007343167237,
+      "ci": 8.8029,
+      "votes": 6540
+    },
+    {
+      "rank": 361,
+      "model": "gemini-pro-dev-api",
+      "model_display": "Gemini Pro (Dev API)",
+      "vendor": "google",
+      "license": "proprietary",
+      "score": 1143.8478306628022,
+      "ci": 11.7889,
+      "votes": 4634
+    },
+    {
+      "rank": 362,
+      "model": "qwq-32b-preview",
+      "model_display": "QwQ-32B-Preview",
+      "vendor": "alibaba",
+      "license": "open",
+      "score": 1139.3156146386807,
+      "ci": 20.537,
+      "votes": 855
+    },
+    {
+      "rank": 363,
+      "model": "zephyr-orpo-141b-a35b-v0-1",
+      "model_display": "Zephyr ORPO 141B A35B v0.1",
+      "vendor": "huggingface",
+      "license": "open",
+      "score": 1139.0177920372078,
+      "ci": 17.8004,
+      "votes": 1129
+    },
+    {
+      "rank": 364,
+      "model": "gpt-3-5-turbo-0125",
+      "model_display": "GPT-3.5 Turbo (0125)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1138.888796477381,
+      "ci": 7.332,
+      "votes": 16149
+    },
+    {
+      "rank": 365,
+      "model": "granite-3-1-8b-instruct",
+      "model_display": "Granite 3.1 8B Instruct",
+      "vendor": "ibm",
+      "license": "open",
+      "score": 1138.4191394365291,
+      "ci": 20.1259,
+      "votes": 837
+    },
+    {
+      "rank": 366,
+      "model": "internlm2-5-20b-chat",
+      "model_display": "InternLM2.5 20B Chat",
+      "vendor": "internlm",
+      "license": "open",
+      "score": 1135.8366796720186,
+      "ci": 12.0782,
+      "votes": 2757
+    },
+    {
+      "rank": 367,
+      "model": "gemini-pro",
+      "model_display": "Gemini Pro",
+      "vendor": "google",
+      "license": "proprietary",
+      "score": 1126.7011470663974,
+      "ci": 18.7037,
+      "votes": 1319
+    },
+    {
+      "rank": 368,
+      "model": "phi-3-medium-4k-instruct",
+      "model_display": "Phi-3 Medium 4K Instruct",
+      "vendor": "microsoft",
+      "license": "open",
+      "score": 1126.2712994574226,
+      "ci": 8.5949,
+      "votes": 6655
+    },
+    {
+      "rank": 369,
+      "model": "tulu-2-dpo-70b",
+      "model_display": "Tulu 2 DPO 70B",
+      "vendor": "allenai-uw",
+      "license": "open",
+      "score": 1123.2222578699768,
+      "ci": 16.6475,
+      "votes": 1547
+    },
+    {
+      "rank": 370,
+      "model": "mixtral-8x7b-instruct-v0-1",
+      "model_display": "Mixtral 8x7B Instruct v0.1",
+      "vendor": "mistral",
+      "license": "open",
+      "score": 1122.7516063217972,
+      "ci": 7.253,
+      "votes": 17942
+    },
+    {
+      "rank": 371,
+      "model": "dbrx-instruct-preview",
+      "model_display": "DBRX Instruct Preview",
+      "vendor": "databricks",
+      "license": "open",
+      "score": 1121.3797667697236,
+      "ci": 9.739,
+      "votes": 7999
+    },
+    {
+      "rank": 372,
+      "model": "vicuna-33b",
+      "model_display": "Vicuna 33B",
+      "vendor": "lmsys",
+      "license": "open",
+      "score": 1118.6857707034728,
+      "ci": 10.0468,
+      "votes": 5627
+    },
+    {
+      "rank": 373,
+      "model": "qwen1-5-32b-chat",
+      "model_display": "Qwen1.5-32B-Chat",
+      "vendor": "alibaba",
+      "license": "open",
+      "score": 1118.0495870040058,
+      "ci": 10.2095,
+      "votes": 5401
+    },
+    {
+      "rank": 374,
+      "model": "openchat-3-5",
+      "model_display": "OpenChat 3.5",
+      "vendor": "openchat",
+      "license": "open",
+      "score": 1116.7053035288025,
+      "ci": 15.5467,
+      "votes": 1995
+    },
+    {
+      "rank": 375,
+      "model": "yi-34b-chat",
+      "model_display": "Yi 34B Chat",
+      "vendor": "zeroone-ai",
+      "license": "open",
+      "score": 1116.4938927044698,
+      "ci": 11.3155,
+      "votes": 3702
+    },
+    {
+      "rank": 376,
+      "model": "qwen1-5-14b-chat",
+      "model_display": "Qwen1.5-14B-Chat",
+      "vendor": "alibaba",
+      "license": "open",
+      "score": 1112.2335884411577,
+      "ci": 11.2697,
+      "votes": 4502
+    },
+    {
+      "rank": 377,
+      "model": "starling-lm-7b-beta",
+      "model_display": "Starling LM 7B Beta",
+      "vendor": "nexusflow",
+      "license": "open",
+      "score": 1111.051962787663,
+      "ci": 12.0433,
+      "votes": 4016
+    },
+    {
+      "rank": 378,
+      "model": "deepseek-llm-67b-chat",
+      "model_display": "DeepSeek LLM 67B Chat",
+      "vendor": "deepseek",
+      "license": "open",
+      "score": 1110.5472782631712,
+      "ci": 18.6974,
+      "votes": 1142
+    },
+    {
+      "rank": 379,
+      "model": "openchat-3-5-0106",
+      "model_display": "OpenChat 3.5 (0106)",
+      "vendor": "openchat",
+      "license": "open",
+      "score": 1105.0698311354824,
+      "ci": 12.2398,
+      "votes": 3121
+    },
+    {
+      "rank": 380,
+      "model": "falcon-180b-chat",
+      "model_display": "Falcon 180B Chat",
+      "vendor": "tii",
+      "license": "open",
+      "score": 1104.9615666739069,
+      "ci": 31.7193,
+      "votes": 342
+    },
+    {
+      "rank": 381,
+      "model": "nous-hermes-2-mixtral-8x7b-dpo",
+      "model_display": "Nous Hermes 2 Mixtral 8x7B DPO",
+      "vendor": "nousresearch",
+      "license": "open",
+      "score": 1104.9329057323994,
+      "ci": 19.7864,
+      "votes": 858
+    },
+    {
+      "rank": 382,
+      "model": "snowflake-arctic-instruct",
+      "model_display": "Snowflake Arctic Instruct",
+      "vendor": "snowflake",
+      "license": "open",
+      "score": 1100.7628514302985,
+      "ci": 9.9883,
+      "votes": 7241
+    },
+    {
+      "rank": 383,
+      "model": "starling-lm-7b-alpha",
+      "model_display": "Starling LM 7B Alpha",
+      "vendor": "uc-berkeley",
+      "license": "open",
+      "score": 1098.1964805560701,
+      "ci": 12.9713,
+      "votes": 2509
+    },
+    {
+      "rank": 384,
+      "model": "wizardlm-13b",
+      "model_display": "WizardLM 13B",
+      "vendor": "microsoft",
+      "license": "open",
+      "score": 1098.1083080976032,
+      "ci": 15.2974,
+      "votes": 1814
+    },
+    {
+      "rank": 385,
+      "model": "openhermes-2-5-mistral-7b",
+      "model_display": "OpenHermes 2.5 Mistral 7B",
+      "vendor": "nousresearch",
+      "license": "open",
+      "score": 1095.8494564640457,
+      "ci": 18.305,
+      "votes": 1136
+    },
+    {
+      "rank": 386,
+      "model": "llama-3-2-3b-instruct",
+      "model_display": "Llama 3.2 3B Instruct",
+      "vendor": "meta",
+      "license": "open",
+      "score": 1095.4553603711995,
+      "ci": 13.7764,
+      "votes": 2118
+    },
+    {
+      "rank": 387,
+      "model": "llama-2-70b-steerlm-chat",
+      "model_display": "Llama 2 70B SteerLM Chat",
+      "vendor": "nvidia",
+      "license": "open",
+      "score": 1094.266201881971,
+      "ci": 21.2932,
+      "votes": 836
+    },
+    {
+      "rank": 388,
+      "model": "phi-3-small-8k-instruct",
+      "model_display": "Phi-3 Small 8K Instruct",
+      "vendor": "microsoft",
+      "license": "open",
+      "score": 1093.6000574026941,
+      "ci": 9.9958,
+      "votes": 4639
+    },
+    {
+      "rank": 389,
+      "model": "llama-2-70b-chat",
+      "model_display": "Llama 2 70B Chat",
+      "vendor": "meta",
+      "license": "open",
+      "score": 1092.5811987380514,
+      "ci": 8.6066,
+      "votes": 9591
+    },
+    {
+      "rank": 390,
+      "model": "granite-3-1-2b-instruct",
+      "model_display": "Granite 3.1 2B Instruct",
+      "vendor": "ibm",
+      "license": "open",
+      "score": 1091.9553818615293,
+      "ci": 20.7694,
+      "votes": 850
+    },
+    {
+      "rank": 391,
+      "model": "gpt-3-5-turbo-1106",
+      "model_display": "GPT-3.5 Turbo (1106)",
+      "vendor": "openai",
+      "license": "proprietary",
+      "score": 1090.8590706075474,
+      "ci": 13.4893,
+      "votes": 3932
+    },
+    {
+      "rank": 392,
+      "model": "solar-10-7b-instruct-v1-0",
+      "model_display": "SOLAR 10.7B Instruct v1.0",
+      "vendor": "upstage",
+      "license": "open",
+      "score": 1087.7239367751533,
+      "ci": 20.9529,
+      "votes": 894
+    },
+    {
+      "rank": 393,
+      "model": "dolphin-2-2-1-mistral-7b",
+      "model_display": "Dolphin 2.2.1 Mistral 7B",
+      "vendor": "cognitive-computations",
+      "license": "open",
+      "score": 1085.8318325541188,
+      "ci": 28.3157,
+      "votes": 382
+    },
+    {
+      "rank": 394,
+      "model": "zephyr-7b-beta",
+      "model_display": "Zephyr 7B Beta",
+      "vendor": "huggingface",
+      "license": "open",
+      "score": 1085.6094235738958,
+      "ci": 13.9275,
+      "votes": 2691
+    },
+    {
+      "rank": 395,
+      "model": "zephyr-7b-alpha",
+      "model_display": "Zephyr 7B Alpha",
+      "vendor": "huggingface",
+      "license": "open",
+      "score": 1081.4954078204196,
+      "ci": 25.1862,
+      "votes": 569
+    },
+    {
+      "rank": 396,
+      "model": "mpt-30b-chat",
+      "model_display": "MPT 30B Chat",
+      "vendor": "mosaicml",
+      "license": "open",
+      "score": 1079.1870183672243,
+      "ci": 22.4989,
+      "votes": 647
+    },
+    {
+      "rank": 397,
+      "model": "vicuna-13b",
+      "model_display": "Vicuna 13B",
+      "vendor": "lmsys",
+      "license": "open",
+      "score": 1078.7779611332671,
+      "ci": 10.6208,
+      "votes": 4672
+    },
+    {
+      "rank": 398,
+      "model": "granite-3-0-8b-instruct",
+      "model_display": "Granite 3.0 8B Instruct",
+      "vendor": "ibm",
+      "license": "open",
+      "score": 1078.2924147917463,
+      "ci": 15.19,
+      "votes": 1751
+    },
+    {
+      "rank": 399,
+      "model": "gemma-1-1-7b-it",
+      "model_display": "Gemma 1.1 7B IT",
+      "vendor": "google",
+      "license": "open",
+      "score": 1073.001931388001,
+      "ci": 9.2501,
+      "votes": 6034
+    },
+    {
+      "rank": 400,
+      "model": "mistral-7b-instruct-v0-2",
+      "model_display": "Mistral 7B Instruct v0.2",
+      "vendor": "mistral",
+      "license": "open",
+      "score": 1072.9165853140037,
+      "ci": 10.4648,
+      "votes": 4703
+    },
+    {
+      "rank": 401,
+      "model": "guanaco-33b",
+      "model_display": "Guanaco 33B",
+      "vendor": "uw",
+      "license": "open",
+      "score": 1066.1648315806863,
+      "ci": 22.6818,
+      "votes": 714
+    },
+    {
+      "rank": 402,
+      "model": "qwen1-5-7b-chat",
+      "model_display": "Qwen1.5-7B-Chat",
+      "vendor": "alibaba",
+      "license": "open",
+      "score": 1064.2556492583929,
+      "ci": 17.6977,
+      "votes": 1093
+    },
+    {
+      "rank": 403,
+      "model": "llama-2-13b-chat",
+      "model_display": "Llama 2 13B Chat",
+      "vendor": "meta",
+      "license": "open",
+      "score": 1061.3889025336057,
+      "ci": 10.6446,
+      "votes": 4785
+    },
+    {
+      "rank": 404,
+      "model": "phi-3-mini-4k-instruct-june-2024",
+      "model_display": "Phi-3 Mini 4K Instruct (June 2024)",
+      "vendor": "microsoft",
+      "license": "open",
+      "score": 1056.5574491123712,
+      "ci": 11.2037,
+      "votes": 3382
+    },
+    {
+      "rank": 405,
+      "model": "phi-3-mini-4k-instruct",
+      "model_display": "Phi-3 Mini 4K Instruct",
+      "vendor": "microsoft",
+      "license": "open",
+      "score": 1054.2666570272036,
+      "ci": 10.2844,
+      "votes": 5207
+    },
+    {
+      "rank": 406,
+      "model": "granite-3-0-2b-instruct",
+      "model_display": "Granite 3.0 2B Instruct",
+      "vendor": "ibm",
+      "license": "open",
+      "score": 1050.4481797765181,
+      "ci": 15.105,
+      "votes": 1820
+    },
+    {
+      "rank": 407,
+      "model": "qwen-14b-chat",
+      "model_display": "Qwen-14B-Chat",
+      "vendor": "alibaba",
+      "license": "open",
+      "score": 1049.7917079069741,
+      "ci": 18.0452,
+      "votes": 1230
+    },
+    {
+      "rank": 408,
+      "model": "vicuna-7b",
+      "model_display": "Vicuna 7B",
+      "vendor": "lmsys",
+      "license": "open",
+      "score": 1048.458318687829,
+      "ci": 14.9576,
+      "votes": 1783
+    },
+    {
+      "rank": 409,
+      "model": "code-llama-34b-instruct",
+      "model_display": "Code Llama 34B Instruct",
+      "vendor": "meta",
+      "license": "open",
+      "score": 1048.182398961899,
+      "ci": 14.4813,
+      "votes": 2003
+    },
+    {
+      "rank": 410,
+      "model": "phi-3-mini-128k-instruct",
+      "model_display": "Phi-3 Mini 128K Instruct",
+      "vendor": "microsoft",
+      "license": "open",
+      "score": 1040.2032325762564,
+      "ci": 11.641,
+      "votes": 4627
+    },
+    {
+      "rank": 411,
+      "model": "llama-2-7b-chat",
+      "model_display": "Llama 2 7B Chat",
+      "vendor": "meta",
+      "license": "open",
+      "score": 1036.9762287889391,
+      "ci": 11.4564,
+      "votes": 3454
+    },
+    {
+      "rank": 412,
+      "model": "stripedhyena-nous-7b",
+      "model_display": "StripedHyena Nous 7B",
+      "vendor": "together-ai",
+      "license": "open",
+      "score": 1034.550503161724,
+      "ci": 17.8006,
+      "votes": 1271
+    },
+    {
+      "rank": 413,
+      "model": "gemma-7b-it",
+      "model_display": "Gemma 7B IT",
+      "vendor": "google",
+      "license": "open",
+      "score": 1033.6673722739963,
+      "ci": 14.541,
+      "votes": 2191
+    },
+    {
+      "rank": 414,
+      "model": "mistral-7b-instruct",
+      "model_display": "Mistral 7B Instruct",
+      "vendor": "mistral",
+      "license": "open",
+      "score": 1030.2237817707598,
+      "ci": 15.0244,
+      "votes": 2336
+    },
+    {
+      "rank": 415,
+      "model": "llama-3-2-1b-instruct",
+      "model_display": "Llama 3.2 1B Instruct",
+      "vendor": "meta",
+      "license": "open",
+      "score": 1029.6302471798456,
+      "ci": 14.6829,
+      "votes": 2047
+    },
+    {
+      "rank": 416,
+      "model": "smollm2-1-7b-instruct",
+      "model_display": "SmolLM2 1.7B Instruct",
+      "vendor": "huggingface",
+      "license": "open",
+      "score": 1024.4040477131114,
+      "ci": 26.0394,
+      "votes": 627
+    },
+    {
+      "rank": 417,
+      "model": "code-llama-70b-instruct",
+      "model_display": "Code Llama 70B Instruct",
+      "vendor": "meta",
+      "license": "open",
+      "score": 1014.6594254310721,
+      "ci": 36.3568,
+      "votes": 262
+    },
+    {
+      "rank": 418,
+      "model": "palm-2",
+      "model_display": "PaLM 2",
+      "vendor": "google",
+      "license": "proprietary",
+      "score": 1006.7005332472454,
+      "ci": 14.9907,
+      "votes": 2155
+    },
+    {
+      "rank": 419,
+      "model": "gemma-1-1-2b-it",
+      "model_display": "Gemma 1.1 2B IT",
+      "vendor": "google",
+      "license": "open",
+      "score": 1005.8982275134069,
+      "ci": 13.0704,
+      "votes": 2596
+    },
+    {
+      "rank": 420,
+      "model": "olmo-7b-instruct",
+      "model_display": "OLMo 7B Instruct",
+      "vendor": "allenai",
+      "license": "open",
+      "score": 1003.0176884535481,
+      "ci": 17.7897,
+      "votes": 1511
+    },
+    {
+      "rank": 421,
+      "model": "qwen1-5-4b-chat",
+      "model_display": "Qwen1.5-4B-Chat",
+      "vendor": "alibaba",
+      "license": "open",
+      "score": 1000.7261865524199,
+      "ci": 14.7637,
+      "votes": 1895
+    },
+    {
+      "rank": 422,
+      "model": "koala-13b",
+      "model_display": "Koala 13B",
+      "vendor": "uc-berkeley",
+      "license": "open",
+      "score": 979.2929763498819,
+      "ci": 17.556,
+      "votes": 1515
+    },
+    {
+      "rank": 423,
+      "model": "gemma-2b-it",
+      "model_display": "Gemma 2B IT",
+      "vendor": "google",
+      "license": "open",
+      "score": 978.1677625293612,
+      "ci": 18.4813,
+      "votes": 1152
+    },
+    {
+      "rank": 424,
+      "model": "gpt4all-13b-snoozy",
+      "model_display": "GPT4All 13B Snoozy",
+      "vendor": "nomic-ai",
+      "license": "open",
+      "score": 972.9893126344011,
+      "ci": 31.2866,
+      "votes": 347
+    },
+    {
+      "rank": 425,
+      "model": "mpt-7b-chat",
+      "model_display": "MPT 7B Chat",
+      "vendor": "mosaicml",
+      "license": "open",
+      "score": 972.67655528655,
+      "ci": 20.342,
+      "votes": 892
+    },
+    {
+      "rank": 426,
+      "model": "chatglm3-6b",
+      "model_display": "ChatGLM3 6B",
+      "vendor": "tsinghua",
+      "license": "open",
+      "score": 972.4192178471583,
+      "ci": 20.1123,
+      "votes": 1108
+    },
+    {
+      "rank": 427,
+      "model": "alpaca-13b",
+      "model_display": "Alpaca 13B",
+      "vendor": "stanford",
+      "license": "open",
+      "score": 968.0726076715173,
+      "ci": 19.1889,
+      "votes": 1217
+    },
+    {
+      "rank": 428,
+      "model": "chatglm2-6b",
+      "model_display": "ChatGLM2 6B",
+      "vendor": "tsinghua",
+      "license": "open",
+      "score": 952.5607536280654,
+      "ci": 22.4632,
+      "votes": 775
+    },
+    {
+      "rank": 429,
+      "model": "rwkv-4-raven-14b",
+      "model_display": "RWKV-4 Raven 14B",
+      "vendor": "rwkv",
+      "license": "open",
+      "score": 933.8884028767302,
+      "ci": 19.0027,
+      "votes": 1098
+    },
+    {
+      "rank": 430,
+      "model": "openassistant-pythia-12b",
+      "model_display": "OpenAssistant Pythia 12B",
+      "vendor": "openassistant",
+      "license": "open",
+      "score": 928.100366669355,
+      "ci": 17.4645,
+      "votes": 1408
+    },
+    {
+      "rank": 431,
+      "model": "chatglm-6b",
+      "model_display": "ChatGLM 6B",
+      "vendor": "tsinghua",
+      "license": "open",
+      "score": 925.2532863372967,
+      "ci": 19.8799,
+      "votes": 1056
+    },
+    {
+      "rank": 432,
+      "model": "fastchat-t5-3b",
+      "model_display": "FastChat-T5 3B",
+      "vendor": "lmsys",
+      "license": "open",
+      "score": 907.4576427854975,
+      "ci": 20.6105,
+      "votes": 940
+    },
+    {
+      "rank": 433,
+      "model": "dolly-2-0-12b",
+      "model_display": "Dolly 2.0 12B",
+      "vendor": "databricks",
+      "license": "open",
+      "score": 872.1321619695277,
+      "ci": 22.8198,
+      "votes": 732
+    },
+    {
+      "rank": 434,
+      "model": "stablelm-tuned-alpha-7b",
+      "model_display": "StableLM Tuned Alpha 7B",
+      "vendor": "stability-ai",
+      "license": "open",
+      "score": 867.7983694365539,
+      "ci": 23.3682,
+      "votes": 681
+    },
+    {
+      "rank": 435,
+      "model": "llama-13b",
+      "model_display": "LLaMA 13B",
+      "vendor": "meta",
+      "license": "open",
+      "score": 808.953645783233,
+      "ci": 27.6396,
+      "votes": 513
+    }
+  ]
+}
